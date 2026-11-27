@@ -123,7 +123,7 @@ TITLE_RE = re.compile(r"\b" + TITLE_WORDS + r"s?\b", re.I)
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 MONTH_RE = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"
-DATE_RE = r"(?:" + MONTH_RE + r"\s*,?\s*(?:19|20)\d{2}|\d{1,2}\s*[/.-]\s*(?:19|20)\d{2}|(?:19|20)\d{2}\s*[/.-]\s*\d{1,2}(?!\d)|(?:19|20)\d{2})"
+DATE_RE = r"(?:" + MONTH_RE + r"\s*,?\s*(?:19|20)\d{2}|" + MONTH_RE + r"\s*['’]\s*\d{2}(?!\d)|\d{1,2}\s*[/.-]\s*(?:19|20)\d{2}|(?:19|20)\d{2}\s*[/.-]\s*\d{1,2}(?!\d)|(?:19|20)\d{2})"
 END_RE = r"(?:" + DATE_RE + r"|present|current(?:ly)?|now|till\s+date|to\s+date|today|ongoing|date)"
 RANGE_RE = re.compile(r"(" + DATE_RE + r")\s*(?:-|–|—|to|until|till|through|~)\s*(" + END_RE + r")", re.I)
 
@@ -283,6 +283,11 @@ def _month_index(token, is_end):
     if m:
         mon = MONTHS.get(t[:3], 1)
         return int(m.group(1)) * 12 + mon - 1
+    m = re.match(MONTH_RE + r"\s*['’]\s*(\d{2})(?!\d)", t, re.I)  # "Jun'19" style
+    if m:
+        yy = int(m.group(1))
+        year = 2000 + yy if yy <= (today.year % 100) + 1 else 1900 + yy
+        return year * 12 + MONTHS.get(t[:3], 1) - 1
     m = re.match(r"(\d{1,2})\s*[/.-]\s*((?:19|20)\d{2})", t)
     if m and 1 <= int(m.group(1)) <= 12:
         return int(m.group(2)) * 12 + int(m.group(1)) - 1
@@ -298,11 +303,15 @@ def _month_index(token, is_end):
 def experience_years(text, sections):
     """Total professional experience in years: explicit statement, else merged date ranges."""
     explicit = None
-    for m in re.finditer(r"(?:total|overall|relevant|work)?\s*experience\s*[:\-]\s*(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)", text, re.I):
+    # "Experience: 5 yrs", "Total Experience – 5 Years", "Experience (Total): 5+ Years", "Experience of 5 years",
+    # "Overall experience 6 yrs", "Exp: 4 yrs" (any punctuation or short wording between the words and the number)
+    for m in re.finditer(r"\bexp(?:erience)?\b[^\d\n]{0,25}?(?:of\s+|over\s+|around\s+|about\s+|approx\.?\s*|~\s*)?"
+                         r"(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)\b", text, re.I):
         v = float(m.group(1))
         if 0 < v < 45:
             explicit = max(explicit or 0, v)
-    for m in re.finditer(r"(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)(?:\s+of)?\s+(?:\w+\s+){0,3}?(?:experience|exp\b)", text, re.I):
+    # "5 years of experience", "5+ years' experience", "5 years of hands-on experience"
+    for m in re.finditer(r"(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)['’]?(?:\s+of)?\s+(?:[\w-]+\s+){0,3}?(?:experience|exp\b)", text, re.I):
         v = float(m.group(1))
         if 0 < v < 45:
             explicit = max(explicit or 0, v)

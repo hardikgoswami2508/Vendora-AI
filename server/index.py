@@ -40,7 +40,8 @@ import ops          # noqa: E402  (settings, notifications, email, audit, privac
 import ats2         # noqa: E402  (requisitions, offer letters, invites, talent pool, reports)
 import hr2          # noqa: E402  (holidays, self-service, documents, offboarding, invoices)
 import sgc          # noqa: E402  (Singapore MOM employment compliance)
-PORT = int(os.environ.get("PORT", os.environ.get("VENDORA_API_PORT", "8000")))
+# Hosting platforms (Render, Railway, Heroku) assign the port through PORT; locally the default is 8000
+PORT = int(os.environ.get("VENDORA_API_PORT") or os.environ.get("PORT") or "8000")
 APP_VERSION = "1.7.0"
 APP_BUILD = "2026-11-26 (Singapore MOM employment compliance: profiles, attendance, overtime, rest days, holidays, leave, records, payslips)"
 SESSION_TTL = 86400 * 7  # 7 days
@@ -726,7 +727,7 @@ def process_cv_upload(conn, body, uid, vendor_lock=None, req_scope_ids=None, ove
         if existing["notes"] and existing["notes"] != prev_summary:
             fields.pop("notes", None)  # never overwrite notes the team wrote
         # keep values the team already had if the CV did not provide them
-        for keep in ("phone", "location", "salary", "role"):
+        for keep in ("phone", "location", "salary", "role", "experience"):
             if not fields[keep] and existing[keep]:
                 fields[keep] = existing[keep]
         new_vendor = vendor_id if vendor_id is not None else existing["vendor_id"]
@@ -789,6 +790,11 @@ def rescore_candidate(conn, cid, update_notes=True):
         record["gaps"].insert(0, "Candidate name could not be read from the CV (it may be an image or logo); please edit the name")
     params = [a["overall_score"], a["quality_score"], a["fit_score"], json.dumps(record)]
     sql = "UPDATE candidates SET score=?, quality_score=?, fit_score=?, ai_assessment=?"
+    # Fill in years of experience for CVs saved before the parser could read them (never overwrite a value)
+    exp_now = _fmt_years(a["profile"]["experience_years"])
+    if exp_now and not (c["experience"] or "").strip():
+        sql += ", experience=?"
+        params.append(exp_now)
     # Only replace notes that still hold the previous AI summary (never overwrite the team's own notes)
     if update_notes and (not c["notes"] or (old and c["notes"] == old.get("summary"))):
         sql += ", notes=?"
