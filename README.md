@@ -44,6 +44,7 @@ Optional environment variables:
 | `VENDORA_WEB_PORT` | 3000 | Frontend port |
 | `VENDORA_DB` | `server/vendora.db` | SQLite database file |
 | `VENDORA_UPLOADS` | `server/uploads` | Folder for uploaded CV files |
+| `VENDORA_DEMO_LOGINS` | `1` | Set to `0` to hide the demo sign-in panel and prefilled credentials on the login screen. This is a display setting only: the demo accounts still exist. |
 | `VENDORA_NO_BROWSER` | (unset) | Set to `1` to skip opening a browser |
 
 To run only the API (which also serves the frontend): `python3 server/index.py`

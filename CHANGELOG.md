@@ -1,5 +1,12 @@
 # Vendora AI: Change Log
 
+## Unreleased: design round 2 (navigation, accessibility, phone layout)
+
+- Sidebar sections (Workspace, My Workspace, People, Reports, Admin and Singapore Compliance) can be collapsed and expanded. The state is remembered in each browser, and a section that contains the current page always opens.
+- Demo sign-in panel: the panel is shown only when the server reports that demo logins are enabled. New setting `VENDORA_DEMO_LOGINS` (default `1`; set it to `0` on hosted instances). The login form is no longer prefilled. This is a display setting only: the demo accounts still exist and their passwords still work.
+- Accessibility: muted text and status badges meet WCAG 2.1 AA contrast; form controls and icon buttons have accessible names; the login screen, navigation, and main content are landmarks; navigation items and top-bar controls work with the keyboard (Enter and Space); a visible focus outline; reduced-motion support; decorative icons are hidden from screen readers. An automated axe-core scan reports no violations on the login, careers, dashboard, candidates and requirements pages at 1280 px and 390 px (previously 2 to 7 rule types per page).
+- Phone layout (600 px and narrower): the sidebar opens as a drawer from a menu button, wide tables scroll horizontally within their card, and the top bar and dialogs fit the screen.
+
 ## Version 1.7.0: Singapore MOM employment compliance (November 2026)
 
 A native extension of the Employees module covering Singapore Ministry of Manpower (MOM) Employment Act
