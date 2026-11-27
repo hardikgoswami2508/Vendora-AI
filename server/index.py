@@ -40,7 +40,7 @@ import ops          # noqa: E402  (settings, notifications, email, audit, privac
 import ats2         # noqa: E402  (requisitions, offer letters, invites, talent pool, reports)
 import hr2          # noqa: E402  (holidays, self-service, documents, offboarding, invoices)
 import sgc          # noqa: E402  (Singapore MOM employment compliance)
-PORT = int(os.environ.get("VENDORA_API_PORT", "8000"))
+PORT = int(os.environ.get("PORT", os.environ.get("VENDORA_API_PORT", "8000")))
 APP_VERSION = "1.7.0"
 APP_BUILD = "2026-11-26 (Singapore MOM employment compliance: profiles, attendance, overtime, rest days, holidays, leave, records, payslips)"
 SESSION_TTL = 86400 * 7  # 7 days
