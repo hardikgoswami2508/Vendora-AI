@@ -17,7 +17,7 @@
   /* Borders — subtle warm grays */
   --b:rgba(30,40,80,.1);--b2:rgba(30,40,80,.06);
   /* Text — deep navy, not harsh black */
-  --t:#1e2a4a;--t2:#4a5568;--t3:#718096;--t4:#a0aec0;
+  --t:#1e2a4a;--t2:#4a5568;--t3:#58637a;--t4:#646f82;
   /* Primary — deep trusted navy/indigo (HR software standard) */
   --acid:#2d5be3;--acid2:#1e47cc;--adim:rgba(45,91,227,.08);--ab:rgba(45,91,227,.2);
   /* Teal — success / active states */
@@ -30,7 +30,7 @@
   --violet:#7c3aed;--vdim:rgba(124,58,237,.07);--vb:rgba(124,58,237,.16);
 }
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
-::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#cbd5e0;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#a0aec0}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#cbd5e0;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#646f82}
 
 /* ── Layout ── */
 #root{display:flex;height:100vh;overflow:hidden}
@@ -120,6 +120,18 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);height:1
 .tbl tbody tr:hover{background:#f8faff}
 .tbl tbody tr:last-child td{border-bottom:none}
 
+/* ── Design pass 1: pinned actions column, calmer KPI cards, neutral skill tags ── */
+.tbl-cands th:last-child,.tbl-cands td:last-child{position:sticky;right:0;z-index:2;background:#fff;box-shadow:-10px 0 10px -10px rgba(30,40,80,.14)}
+.tbl-cands th:last-child{background:#f8f9fc}
+.tbl-cands tbody tr:hover td:last-child{background:#f8faff}
+.tbl-cands th,.tbl-cands td{padding-left:10px;padding-right:10px}
+.tbl-cands td:nth-child(3) div{max-width:118px !important}
+.tbl-cands td:nth-child(4) div{max-width:104px !important}
+.tbl-cands td:nth-child(5) > div{max-width:128px !important}
+.kpi{background:#fff !important;border-color:var(--b) !important}
+.kpi-glow{display:none}
+.tag-skill{background:#f1f4fb;color:#2b3a5c;border-color:#d9e0ee}
+
 /* ── Badges ── */
 .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;border:1px solid;white-space:nowrap}
 .b-active{background:var(--adim);color:var(--acid);border-color:var(--ab)}
@@ -155,7 +167,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);height:1
 .form-label{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--t3);text-transform:uppercase}
 .form-input{background:#ffffff;border:1px solid rgba(30,40,80,.14);border-radius:9px;padding:9px 12px;font-size:13px;font-family:'Inter',sans-serif;color:var(--t);outline:none;transition:all .2s;width:100%;box-shadow:0 1px 2px rgba(30,40,80,.04)}
 .form-input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(45,91,227,.12)}
-.form-input::placeholder{color:#a0aec0}
+.form-input::placeholder{color:#646f82}
 select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%234e4e8f' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-color:rgba(255,255,255,.04);padding-right:28px}
 textarea.form-input{resize:vertical;min-height:72px}
 .form-err{background:var(--rdim);border:1px solid var(--rb);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--rose);display:none}
@@ -259,7 +271,7 @@ textarea.form-input{resize:vertical;min-height:72px}
 <body>
 
 <!-- Auth Screen -->
-<div id="auth-screen">
+<div id="auth-screen" role="main">
   <div class="auth-card fade-up">
     <div style="text-align:center;margin-bottom:28px">
       <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--acid),#4e4e8f);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
@@ -270,12 +282,12 @@ textarea.form-input{resize:vertical;min-height:72px}
     </div>
     <div style="display:grid;gap:14px">
       <div class="form-group">
-        <label class="form-label">Email</label>
-        <input id="login-email" class="form-input" type="email" placeholder="admin@vendora.ai" value="admin@vendora.ai"/>
+        <label class="form-label" for="login-email">Email</label>
+        <input id="login-email" class="form-input" type="email" placeholder="admin@vendora.ai" autocomplete="username"/>
       </div>
       <div class="form-group">
-        <label class="form-label">Password</label>
-        <input id="login-pw" class="form-input" type="password" placeholder="••••••••" value="admin123"
+        <label class="form-label" for="login-pw">Password</label>
+        <input id="login-pw" class="form-input" type="password" placeholder="••••••••" autocomplete="current-password"
           onkeydown="if(event.key==='Enter')doLogin()"/>
       </div>
       <div id="login-err" class="form-err" style="margin-top:-4px">Invalid email or password.</div>
@@ -284,7 +296,7 @@ textarea.form-input{resize:vertical;min-height:72px}
       </button>
     </div>
     <div style="text-align:center;margin-top:16px;font-size:11px;color:var(--t4)">
-      <div style="font-weight:700;color:var(--t3);margin-bottom:6px">Demo logins (click to fill)</div>
+      <div id="demo-panel" style="display:none"><div style="font-weight:700;color:var(--t3);margin-bottom:6px">Demo logins (click to fill)</div>
       <div id="demo-logins" style="display:grid;grid-template-columns:1fr 1fr;gap:5px;text-align:left">
         <button type="button" class="demo-login" onclick="fillDemo('admin@vendora.ai','admin123')"><b>Admin</b><span>admin@vendora.ai</span></button>
         <button type="button" class="demo-login" onclick="fillDemo('recruiter@vendora.ai','demo123')"><b>Recruiter</b><span>recruiter@vendora.ai</span></button>
@@ -293,7 +305,7 @@ textarea.form-input{resize:vertical;min-height:72px}
         <button type="button" class="demo-login" onclick="fillDemo('vendor@nexustech.io','demo123')"><b>Vendor Partner</b><span>vendor@nexustech.io</span></button>
         <button type="button" class="demo-login" onclick="fillDemo('leadership@vendora.ai','demo123')"><b>Management</b><span>leadership@vendora.ai</span></button>
       </div>
-      <div style="margin-top:6px">Admin password: admin123 · all other demo users: demo123</div>
+      <div style="margin-top:6px">Admin password: admin123 · all other demo users: demo123</div></div>
       <div style="margin-top:10px"><a href="careers.html" target="_blank" rel="noopener" style="color:var(--acid);font-weight:700;text-decoration:none">🌐 View open jobs on the careers page</a></div>
       <div class="app-version" style="margin-top:6px;font-size:10px;color:var(--t4)"></div>
     </div>
@@ -306,7 +318,7 @@ textarea.form-input{resize:vertical;min-height:72px}
 <!-- App Shell -->
 <div id="root" style="display:none">
   <!-- Sidebar -->
-  <aside class="sidebar">
+  <nav class="sidebar" id="app-sidebar" aria-label="Main navigation">
     <div class="brand">
       <div class="brand-logo" style="background:linear-gradient(135deg,#2d5be3,#1e3a8a)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -355,7 +367,7 @@ textarea.form-input{resize:vertical;min-height:72px}
 
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--b)">
       <div style="display:flex;align-items:center;gap:9px;padding:8px;border-radius:9px;cursor:pointer;transition:background .15s"
-        onclick="toggleProfile()" onmouseover="this.style.background='#f8faff'" onmouseout="this.style.background='transparent'">
+        onclick="toggleProfile()" role="button" tabindex="0" aria-label="Account menu" onmouseover="this.style.background='#f8faff'" onmouseout="this.style.background='transparent'">
         <div class="ava-sm" style="width:30px;height:30px;font-size:11px" id="sidebar-ava">A</div>
         <div style="flex:1;min-width:0">
           <div style="font-size:12px;font-weight:600;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="sidebar-name">Admin</div>
@@ -364,24 +376,26 @@ textarea.form-input{resize:vertical;min-height:72px}
         </div>
       </div>
     </div>
-  </aside>
+  </nav>
+  <div id="nav-scrim" onclick="closeNavDrawer()"></div>
 
   <!-- Main -->
-  <div class="main">
+  <div class="main" role="main" id="main-content">
     <!-- Topbar -->
     <div class="topbar">
+      <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar" onclick="toggleNavDrawer()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:var(--t3)" id="breadcrumb">Dashboard</div>
-      <div style="width:1px;height:16px;background:var(--b);margin:0 2px"></div>
+      <div class="tb-div" style="width:1px;height:16px;background:var(--b);margin:0 2px"></div>
       <div class="search-box">
         <svg class="search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="global-search" placeholder="Search… (⌘K)" oninput="onGlobalSearch(this.value)"/>
+        <input type="text" id="global-search" aria-label="Search" placeholder="Search… (⌘K)" oninput="onGlobalSearch(this.value)"/>
       </div>
       <div class="tbar-right">
-        <div class="icon-btn" onclick="toggleNotif()" id="notif-btn">
+        <div class="icon-btn" onclick="toggleNotif()" id="notif-btn" role="button" tabindex="0" aria-label="Notifications">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span style="position:absolute;top:5px;right:5px;width:6px;height:6px;background:var(--acid);border-radius:50%;border:1.5px solid var(--s1)" id="notif-dot"></span>
         </div>
-        <div class="ava-sm" onclick="toggleProfile()" id="topbar-ava">A</div>
+        <div class="ava-sm" onclick="toggleProfile()" id="topbar-ava" role="button" tabindex="0" aria-label="Account menu">A</div>
       </div>
     </div>
 
@@ -656,9 +670,7 @@ function ava(name = '?', size = 32) {
 }
 
 function techTag(t) {
-  const c = STACK_COLORS[t] || '#2d5be3';
-  const r = parseInt(c.slice(1,3),16), g = parseInt(c.slice(3,5),16), b = parseInt(c.slice(5,7),16);
-  return `<span class="tag" style="background:rgba(${r},${g},${b},.12);color:${c};border-color:rgba(${r},${g},${b},.25)">${t}</span>`;
+  return `<span class="tag tag-skill">${t}</span>`;
 }
 
 function stars(rating = 0) {
@@ -736,7 +748,7 @@ function closeModal() {
   if (window._cvViewerUrl) { URL.revokeObjectURL(window._cvViewerUrl); window._cvViewerUrl = null; }
 }
 function closeBtn() {
-  return `<button class="close-btn" onclick="closeModal()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+  return `<button class="close-btn" aria-label="Close" onclick="closeModal()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
 }
 
 // ════════════════════════════════════════
@@ -1359,7 +1371,7 @@ function renderReqCards(list) {
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px">
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
-            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700">${r.title}</h3>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;margin:1em 0">${r.title}</h2>
             ${badge(r.status)} ${badge(r.priority)}
           </div>
           <div style="font-size:12px;color:var(--t3)">${r.client} · ${r.location||'Remote'} · ${r.budget||'TBD'}</div>
@@ -1549,14 +1561,14 @@ async function renderCandidates(q = '') {
     <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
       <div style="position:relative">
         <svg style="position:absolute;left:9px;top:50%;transform:translateY(-50%);opacity:.3" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="cand-q" placeholder="Search candidates…" oninput="renderCandidateTable(this.value)"
+        <input type="text" id="cand-q" aria-label="Search candidates" placeholder="Search candidates…" oninput="renderCandidateTable(this.value)"
           class="form-input" style="padding-left:28px;height:32px;font-size:12px;width:220px"/>
       </div>
-      <select id="cf-status" class="form-input" onchange="renderCandidateTable(document.getElementById('cand-q').value)"
+      <select id="cf-status" aria-label="Filter by status" class="form-input" onchange="renderCandidateTable(document.getElementById('cand-q').value)"
         style="height:32px;font-size:12px;width:130px;appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%234e4e8f' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 8px center">
         <option value="">All Status</option><option value="active">Active</option><option value="review">In Review</option><option value="placed">Placed</option><option value="rejected">Rejected</option>
       </select>
-      <select id="cf-req" class="form-input" onchange="renderCandidateTable(document.getElementById('cand-q').value)"
+      <select id="cf-req" aria-label="Filter by requirement" class="form-input" onchange="renderCandidateTable(document.getElementById('cand-q').value)"
         style="height:32px;font-size:12px;width:190px;appearance:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%234e4e8f' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 8px center">
         <option value="">All Requirements</option>
         ${reqs.map(r=>`<option value="${r.id}">${r.title}</option>`).join('')}
@@ -1566,7 +1578,7 @@ async function renderCandidates(q = '') {
 
     <div class="card" style="overflow:hidden">
       <div style="overflow-x:auto">
-        <table class="tbl">
+        <table class="tbl tbl-cands">
           <thead><tr><th style="min-width:180px">Candidate</th><th>Requirement</th><th>Vendor</th><th>Skills</th><th>AI Score</th><th>Salary</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead>
           <tbody id="cand-tbody"><tr><td colspan="8">${loader()}</td></tr></tbody>
         </table>
@@ -1986,6 +1998,11 @@ document.addEventListener('keydown', e => {
 // ════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════
+// Demo sign-in panel: shown only when the server reports that demo logins are enabled
+function applyDemoLoginPolicy(info) {
+  const panel = document.getElementById('demo-panel');
+  if (panel) panel.style.display = (info && info.demo_logins === false) ? 'none' : 'block';
+}
 // Check server connectivity on load
 (async function checkServerOnLoad() {
   // Keep retrying: a hosted instance can take a minute to wake from sleep. The warning hides as soon as the server answers.
@@ -2000,6 +2017,7 @@ document.addEventListener('keydown', e => {
     if (!info) await new Promise(done => setTimeout(done, 3000));
   }
   if (!info) return;
+  applyDemoLoginPolicy(info);
   const label = info.version ? `Server v${esc(info.version)}` : 'Server: older version (please restart the server)';
   document.querySelectorAll('.app-version').forEach(el => {
     el.innerHTML = label + (info.version === UI_VERSION ? '' : ` · UI v${UI_VERSION}`);
@@ -2815,7 +2833,7 @@ window.renderReqCards = function(list) {
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px">
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
-            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700">${r.title}</h3>
+            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;margin:1em 0">${r.title}</h2>
             ${badge(r.status)} ${badge(r.priority)}
           </div>
           <div style="font-size:12px;color:var(--t3)">${r.client} · ${r.location||'Remote'} · ${r.budget||'TBD'}</div>
@@ -3636,7 +3654,7 @@ window.renderCandidateTable = function(q = '') {
   tbody.innerHTML = filtered.map(c => `
   <tr id="crow-${c.id}">
     <td onclick="event.stopPropagation()" style="width:32px;padding:12px 6px 12px 14px">
-      <input type="checkbox" ${_selectedCands.has(c.id)?'checked':''} onchange="toggleCandSelect(${c.id})"
+      <input type="checkbox" aria-label="Select ${esc(c.name)}" ${_selectedCands.has(c.id)?'checked':''} onchange="toggleCandSelect(${c.id})"
         style="width:14px;height:14px;accent-color:var(--acid);cursor:pointer"/>
     </td>
     <td onclick="openCandidateDetail(${c.id})" style="cursor:pointer"><div style="display:flex;align-items:center;gap:9px">${ava(c.name,32)}<div><div style="font-size:13px;font-weight:600">${c.name}${c.cv_filename ? ` <span class="cv-chip" style="cursor:pointer" title="View original CV (${c.ai_assessment?.verdict || 'AI reviewed'})" onclick="event.stopPropagation();openCvViewer(${c.id})">CV</span>` : ''}</div><div style="font-size:10px;color:var(--t3)">${c.experience||'—'} exp${c.ai_assessment?.verdict ? ` · <span style="color:${verdictColor(c.ai_assessment.verdict)};font-weight:600">${c.ai_assessment.verdict}</span>` : ''}</div></div></div></td>
@@ -3693,7 +3711,7 @@ window.renderCandidates = async function(q = '') {
     th.setAttribute('data-select-all','1');
     th.style.cssText = 'width:32px;padding:10px 6px 10px 14px';
     th.innerHTML = `<input type="checkbox" style="width:14px;height:14px;accent-color:var(--acid);cursor:pointer"
-      onchange="if(this.checked){window._allCands?.forEach(c=>{_selectedCands.add(c.id);})}else{_selectedCands.clear()};updateBulkBar();document.querySelectorAll('[id^=crow-] input').forEach(el=>el.checked=this.checked)" title="Select all"/>`;
+      onchange="if(this.checked){window._allCands?.forEach(c=>{_selectedCands.add(c.id);})}else{_selectedCands.clear()};updateBulkBar();document.querySelectorAll('[id^=crow-] input').forEach(el=>el.checked=this.checked)" title="Select all" aria-label="Select all candidates"/>`;
     thead.insertBefore(th, thead.firstChild);
   }
 };
@@ -3732,6 +3750,7 @@ window.renderDashboard = async function() {
     btn.id = 'dash-refresh-btn';
     btn.className = 'btn btn-ghost btn-sm';
     btn.setAttribute('data-tip', 'Refresh dashboard');
+    btn.setAttribute('aria-label', 'Refresh dashboard');
     btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`;
     btn.onclick = async () => {
       btn.innerHTML = `<span class="spinner" style="width:13px;height:13px;border-width:2px;margin:0"></span>`;
@@ -3748,14 +3767,32 @@ window.renderDashboard = async function() {
 (function addResponsive() {
   const style = document.createElement('style');
   style.textContent = `
-    @media (max-width: 900px) {
+    .nav-toggle { display: none; }
+    #nav-scrim { display: none; }
+    .nav-sec-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 0; padding: 0 10px; margin: 10px 0 4px; font-family: inherit; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t4); cursor: pointer; text-align: left; border-radius: 6px; }
+    .nav-sec-btn:hover { color: var(--t2); }
+    .nav-sec-btn .nav-chev { width: 10px; height: 10px; flex-shrink: 0; transition: transform .15s; }
+    .nav-sec-btn[aria-expanded="false"] .nav-chev { transform: rotate(-90deg); }
+    .nav-item.grp-hidden { display: none; }
+    :focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+    .nav-item:focus-visible { outline-offset: -2px; }
+    .badge.b-scheduled { color: #0e7490; }
+    .badge.b-high, .badge.b-rejected { color: #be123c; }
+    .badge.b-medium, .badge.b-pending, .badge.b-review { color: #b45309; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
       .sidebar { width: 52px !important; padding: 12px 6px !important; }
       .sidebar .brand-name, .sidebar .brand > div:last-child, .sidebar .nav-sec, .sidebar .nav-label, .sidebar .nav-badge,
       .sidebar [style*="font-size:12px"], .sidebar [style*="font-size:10px"] { display: none !important; }
-      .page > div > div:first-child { flex-wrap: wrap; gap: 10px; }
-      .topbar .search-box { min-width: 0; flex: 1; }
       .sidebar .nav-item { justify-content: center; padding: 10px 6px !important; }
       .sidebar .nav-item svg { width: 18px !important; height: 18px !important; }
+      .sidebar .nav-item.grp-hidden { display: flex; }
+    }
+    @media (max-width: 900px) {
+      .page > div > div:first-child { flex-wrap: wrap; gap: 10px; }
+      .topbar .search-box { min-width: 0; flex: 1; }
       .kpi-grid { grid-template-columns: repeat(2,1fr) !important; }
       .g4 { grid-template-columns: repeat(2,1fr) !important; }
       .g3 { grid-template-columns: repeat(2,1fr) !important; }
@@ -3765,8 +3802,20 @@ window.renderDashboard = async function() {
       .tbl td:nth-child(4), .tbl th:nth-child(4) { display: none !important; }
     }
     @media (max-width: 600px) {
+      .nav-toggle { display: flex; }
+      .sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 450; width: 272px !important; padding: 14px 10px !important; transform: translateX(-102%); transition: transform .2s ease; box-shadow: 12px 0 40px rgba(30,40,80,.2); }
+      .sidebar.open { transform: none; }
+      #nav-scrim.show { display: block; position: fixed; inset: 0; z-index: 440; background: rgba(30,40,80,.35); }
+      .topbar { padding: 0 10px; gap: 8px; }
+      .tb-div { display: none; }
+      #breadcrumb { min-width: 0; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .page { padding: 14px !important; }
       .kpi-grid { grid-template-columns: 1fr 1fr !important; }
+      #cand-q { width: 100% !important; }
+      #cf-status, #cf-req { width: calc(50% - 6px) !important; }
+      .card:has(.tbl) { overflow-x: auto; }
+      .modal-overlay { padding: 10px; }
+      .modal-box { max-height: calc(100vh - 20px); }
       .tbl td:nth-child(5), .tbl th:nth-child(5),
       .tbl td:nth-child(6), .tbl th:nth-child(6) { display: none !important; }
     }
@@ -4076,5 +4125,128 @@ console.log('✅ Vendora AI v3 — All Extensions Loaded (Global Search, Kanban,
 <script src="modules.js?v=1.6.1"></script>
 <script src="modules2.js?v=1.6.1"></script>
 <script src="sgc.js?v=1.7.0"></script>
+
+<script>
+// ════════════════════════════════════════
+// SIDEBAR SECTIONS, KEYBOARD ACCESS, PHONE DRAWER, ICON LABELS
+// Runs after modules.js, modules2.js and sgc.js have built the navigation.
+// ════════════════════════════════════════
+(function initNavAndAccessibility() {
+  const side = document.getElementById('app-sidebar');
+  if (!side) return;
+  const scrim = document.getElementById('nav-scrim');
+  const toggle = document.getElementById('nav-toggle');
+  const mq = window.matchMedia('(max-width: 600px)');
+
+  // 1. Collapsible sidebar sections (state is remembered in this browser)
+  const KEY = 'vendora.nav.collapsed';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const groups = {};
+  const setGroup = (key, open) => {
+    const g = groups[key];
+    if (!g) return;
+    g.header.setAttribute('aria-expanded', open ? 'true' : 'false');
+    g.items.forEach(i => i.classList.toggle('grp-hidden', !open));
+    saved[key] = !open;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* storage blocked: state applies to this page only */ }
+  };
+  let current = null;
+  [...side.children].forEach(el => {
+    if (el.classList.contains('nav-sec')) {
+      const label = el.textContent.trim();
+      const key = el.id || label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-sec nav-sec-btn';
+      btn.setAttribute('style', el.getAttribute('style') || '');
+      const span = document.createElement('span');
+      span.textContent = label;
+      btn.appendChild(span);
+      btn.insertAdjacentHTML('beforeend', '<svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>');
+      const id = el.id;
+      el.replaceWith(btn);
+      if (id) btn.id = id;
+      btn.setAttribute('aria-expanded', 'true');
+      groups[key] = { header: btn, items: [] };
+      btn.addEventListener('click', () => setGroup(key, btn.getAttribute('aria-expanded') !== 'true'));
+      current = key;
+    } else if (el.classList.contains('nav-item')) {
+      if (current) { el.dataset.grp = current; groups[current].items.push(el); }
+    } else {
+      current = null;
+    }
+  });
+  Object.keys(groups).forEach(key => {
+    const hasActive = groups[key].items.some(i => i.classList.contains('active'));
+    setGroup(key, hasActive || !saved[key]);
+  });
+
+  // 2. Keyboard access and current-page state for navigation items
+  side.querySelectorAll('.nav-item').forEach(i => { i.setAttribute('role', 'link'); i.tabIndex = 0; });
+  const syncCurrent = () => side.querySelectorAll('.nav-item').forEach(i => {
+    if (i.classList.contains('active')) i.setAttribute('aria-current', 'page');
+    else i.removeAttribute('aria-current');
+  });
+  syncCurrent();
+  new MutationObserver(muts => {
+    muts.forEach(m => {
+      const t = m.target;
+      const g = t.dataset && t.dataset.grp && groups[t.dataset.grp];
+      if (g && t.classList.contains('active') && g.header.getAttribute('aria-expanded') === 'false') setGroup(t.dataset.grp, true);
+    });
+    syncCurrent();
+  }).observe(side, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+  // 3. Phone drawer (sidebar slides in from the left below 600 px)
+  const syncInert = () => { side.inert = mq.matches && !side.classList.contains('open'); };
+  const openDrawer = () => {
+    side.classList.add('open');
+    scrim?.classList.add('show');
+    syncInert();
+    if (toggle) { toggle.setAttribute('aria-expanded', 'true'); toggle.setAttribute('aria-label', 'Close navigation'); }
+    (side.querySelector('.nav-item.active') || side.querySelector('.nav-item'))?.focus({ preventScroll: true });
+  };
+  const closeDrawer = returnFocus => {
+    side.classList.remove('open');
+    scrim?.classList.remove('show');
+    syncInert();
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+      if (returnFocus) toggle.focus({ preventScroll: true });
+    }
+  };
+  window.toggleNavDrawer = () => (side.classList.contains('open') ? closeDrawer(true) : openDrawer());
+  window.closeNavDrawer = () => closeDrawer(false);
+  side.addEventListener('click', e => { if (mq.matches && e.target.closest('.nav-item')) closeDrawer(false); });
+  mq.addEventListener('change', () => { if (!mq.matches) closeDrawer(false); syncInert(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('open')) closeDrawer(true); });
+  syncInert();
+
+  // 4. Enter and Space activate elements that act as buttons or links
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = e.target;
+    if (!(t instanceof HTMLElement) || t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(t.tagName)) return;
+    const role = t.getAttribute('role');
+    if (role === 'button' || (role === 'link' && e.key === 'Enter')) { e.preventDefault(); t.click(); }
+  });
+
+  // 5. Decorative icons are hidden from screen readers; icons with a name are left alone
+  const hideDecorativeIcons = () => {
+    document.querySelectorAll('svg:not([aria-hidden])').forEach(s => {
+      if (s.getAttribute('role') || s.getAttribute('aria-label') || s.querySelector('title')) return;
+      if (s.closest('button, [role="button"], [role="link"], label')) s.setAttribute('aria-hidden', 'true');
+    });
+  };
+  hideDecorativeIcons();
+  let iconTimer = null;
+  new MutationObserver(() => {
+    clearTimeout(iconTimer);
+    iconTimer = setTimeout(hideDecorativeIcons, 150);
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>

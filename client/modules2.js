@@ -238,6 +238,7 @@ function setNotifCount(n) {
   if (!el) return;
   el.textContent = n > 99 ? '99+' : n;
   el.style.display = n ? 'flex' : 'none';
+  document.getElementById('notif-btn')?.setAttribute('aria-label', n ? 'Notifications, ' + (n > 99 ? '99+' : n) + ' unread' : 'Notifications');
 }
 async function markAllNotifs() {
   await apiFetch('POST', '/api/notifications/read', { all: true }, false).catch(() => {});
