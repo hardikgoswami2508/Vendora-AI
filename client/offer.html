@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<title>Your Offer</title>
+<style>
+:root{--bg:#f4f6f9;--t:#1e2a4a;--t2:#4a5568;--t3:#718096;--b:rgba(30,40,80,.12);--acid:#2d5be3;--acid2:#1e47cc;--rose:#e11d48;--green:#059669}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+.top{background:linear-gradient(135deg,#2d5be3,#1e3a8a);color:#fff;padding:22px 16px 60px;text-align:center}
+.top h1{font-size:24px;font-weight:800;margin-top:6px}.top p{opacity:.85;font-size:14px;margin-top:4px}
+.wrap{max-width:900px;margin:-40px auto 40px;padding:0 16px;display:grid;gap:16px}
+.panel{background:#fff;border:1px solid var(--b);border-radius:14px;box-shadow:0 4px 20px rgba(30,40,80,.07);overflow:hidden}
+.panel-body{padding:22px}
+iframe{width:100%;height:760px;border:0;display:block;background:#f4f6f9}
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:14px;font-weight:700;padding:11px 20px;border-radius:9px;cursor:pointer;border:none;background:var(--acid);color:#fff}
+.btn:hover{background:var(--acid2)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{background:#fff;color:var(--t2);border:1px solid var(--b)}.btn-ghost:hover{background:#f4f6f9}
+.btn-red{background:#fff;color:var(--rose);border:1px solid rgba(225,29,72,.3)}
+label{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--t3);text-transform:uppercase;display:block;margin-bottom:6px}
+.input{width:100%;border:1px solid rgba(30,40,80,.18);border-radius:9px;padding:11px 12px;font-size:15px;font-family:inherit;color:var(--t);outline:none}
+.input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(45,91,227,.12)}
+.sig{font-family:'Brush Script MT','Segoe Script',cursive;font-size:26px}
+.msg{border-radius:10px;padding:12px 14px;font-size:14px;box-shadow:0 4px 16px rgba(30,40,80,.08)}
+.ok{background:#ecfdf5;border:1px solid rgba(5,150,105,.25);color:#047857}
+.err{background:#fff1f2;border:1px solid rgba(225,29,72,.2);color:var(--rose)}
+.info{background:#eff6ff;border:1px solid rgba(45,91,227,.2);color:#1e3a8a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--t2);line-height:1.5;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--acid)}
+h2{font-size:18px;font-weight:800;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="top"><div style="font-size:13px;font-weight:700;opacity:.9" id="co">&nbsp;</div><h1 id="title">Your offer</h1><p id="sub">&nbsp;</p></div>
+<div class="wrap" id="app"><div class="panel"><div class="panel-body">Loading your offer…</div></div></div>
+<script>
+const API_PORT = '8000';
+const API = (location.protocol.startsWith('http') && location.port === API_PORT) ? ''
+  : `${location.protocol.startsWith('http') ? location.protocol : 'http:'}//${location.hostname || 'localhost'}:${API_PORT}`;
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const token = new URLSearchParams(location.search).get('t') || '';
+let OFFER = null;
+const fmt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
+
+async function api(path, body) {
+  let res;
+  try { res = await fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}); }
+  catch { throw new Error('The service is not reachable right now. Please try again later.'); }
+  let d = null; try { d = await res.json(); } catch {}
+  if (!res.ok) throw new Error((d && d.error) || `Request failed (${res.status})`);
+  return d;
+}
+function printLetter() {
+  const url = URL.createObjectURL(new Blob([OFFER.letter_html], { type: 'text/html' }));
+  window.open(url, '_blank'); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function render(extraMsg) {
+  const o = OFFER;
+  document.getElementById('co').textContent = o.company || '';
+  document.getElementById('title').textContent = `Offer: ${o.job_title}`;
+  document.getElementById('sub').textContent = `For ${o.candidate_name}`;
+  let status = '';
+  if (o.status === 'accepted') status = `<div class="msg ok">You accepted this offer${o.signed_at ? ' on ' + esc(String(o.signed_at).slice(0, 10)) : ''}. A signed copy has been emailed to you. Our HR team will contact you about onboarding.</div>`;
+  else if (o.status === 'declined') status = `<div class="msg info">You declined this offer. Thank you for letting us know.</div>`;
+  else if (o.expired) status = `<div class="msg err">This link expired on ${fmt(o.expires)}. Please contact your recruiter for a new link.</div>`;
+  else if (!o.can_respond) status = `<div class="msg info">This offer is no longer open for a response online (status: ${esc(o.status)}). Please contact your recruiter.</div>`;
+  const form = o.can_respond ? `<div class="panel"><div class="panel-body">
+      <h2>Your response</h2>
+      <p style="font-size:14px;color:var(--t2);margin-bottom:16px">Please read the letter above. To accept, type your full name exactly as written on the letter (<b>${esc(o.candidate_name)}</b>). This acts as your electronic signature. The respond-by date is ${fmt(o.expires)}.</p>
+      <div id="msg"></div>
+      <div style="display:grid;gap:14px;margin-top:6px">
+        <div><label for="nm">Full name (electronic signature)</label><input id="nm" class="input" autocomplete="name" oninput="document.getElementById('prev').textContent=this.value"/>
+          <div class="sig" id="prev" style="min-height:38px;margin-top:6px;color:#1e2a4a"></div></div>
+        <label class="check" style="text-transform:none;letter-spacing:0;font-weight:400"><input type="checkbox" id="ag"/> I have read and accept the terms of this offer, and I agree that typing my name above is my electronic signature.</label>
+        <div class="row"><button class="btn" id="acc" onclick="respond('accept')">Accept and sign offer</button>
+          <button class="btn btn-red" onclick="document.getElementById('dec').style.display='block'">Decline</button>
+          <button class="btn btn-ghost" onclick="printLetter()">Print or save as PDF</button></div>
+        <div id="dec" style="display:none;border-top:1px solid var(--b);padding-top:14px"><label for="rs">Reason (optional)</label><textarea id="rs" class="input" rows="3"></textarea>
+          <div style="margin-top:10px"><button class="btn btn-red" onclick="respond('decline')">Confirm decline</button></div></div>
+      </div></div></div>` : `<div class="row"><button class="btn btn-ghost" onclick="printLetter()">Print or save as PDF</button></div>`;
+  document.getElementById('app').innerHTML = `${extraMsg || ''}${status}<div class="panel"><iframe id="letter" title="Offer letter" sandbox="allow-modals"></iframe></div>${form}`;
+  document.getElementById('letter').srcdoc = o.letter_html;
+}
+async function respond(act) {
+  const msg = document.getElementById('msg');
+  const body = act === 'accept' ? { full_name: document.getElementById('nm').value, agree: document.getElementById('ag').checked } : { reason: document.getElementById('rs').value };
+  if (act === 'decline' && !confirm('Decline this offer? This cannot be undone online.')) return;
+  document.querySelectorAll('.btn').forEach(b => b.disabled = true);
+  try {
+    const r = await api(`/api/public/offer/${encodeURIComponent(token)}/${act}`, body);
+    OFFER = await api(`/api/public/offer/${encodeURIComponent(token)}`);
+    render();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    msg.innerHTML = `<div class="msg err" style="margin-bottom:12px">${esc(e.message)}</div>`;
+    document.querySelectorAll('.btn').forEach(b => b.disabled = false);
+  }
+}
+(async () => {
+  if (!token) { document.getElementById('app').innerHTML = '<div class="panel"><div class="panel-body"><div class="msg err">This link is incomplete. Please open the full link from your email.</div></div></div>'; return; }
+  try { OFFER = await api(`/api/public/offer/${encodeURIComponent(token)}`); render(); }
+  catch (e) { document.getElementById('app').innerHTML = `<div class="panel"><div class="panel-body"><div class="msg err">${esc(e.message)}</div></div></div>`; }
+})();
+</script>
+</body>
+</html>

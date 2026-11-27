@@ -1,0 +1,17 @@
+Priya Sharma
+Data Engineer
+priya.sharma@yahoo.com | +1 617 555 0199 | Boston, MA | github.com/priyasharma
+
+Summary
+Data engineer with 5 years of experience designing batch and streaming pipelines.
+
+Skills
+Python, SQL, Apache Spark, Snowflake, Airflow, dbt, Kafka, AWS, Tableau
+
+Experience
+Data Engineer, InsightCo — Aug 2021 to Present
+* Built Spark pipelines processing 4TB/day; reduced cost by 25%
+Junior Data Engineer, DataWorks — Sep 2019 to Jul 2021
+
+Education
+M.S. Data Science, Northeastern University

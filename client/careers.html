@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Careers · Open Positions</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f4f6f9;--t:#1e2a4a;--t2:#4a5568;--t3:#718096;--t4:#a0aec0;--b:rgba(30,40,80,.1);--acid:#2d5be3;--acid2:#1e47cc;--adim:rgba(45,91,227,.08);--ab:rgba(45,91,227,.2);--rose:#e11d48;--green:#059669}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--acid)}
+.hero{background:linear-gradient(135deg,#2d5be3,#1e3a8a);color:#fff;padding:48px 16px 70px;text-align:center}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.hero p{opacity:.85;margin-top:8px;font-size:15px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;margin-bottom:18px;opacity:.95}
+.wrap{max-width:960px;margin:-44px auto 40px;padding:0 16px}
+.bar{background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 4px 20px rgba(30,40,80,.08);margin-bottom:18px}
+.bar input,.bar select{flex:1;min-width:160px}
+.input{background:#fff;border:1px solid rgba(30,40,80,.15);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--t);outline:none;width:100%}
+.input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(45,91,227,.12)}
+.job{background:#fff;border:1px solid var(--b);border-radius:14px;padding:18px 20px;margin-bottom:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.job:hover{border-color:var(--ab);box-shadow:0 4px 16px rgba(30,40,80,.06)}
+.job h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--t3);margin-top:6px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--adim);color:var(--acid);margin:6px 4px 0 0}
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:700;padding:10px 18px;border-radius:9px;cursor:pointer;border:none;background:var(--acid);color:#fff}
+.btn:hover{background:var(--acid2)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{background:#fff;color:var(--t2);border:1px solid rgba(30,40,80,.15)}.btn-ghost:hover{background:#f4f6f9}
+.panel{background:#fff;border:1px solid var(--b);border-radius:14px;padding:24px;box-shadow:0 4px 20px rgba(30,40,80,.06)}
+.desc{font-size:14px;line-height:1.7;color:var(--t2);white-space:pre-line;margin-top:14px}
+label{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--t3);text-transform:uppercase;display:block;margin-bottom:5px}
+.field{margin-bottom:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}.hero h1{font-size:26px}}
+.drop{border:2px dashed rgba(30,40,80,.2);border-radius:12px;padding:20px;text-align:center;font-size:13px;color:var(--t3);cursor:pointer}
+.drop.has{border-color:var(--green);color:var(--green);background:rgba(5,150,105,.05)}
+.err{background:rgba(225,29,72,.07);border:1px solid rgba(225,29,72,.16);color:var(--rose);border-radius:8px;padding:10px 12px;font-size:13px;display:none;margin-bottom:12px}
+.ok{text-align:center;padding:30px 10px}
+.ok .ref{display:inline-block;margin-top:12px;font-family:monospace;font-size:16px;font-weight:700;background:var(--adim);color:var(--acid);padding:6px 12px;border-radius:8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.empty{text-align:center;color:var(--t3);padding:40px;background:#fff;border:1px solid var(--b);border-radius:14px}
+footer{text-align:center;font-size:12px;color:var(--t4);padding:20px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>Vendora AI Careers</div>
+  <h1>Find your next role</h1>
+  <p>Browse open positions and apply in a minute with your CV.</p>
+</div>
+<div class="wrap" id="app"><div class="empty">Loading open positions…</div></div>
+<footer>Your CV is used only to assess your application. <a href="#" onclick="event.preventDefault();showNotice()">Privacy notice</a> · <a href="#" onclick="event.preventDefault();showRequest()">Request a copy or deletion of your data</a></footer>
+<div id="modal"></div>
+
+<script>
+const API_PORT = '8000';
+const API = (location.protocol.startsWith('http') && location.port === API_PORT) ? ''
+  : `${location.protocol.startsWith('http') ? location.protocol : 'http:'}//${location.hostname || 'localhost'}:${API_PORT}`;
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const fmt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : esc(d || ''); };
+let JOBS = [];
+let PRIVACY = null;
+api('/api/public/privacy').then(p => { PRIVACY = p; }).catch(() => {});
+function modal(html) {
+  document.getElementById('modal').innerHTML = `<div style="position:fixed;inset:0;background:rgba(30,40,80,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50" onclick="if(event.target===this)this.parentElement.innerHTML=''">
+    <div class="panel" style="max-width:560px;width:100%;max-height:90vh;overflow:auto">${html}</div></div>`;
+}
+function closeModal() { document.getElementById('modal').innerHTML = ''; }
+function showNotice() {
+  const p = PRIVACY || {};
+  modal(`<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;margin-bottom:12px">Privacy notice</h2>
+    <p style="font-size:14px;line-height:1.7;color:var(--t2);white-space:pre-line">${esc(p.privacy_notice || 'We use your details only to assess your application.')}</p>
+    ${p.contact_email ? `<p style="font-size:13px;margin-top:12px;color:var(--t3)">Contact: ${esc(p.contact_email)}</p>` : ''}
+    <div style="margin-top:16px;display:flex;gap:8px"><button class="btn" onclick="closeModal()">Close</button><button class="btn btn-ghost" onclick="showRequest()">Request a copy or deletion</button></div>`);
+}
+function showRequest() {
+  modal(`<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;margin-bottom:12px">Your data rights</h2>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:14px">Ask for a copy of the data we hold about you, a correction, or its deletion. Use the email address you applied with.</p>
+    <div class="err" id="pr-err"></div>
+    <div class="field"><label>Request</label><select class="input" id="pr-type"><option value="erasure">Delete my data</option><option value="access">Send me a copy of my data</option><option value="correction">Correct my data</option></select></div>
+    <div class="g2"><div class="field"><label>Name</label><input class="input" id="pr-name"/></div><div class="field"><label>Email *</label><input class="input" id="pr-email" type="email"/></div></div>
+    <div class="field"><label>Details</label><textarea class="input" id="pr-details" rows="3"></textarea></div>
+    <div class="hp" aria-hidden="true"><input id="pr-web" tabindex="-1" autocomplete="off"/></div>
+    <div style="display:flex;gap:8px"><button class="btn" id="pr-btn" onclick="sendRequest()">Send request</button><button class="btn btn-ghost" onclick="closeModal()">Cancel</button></div>`);
+}
+async function sendRequest() {
+  const err = document.getElementById('pr-err');
+  document.getElementById('pr-btn').disabled = true;
+  try {
+    const r = await api('/api/public/privacy-request', { method: 'POST', body: JSON.stringify({ request_type: document.getElementById('pr-type').value,
+      name: document.getElementById('pr-name').value, email: document.getElementById('pr-email').value, details: document.getElementById('pr-details').value,
+      website: document.getElementById('pr-web').value }) });
+    modal(`<div class="ok"><div style="font-size:36px">✅</div><h2 style="font-size:19px;margin-top:6px">Request received</h2><p style="color:var(--t2);margin-top:6px">${esc(r.message)}</p>
+      ${r.reference ? `<div class="ref">${esc(r.reference)}</div>` : ''}<div style="margin-top:16px"><button class="btn" onclick="closeModal()">Close</button></div></div>`);
+  } catch (e) { err.textContent = e.message; err.style.display = 'block'; document.getElementById('pr-btn').disabled = false; }
+}
+let FILE = null;
+
+async function api(path, opts = {}) {
+  let res;
+  try { res = await fetch(API + path, { headers: { 'Content-Type': 'application/json' }, ...opts }); }
+  catch { throw new Error('The careers service is not reachable right now. Please try again later.'); }
+  let data = null; try { data = await res.json(); } catch {}
+  if (!res.ok) throw new Error((data && data.error) || `Request failed (${res.status})`);
+  return data;
+}
+
+async function load() {
+  try { JOBS = await api('/api/public/jobs'); }
+  catch (e) { document.getElementById('app').innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  route();
+}
+window.addEventListener('hashchange', route);
+function route() {
+  const m = /^#job-(\d+)$/.exec(location.hash);
+  if (m) return showJob(+m[1]);
+  showList();
+}
+
+function showList() {
+  const types = [...new Set(JOBS.map(j => j.employment_type).filter(Boolean))];
+  const locs = [...new Set(JOBS.map(j => j.location).filter(Boolean))];
+  document.getElementById('app').innerHTML = `
+    <div class="bar">
+      <input class="input" id="q" placeholder="Search by title or skill" oninput="renderJobs()"/>
+      <select class="input" id="loc" onchange="renderJobs()"><option value="">All locations</option>${locs.map(l => `<option>${esc(l)}</option>`).join('')}</select>
+      <select class="input" id="type" onchange="renderJobs()"><option value="">All job types</option>${types.map(t => `<option>${esc(t)}</option>`).join('')}</select>
+    </div>
+    <div id="jobs"></div>`;
+  renderJobs();
+}
+function renderJobs() {
+  const q = (document.getElementById('q')?.value || '').toLowerCase();
+  const loc = document.getElementById('loc')?.value || '';
+  const type = document.getElementById('type')?.value || '';
+  const list = JOBS.filter(j => (!q || [j.title, (j.stack || []).join(' ')].join(' ').toLowerCase().includes(q)) && (!loc || j.location === loc) && (!type || j.employment_type === type));
+  document.getElementById('jobs').innerHTML = list.length ? `<div style="font-size:13px;color:var(--t3);margin:0 2px 10px">${list.length} open position${list.length === 1 ? '' : 's'}</div>` + list.map(j => `
+    <div class="job" onclick="location.hash='job-${j.id}'">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div><h3>${esc(j.title)}</h3><div class="meta"><span>📍 ${esc(j.location || 'Remote')}</span><span>💼 ${esc(j.employment_type || 'Contract')}</span>${j.posted_date ? `<span>Posted ${fmt(j.posted_date)}</span>` : ''}</div></div>
+        <button class="btn" onclick="event.stopPropagation();location.hash='job-${j.id}'">View and apply</button>
+      </div>
+      <div>${(j.stack || []).slice(0, 8).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+    </div>`).join('') : `<div class="empty">${JOBS.length ? 'No positions match your search.' : 'There are no open positions right now. Please check back soon.'}</div>`;
+}
+
+function showJob(id) {
+  const j = JOBS.find(x => x.id === id);
+  if (!j) { document.getElementById('app').innerHTML = `<div class="empty">This job is no longer open. <a href="#" onclick="location.hash='';return false">See all positions</a></div>`; return; }
+  FILE = null;
+  window.scrollTo(0, 0);
+  document.getElementById('app').innerHTML = `
+    <div style="margin-bottom:12px"><button class="btn btn-ghost" onclick="location.hash=''">← All positions</button></div>
+    <div class="panel" style="margin-bottom:16px">
+      <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800">${esc(j.title)}</h1>
+      <div class="meta"><span>📍 ${esc(j.location || 'Remote')}</span><span>💼 ${esc(j.employment_type || 'Contract')}</span>${j.deadline ? `<span>Apply by ${fmt(j.deadline)}</span>` : ''}</div>
+      <div>${(j.stack || []).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+      ${j.description ? `<div class="desc">${esc(j.description)}</div>` : ''}
+    </div>
+    <div class="panel" id="apply">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;margin-bottom:16px">Apply for this role</h2>
+      <div class="err" id="err"></div>
+      <div class="g2">
+        <div class="field"><label for="a-name">Full name *</label><input class="input" id="a-name" autocomplete="name"/></div>
+        <div class="field"><label for="a-email">Email *</label><input class="input" id="a-email" type="email" autocomplete="email"/></div>
+      </div>
+      <div class="field"><label for="a-phone">Phone</label><input class="input" id="a-phone" autocomplete="tel"/></div>
+      <div class="field"><label>CV *</label>
+        <div class="drop" id="drop" onclick="document.getElementById('a-file').click()">Click to attach your CV (PDF, DOCX or TXT, up to 10 MB)</div>
+        <input type="file" id="a-file" accept=".pdf,.docx,.txt" style="display:none" onchange="pickFile(this.files[0])"/></div>
+      <div class="field"><label for="a-note">Cover note</label><textarea class="input" id="a-note" rows="4" placeholder="Optional: anything you would like the hiring team to know"></textarea></div>
+      <label class="check" style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--t2);margin-bottom:14px;cursor:pointer">
+        <input type="checkbox" id="a-consent" style="width:17px;height:17px;margin-top:2px;accent-color:var(--acid)"/>
+        <span><span id="consent-text">I agree that my personal data and CV will be processed to assess my application.</span> <a href="#" onclick="event.preventDefault();showNotice()">Read the privacy notice</a>.</span></label>
+      <div class="hp" aria-hidden="true"><label for="a-web">Website</label><input id="a-web" tabindex="-1" autocomplete="off"/></div>
+      <button class="btn" id="a-btn" onclick="apply(${j.id})">Submit application</button>
+    </div>`;
+  if (PRIVACY && PRIVACY.consent_text) document.getElementById('consent-text').textContent = PRIVACY.consent_text;
+  const drop = document.getElementById('drop');
+  drop.addEventListener('dragover', e => { e.preventDefault(); });
+  drop.addEventListener('drop', e => { e.preventDefault(); pickFile(e.dataTransfer.files[0]); });
+}
+
+function pickFile(f) {
+  const err = document.getElementById('err');
+  err.style.display = 'none';
+  if (!f) return;
+  if (!/\.(pdf|docx|txt)$/i.test(f.name)) { err.textContent = 'Please attach a PDF, DOCX or TXT file.'; err.style.display = 'block'; return; }
+  if (f.size > 10 * 1024 * 1024) { err.textContent = 'The file is larger than 10 MB.'; err.style.display = 'block'; return; }
+  FILE = f;
+  const d = document.getElementById('drop');
+  d.classList.add('has'); d.textContent = `✓ ${f.name} (${Math.ceil(f.size / 1024)} KB). Click to change.`;
+}
+function readB64(f) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(f); });
+}
+async function apply(id) {
+  const err = document.getElementById('err');
+  const name = document.getElementById('a-name').value.trim();
+  const email = document.getElementById('a-email').value.trim();
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please enter your name and a valid email address.'; err.style.display = 'block'; return; }
+  if (!FILE) { err.textContent = 'Please attach your CV.'; err.style.display = 'block'; return; }
+  if (!document.getElementById('a-consent').checked) { err.textContent = 'Please tick the consent box to apply.'; err.style.display = 'block'; return; }
+  const btn = document.getElementById('a-btn');
+  btn.disabled = true; btn.textContent = 'Submitting…'; err.style.display = 'none';
+  try {
+    const r = await api('/api/public/apply', { method: 'POST', body: JSON.stringify({
+      job_id: id, name, email, phone: document.getElementById('a-phone').value.trim(),
+      cover_note: document.getElementById('a-note').value.trim(), website: document.getElementById('a-web').value, consent: true,
+      filename: FILE.name, content: await readB64(FILE) }) });
+    document.getElementById('apply').innerHTML = `<div class="ok"><div style="font-size:40px">✅</div>
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;margin-top:8px">Application received</h2>
+      <p style="color:var(--t2);margin-top:6px">${esc(r.message)}</p>${r.reference ? `<div class="ref">${esc(r.reference)}</div><p style="font-size:12px;color:var(--t3);margin-top:8px">Please keep this reference for any follow-up.</p>` : ''}
+      <div style="margin-top:18px"><button class="btn btn-ghost" onclick="location.hash=''">See other positions</button></div></div>`;
+  } catch (e) {
+    err.textContent = e.message; err.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Submit application';
+  }
+}
+load();
+</script>
+</body>
+</html>
