@@ -4,6 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Vendora AI</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -419,11 +422,14 @@ textarea.form-input{resize:vertical;min-height:72px}
 // ════════════════════════════════════════
 // CONFIG
 // ════════════════════════════════════════
-// API base: same origin when the backend serves the app (port 8000),
-// otherwise the API on port 8000 of the same host (e.g. frontend on :3000 or opened as a file).
-
-const UI_VERSION = '1.6.1';
-const API = '';
+// API base: same origin whenever the backend serves the app (localhost:8000, a hosted URL, or any other port).
+// Only the local dev launcher (start.py) serves the frontend on its own port (3000); there the API is on port 8000.
+const API_PORT = '8000';
+const DEV_WEB_PORT = '3000';
+const UI_VERSION = '1.7.0';
+const API = (location.protocol.startsWith('http') && location.port !== DEV_WEB_PORT)
+  ? ''
+  : `${location.protocol.startsWith('http') ? location.protocol : 'http:'}//${location.hostname || 'localhost'}:${API_PORT}`;
 
 function lsGet(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
@@ -1982,24 +1988,24 @@ document.addEventListener('keydown', e => {
 // ════════════════════════════════════════
 // Check server connectivity on load
 (async function checkServerOnLoad() {
-  try {
-    const r = await fetch(API + '/api/health', {method:'GET', signal: AbortSignal.timeout(3000)});
-    // Server is up - good
-    const dot = document.getElementById('server-status');
-    if(dot) dot.style.display = 'none';
-    let info = {};
-    try { info = await r.json(); } catch {}
-    const label = info.version ? `Server v${esc(info.version)}` : 'Server: older version (please restart start.py)';
-    document.querySelectorAll('.app-version').forEach(el => {
-      el.innerHTML = label + (info.version === UI_VERSION ? '' : ` · UI v${UI_VERSION}`);
-      el.title = info.build || '';
-      if (info.version !== UI_VERSION) el.style.color = 'var(--rose)';
-    });
-  } catch(e) {
-    // Server is down - show warning
-    const dot = document.getElementById('server-status');
-    if(dot) dot.style.display = '';
+  // Keep retrying: a hosted instance can take a minute to wake from sleep. The warning hides as soon as the server answers.
+  const dot = document.getElementById('server-status');
+  let info = null;
+  for (let attempt = 1; attempt <= 15 && !info; attempt++) {
+    try {
+      const res = await fetch(API + '/api/health', {method:'GET', signal: AbortSignal.timeout(5000)});
+      if (res.ok) info = await res.json().catch(() => ({}));
+    } catch(e) { /* not reachable yet */ }
+    if(dot) dot.style.display = info ? 'none' : '';
+    if (!info) await new Promise(done => setTimeout(done, 3000));
   }
+  if (!info) return;
+  const label = info.version ? `Server v${esc(info.version)}` : 'Server: older version (please restart the server)';
+  document.querySelectorAll('.app-version').forEach(el => {
+    el.innerHTML = label + (info.version === UI_VERSION ? '' : ` · UI v${UI_VERSION}`);
+    el.title = info.build || '';
+    if (info.version !== UI_VERSION) el.style.color = 'var(--rose)';
+  });
 })();
 
 function fillDemo(email, pw) {

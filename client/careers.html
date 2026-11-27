@@ -4,6 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Careers · Open Positions</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
 <style>
 :root{--bg:#f4f6f9;--t:#1e2a4a;--t2:#4a5568;--t3:#718096;--t4:#a0aec0;--b:rgba(30,40,80,.1);--acid:#2d5be3;--acid2:#1e47cc;--adim:rgba(45,91,227,.08);--ab:rgba(45,91,227,.2);--rose:#e11d48;--green:#059669}
@@ -55,7 +58,8 @@ footer{text-align:center;font-size:12px;color:var(--t4);padding:20px}
 
 <script>
 const API_PORT = '8000';
-const API = (location.protocol.startsWith('http') && location.port === API_PORT) ? ''
+const DEV_WEB_PORT = '3000';
+const API = (location.protocol.startsWith('http') && location.port !== DEV_WEB_PORT) ? ''
   : `${location.protocol.startsWith('http') ? location.protocol : 'http:'}//${location.hostname || 'localhost'}:${API_PORT}`;
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : esc(d || ''); };
