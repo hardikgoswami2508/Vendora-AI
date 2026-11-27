@@ -25,6 +25,8 @@ from datetime import datetime, timedelta, date
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("VENDORA_DB", os.path.join(BASE_DIR, "vendora.db"))
+# Demo sign-in panel and prefilled demo credentials on the login screen. Set VENDORA_DEMO_LOGINS=0 on hosted instances.
+DEMO_LOGINS = os.environ.get("VENDORA_DEMO_LOGINS", "1").strip().lower() not in ("0", "false", "no", "off")
 CLIENT_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "client"))
 UPLOAD_DIR = os.environ.get("VENDORA_UPLOADS", os.path.join(BASE_DIR, "uploads"))
 MAX_CV_BYTES = 10 * 1024 * 1024  # 10 MB per CV
@@ -922,7 +924,7 @@ class VendoraHandler(BaseHTTPRequestHandler):
                 return self.handle_login()
             if method == "GET" and path == "/api/health":
                 return self.send_json({"status": "ok", "time": datetime.now().isoformat(),
-                                       "version": APP_VERSION, "build": APP_BUILD, "app": "vendora"})
+                                       "version": APP_VERSION, "build": APP_BUILD, "app": "vendora", "demo_logins": DEMO_LOGINS})
 
             matched, perm = rbac.rule_for(method, path)
             if matched and perm == "public":
