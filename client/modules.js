@@ -29,12 +29,12 @@ async function getMeta() {
 // ── Small helpers ──
 const V15 = {
   stageColor: { sourced: 'var(--t3)', screening: 'var(--cyan)', shortlisted: 'var(--violet)', interview: 'var(--amber)',
-                offer: 'var(--acid)', hired: '#059669', rejected: 'var(--rose)' },
+                offer: 'var(--acid)', hired: '#237a46', rejected: 'var(--rose)' },
   stageLabel: { sourced: 'Sourced', screening: 'Screening', shortlisted: 'Shortlisted', interview: 'Interview',
                 offer: 'Offer', hired: 'Hired', rejected: 'Rejected' },
   stages: ['sourced', 'screening', 'shortlisted', 'interview', 'offer', 'hired', 'rejected'],
   recLabel: { strong_yes: 'Strong yes', yes: 'Yes', no: 'No', strong_no: 'Strong no' },
-  recColor: { strong_yes: '#059669', yes: 'var(--acid)', no: 'var(--amber)', strong_no: 'var(--rose)' },
+  recColor: { strong_yes: '#237a46', yes: 'var(--acid)', no: 'var(--amber)', strong_no: 'var(--rose)' },
 };
 function stageBadge(stage) {
   const s = stage || 'sourced';
@@ -49,7 +49,7 @@ function isoDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padS
 function plural(n, w) { return `${n} ${w}${n === 1 ? '' : 's'}`; }
 function pageHead(title, sub, actions = '') {
   return `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap">
-    <div><h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">${title}</h1>
+    <div><h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">${title}</h1>
     <p style="font-size:13px;color:var(--t3);margin-top:3px">${sub}</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">${actions}</div></div>`;
 }
@@ -60,7 +60,7 @@ function statTile(label, value, sub = '', color = 'var(--acid)', onclick = '') {
     ${sub ? `<div class="kpi-sub">${sub}</div>` : ''}</div>`;
 }
 function mhead(title, sub = '') {
-  return `<div class="modal-head"><div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">${title}</h3>
+  return `<div class="modal-head"><div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">${title}</h3>
     ${sub ? `<p style="font-size:12px;color:var(--t3);margin-top:2px">${sub}</p>` : ''}</div>${closeBtn()}</div>`;
 }
 function emptyBox(msg) { return `<div class="empty" style="padding:36px;text-align:center;font-size:13px;color:var(--t3)">${msg}</div>`; }
@@ -90,7 +90,7 @@ async function _submitNote() {
 (function v15Styles() {
   const st = document.createElement('style');
   st.textContent = `
-  .v15-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .v15-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
   .v15-tile{background:#fff;border:1px solid var(--b);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(30,40,80,.05);transition:border-color .15s}
   .v15-tile:hover{border-color:var(--ab)}
   .v15-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -358,7 +358,7 @@ window.renderDashboard = async function () {
       ${PAGE_ACCESS.pipeline() ? `<button class="btn btn-ghost btn-xs" onclick="goTo('pipeline')">Open board ›</button>` : ''}</div>
       <div class="card-body" style="display:flex;gap:6px;flex-wrap:wrap">
       ${V15.stages.map(s => `<div style="flex:1;min-width:78px;text-align:center;padding:8px 4px;border-radius:9px;background:#f8f9fc;border:1px solid var(--b)">
-        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:${V15.stageColor[s]}">${d.pipeline[s] || 0}</div>
+        <div style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:600;color:${V15.stageColor[s]}">${d.pipeline[s] || 0}</div>
         <div style="font-size:10px;color:var(--t3);font-weight:600">${V15.stageLabel[s]}</div></div>`).join('')}
       </div></div>`);
   }
@@ -395,7 +395,7 @@ async function renderVendorDashboard() {
       ${statTile('Candidates submitted', c.submitted || 0, 'All time', 'var(--violet)', "goTo('candidates')")}
       ${statTile('In process', c.in_process || 0, 'Shortlisted, interview or offer', 'var(--cyan)')}
       ${statTile('Interviews', c.interviews || 0, 'Scheduled', 'var(--amber)', "goTo('interviews')")}
-      ${statTile('Hired', c.hired || 0, 'Placed with the client', '#059669')}
+      ${statTile('Hired', c.hired || 0, 'Placed with the client', '#237a46')}
     </div>
     <div class="card" style="margin-bottom:16px"><div class="card-head"><div class="card-title">Open requirements</div></div>
       ${(d.requirements || []).length ? `<table class="tbl"><thead><tr><th>Role</th><th>Client</th><th>Location</th><th>Skills</th><th>Deadline</th><th>Your submissions</th><th></th></tr></thead><tbody>
@@ -434,7 +434,7 @@ async function renderManagerDashboard() {
       ${statTile('To review', (d.to_review || []).length, 'Screening and shortlisted', 'var(--violet)', "goTo('pipeline')")}
       ${statTile('Interviewing', sum('interviewing'), 'Candidates in interview', 'var(--amber)', "goTo('pipeline')")}
       ${statTile('Scorecards due', (d.pending_scorecards || []).length, 'Interviews you took', (d.pending_scorecards || []).length ? 'var(--rose)' : 'var(--t3)')}
-      ${statTile('Offers', sum('offers'), 'Offer or hired', '#059669', "goTo('offers')")}
+      ${statTile('Offers', sum('offers'), 'Offer or hired', '#237a46', "goTo('offers')")}
     </div>
     <div class="card" style="margin-bottom:16px"><div class="card-head"><div class="card-title">My requirements</div></div>
       ${reqs.length ? `<table class="tbl"><thead><tr><th>Role</th><th>Status</th><th>Candidates</th><th>Shortlisted</th><th>Interview</th><th>Offer / hired</th><th>Deadline</th></tr></thead><tbody>
@@ -585,7 +585,7 @@ window.openCandidateDetail = async function (id) {
     </div>` : ''}`;
   body.insertBefore(top, body.firstChild);
 
-  const icons = { stage: ['➜', 'var(--acid)'], note: ['✎', 'var(--violet)'], offer: ['₹', '#059669'], scorecard: ['★', 'var(--amber)'], interview: ['📅', 'var(--cyan)'] };
+  const icons = { stage: ['➜', 'var(--acid)'], note: ['✎', 'var(--violet)'], offer: ['₹', '#237a46'], scorecard: ['★', 'var(--amber)'], interview: ['📅', 'var(--cyan)'] };
   const tlBox = document.createElement('div');
   tlBox.innerHTML = `<div class="section-label">Timeline and notes</div>
     ${can('notes.write') ? `<div style="display:flex;gap:8px;margin-bottom:8px"><input id="cand-note-in" class="form-input" placeholder="Add a note for the hiring team…" onkeydown="if(event.key==='Enter')addCandNote(${c.id})"/>
@@ -861,7 +861,7 @@ async function offerAction(id, act) {
     closeModal();
     const msgs = { approve: 'Offer approved', reject: 'Offer rejected', submit: 'Submitted for approval', send: 'Offer marked as sent',
       accept: 'Offer accepted. Candidate hired and onboarding started', decline: 'Offer declined', withdraw: 'Offer withdrawn' };
-    toast(msgs[act] || 'Done', act === 'accept' ? '#059669' : 'var(--violet)');
+    toast(msgs[act] || 'Done', act === 'accept' ? '#237a46' : 'var(--violet)');
     refreshCurrentPage();
   };
   if (act === 'reject') return askNote({ title: 'Reject offer', label: 'Reason', required: true, confirm: 'Reject', danger: true }, run);
@@ -955,7 +955,7 @@ async function renderEmployees() {
         <td style="font-size:12px">${e.designation || '—'}<div style="font-size:11px;color:var(--t3)">${e.department || ''}</div></td>
         <td style="font-size:12px">${e.employment_type}</td><td>${badge(e.status)}</td><td style="font-size:12px">${fmt(e.join_date)}</td>
         <td style="font-size:12px">${e.current_client || '—'}</td>
-        <td style="width:140px">${e.tasks_total ? progBar(Math.round(e.tasks_done / e.tasks_total * 100), e.tasks_done === e.tasks_total ? '#059669' : 'var(--cyan)') : '<span style="font-size:11px;color:var(--t4)">—</span>'}</td></tr>`).join('')}
+        <td style="width:140px">${e.tasks_total ? progBar(Math.round(e.tasks_done / e.tasks_total * 100), e.tasks_done === e.tasks_total ? '#237a46' : 'var(--cyan)') : '<span style="font-size:11px;color:var(--t4)">—</span>'}</td></tr>`).join('')}
       </tbody></table>` : emptyBox('No employees match this view.');
     })()}</div></div>`;
 }
@@ -967,7 +967,7 @@ async function openEmployee(id, tab) {
   const tabs = [['profile', 'Profile'], ['onboarding', `Onboarding (${e.onboarding.filter(t => t.done).length}/${e.onboarding.length})`], ['leave', 'Leave'], ['placements', `Placements (${e.placements.length})`]];
   openModal(`<div class="modal-box modal-in" style="max-width:680px">
     <div class="modal-head"><div style="display:flex;gap:12px;align-items:center">${ava(unesc(e.name) || '?', 44)}<div>
-      <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">${e.name}</h3>
+      <h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">${e.name}</h3>
       <p style="font-size:12px;color:var(--t3);margin-top:2px">${e.designation || '—'} · ${e.employment_type} · ${e.employee_code || ''}</p>
       <div style="margin-top:5px">${badge(e.status)}</div></div></div>${closeBtn()}</div>
     <div class="v15-tabs">${tabs.map(([k, l]) => `<div class="v15-tab${_empTab === k ? ' on' : ''}" onclick="openEmployee(${e.id},'${k}')">${l}</div>`).join('')}</div>
@@ -981,11 +981,11 @@ async function openEmployee(id, tab) {
 
 function empTabBody(e) {
   if (_empTab === 'onboarding') {
-    return `${e.onboarding.length ? progBar(Math.round(e.onboarding.filter(t => t.done).length / e.onboarding.length * 100), '#059669') : ''}
+    return `${e.onboarding.length ? progBar(Math.round(e.onboarding.filter(t => t.done).length / e.onboarding.length * 100), '#237a46') : ''}
       <div style="display:grid;gap:6px">${e.onboarding.map(t => {
         const overdue = !t.done && t.due_date && t.due_date < todayISO();
         return `<div class="task-row${t.done ? ' done' : ''}">
-          <input type="checkbox" ${t.done ? 'checked' : ''} ${can('hr.write') ? '' : 'disabled'} style="width:16px;height:16px;accent-color:#059669"
+          <input type="checkbox" ${t.done ? 'checked' : ''} ${can('hr.write') ? '' : 'disabled'} style="width:16px;height:16px;accent-color:#237a46"
             onchange="toggleTask(${t.id},this.checked,${e.id})"/>
           <div style="flex:1"><div class="task-title" style="font-size:12px;font-weight:600">${t.title}</div>
             <div style="font-size:10px;color:${overdue ? 'var(--rose)' : 'var(--t3)'}">${t.category || ''}${t.due_date ? ' · due ' + fmt(t.due_date) : ''}${overdue ? ' · overdue' : ''}${t.done ? ` · done${t.done_by ? ' by ' + t.done_by : ''}` : ''}</div></div>
@@ -1022,7 +1022,7 @@ function empTabBody(e) {
 
 async function toggleTask(tid, done, eid) {
   const r = await PATCH(`/api/onboarding/${tid}`, { done });
-  if (r.onboarding_completed) toast('Onboarding completed. Employee is now active.', '#059669');
+  if (r.onboarding_completed) toast('Onboarding completed. Employee is now active.', '#237a46');
   openEmployee(eid);
   if (['employees', 'onboarding', 'dashboard'].includes(currentPage)) refreshCurrentPage(); else updateBadges();
 }
@@ -1091,7 +1091,7 @@ async function renderOnboarding() {
         return `<div class="card" style="cursor:pointer" onclick="openEmployee(${e.id},'onboarding')"><div class="card-body">
           <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${ava(unesc(e.name) || '?', 36)}<div style="flex:1;min-width:0">
             <div style="font-weight:700;font-size:14px">${e.name}</div><div style="font-size:11px;color:var(--t3)">${e.designation || '—'} · ${e.employment_type}</div></div></div>
-          ${progBar(pct, pct === 100 ? '#059669' : 'var(--cyan)')}
+          ${progBar(pct, pct === 100 ? '#237a46' : 'var(--cyan)')}
           <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-top:8px">
             <span>${e.tasks_done} of ${e.tasks_total} tasks</span><span>Joining ${fmt(e.join_date)}</span></div>
           ${e.overdue ? `<div style="font-size:11px;color:var(--rose);font-weight:600;margin-top:6px">⚠ ${plural(e.overdue, 'task')} overdue</div>` : ''}
@@ -1144,7 +1144,7 @@ async function renderLeave() {
 async function leaveAction(id, act) {
   const run = async (note) => {
     await POST(`/api/leaves/${id}/${act}`, { note });
-    closeModal(); toast({ approve: 'Leave approved', reject: 'Leave rejected', cancel: 'Leave cancelled' }[act], act === 'approve' ? '#059669' : 'var(--violet)');
+    closeModal(); toast({ approve: 'Leave approved', reject: 'Leave rejected', cancel: 'Leave cancelled' }[act], act === 'approve' ? '#237a46' : 'var(--violet)');
     refreshCurrentPage();
   };
   if (act === 'reject') return askNote({ title: 'Reject leave request', label: 'Reason', required: true, confirm: 'Reject', danger: true }, run);
@@ -1221,7 +1221,7 @@ async function renderPlacements() {
         <td style="font-size:12px">${fmt(p.start_date)} – ${fmt(p.end_date)}${p.status === 'active' && p.days_left !== null ? `<div style="font-size:10px;font-weight:700;color:${p.overdue_end ? 'var(--rose)' : p.ending_soon ? 'var(--amber)' : 'var(--t3)'}">${p.days_left >= 0 ? p.days_left + ' days left' : 'Past end date'}</div>` : ''}</td>
         <td style="font-size:12px">${money(p.bill_rate, p.currency)}<div style="font-size:10px;color:var(--t3)">per ${p.rate_unit}</div></td>
         <td style="font-size:12px">${money(p.pay_rate, p.currency)}</td>
-        <td style="font-size:12px;font-weight:700;color:${(p.margin_pct || 0) < 15 ? 'var(--rose)' : '#059669'}">${p.margin !== null ? fmtNum(p.margin) : '—'}<div style="font-size:10px">${p.margin_pct !== null ? p.margin_pct + '%' : ''}</div></td>
+        <td style="font-size:12px;font-weight:700;color:${(p.margin_pct || 0) < 15 ? 'var(--rose)' : '#237a46'}">${p.margin !== null ? fmtNum(p.margin) : '—'}<div style="font-size:10px">${p.margin_pct !== null ? p.margin_pct + '%' : ''}</div></td>
         <td>${badge(p.status)}</td></tr>`).join('')}
     </tbody></table>` : emptyBox('No placements in this view.')}</div></div>`;
 }
@@ -1265,7 +1265,7 @@ async function openPlacementForm(id = null, employeeId = null) {
 function plMargin() {
   const b = parseFloat(val('pl-bill')), p = parseFloat(val('pl-pay')), el = document.getElementById('pl-margin');
   if (!el) return;
-  el.innerHTML = !isNaN(b) && !isNaN(p) && b > 0 ? `Margin: <b style="color:${(b - p) / b < .15 ? 'var(--rose)' : '#059669'}">${fmtNum(b - p)} (${((b - p) / b * 100).toFixed(1)}%)</b> per ${val('pl-unit')}` : '';
+  el.innerHTML = !isNaN(b) && !isNaN(p) && b > 0 ? `Margin: <b style="color:${(b - p) / b < .15 ? 'var(--rose)' : '#237a46'}">${fmtNum(b - p)} (${((b - p) / b * 100).toFixed(1)}%)</b> per ${val('pl-unit')}` : '';
 }
 async function savePlacement(id) {
   const body = { employee_id: val('pl-emp'), client: val('pl-client'), role: val('pl-role'), vendor_id: val('pl-vendor'), requirement_id: val('pl-req'),
@@ -1312,7 +1312,7 @@ async function renderTimesheets() {
     <div class="v15-tiles">
       ${statTile('Week', `${fmt(d.week_start).replace(/, \d{4}$/, '')} – ${fmt(sun).replace(/, \d{4}$/, '')}`, '', 'var(--t)')}
       ${statTile('Hours logged', fmtNum(d.totals.hours), plural(d.rows.length, 'consultant'), 'var(--acid)')}
-      ${statTile('Billable amount', fmtNum(d.totals.billable), 'Hourly and daily rates', '#059669')}
+      ${statTile('Billable amount', fmtNum(d.totals.billable), 'Hourly and daily rates', '#237a46')}
       ${statTile('Awaiting approval', d.totals.submitted, 'Submitted timesheets', d.totals.submitted ? 'var(--amber)' : 'var(--t3)')}
     </div>
     <div class="card" style="overflow-x:auto">${d.rows.length ? `<table class="tbl"><thead><tr><th>Consultant</th>
@@ -1330,7 +1330,7 @@ async function renderTimesheets() {
         return `<tr style="cursor:default"><td><div style="font-weight:700;font-size:13px">${p.employee_name || '—'}</div><div style="font-size:11px;color:var(--t3)">${p.client} · ${money(p.bill_rate, p.currency)}/${p.rate_unit}</div></td>
           ${t.hours.map((h, i) => `<td style="text-align:center;padding:8px 4px"><input class="form-input ts-in" type="number" min="0" max="24" step="0.5" data-row="${idx}" data-day="${i}"
             value="${h || ''}" placeholder="0" ${editable ? '' : 'disabled'} oninput="tsRecalc(${idx})" style="${i > 4 ? 'background:#f8f9fc' : ''}"/></td>`).join('')}
-          <td style="text-align:center;font-weight:800" id="ts-total-${idx}">${fmtNum(t.total)}</td>
+          <td style="text-align:center;font-weight:600" id="ts-total-${idx}">${fmtNum(t.total)}</td>
           <td>${badge(t.status)}${t.approved_by_name ? `<div style="font-size:10px;color:var(--t3);margin-top:3px">by ${t.approved_by_name}</div>` : ''}${t.note && t.status === 'rejected' ? `<div style="font-size:10px;color:var(--rose)">${t.note}</div>` : ''}</td>
           <td style="text-align:right;white-space:nowrap">${acts.join(' ')}</td></tr>`;
       }).join('')}
@@ -1351,7 +1351,7 @@ async function saveTimesheet(idx, submit) {
 async function tsAction(id, act) {
   const run = async (note) => {
     await POST(`/api/timesheets/${id}/${act}`, note ? { note } : {});
-    closeModal(); toast(act === 'approve' ? 'Timesheet approved' : 'Timesheet rejected', act === 'approve' ? '#059669' : 'var(--rose)'); refreshCurrentPage();
+    closeModal(); toast(act === 'approve' ? 'Timesheet approved' : 'Timesheet rejected', act === 'approve' ? '#237a46' : 'var(--rose)'); refreshCurrentPage();
   };
   if (act === 'reject') return askNote({ title: 'Reject timesheet', label: 'Reason (shown to the submitter)', required: true, confirm: 'Reject', danger: true }, run);
   try { await run(''); } catch {}
@@ -1407,7 +1407,7 @@ async function openUserForm(id = null) {
       <div class="form-group" id="us-vendor-g"><label class="form-label">Vendor Company *</label><select id="us-vendor" class="form-input"><option value="">Select…</option>${vendors.map(v => opt(v.id, v.name, u.vendor_id)).join('')}</select></div>
       <div class="form-group" id="us-emp-g"><label class="form-label">Employee Record</label><select id="us-emp" class="form-input"><option value="">Not linked</option>${emps.map(e => opt(e.id, `${e.name} · ${e.employee_code || ''}`, u.employee_id)).join('')}</select>
         <div style="font-size:11px;color:var(--t3)">Needed to apply for leave.</div></div>
-      ${id ? '' : `<div class="form-group"><label class="form-label">Password *</label><input id="us-pw" type="text" class="form-input" placeholder="At least 6 characters"/></div>`}
+      ${id ? '' : `<div class="form-group"><label class="form-label">Password *</label><input id="us-pw" type="text" class="form-input" placeholder="At least 10 characters"/></div>`}
       <div id="us-err" class="form-err"></div>
     </div>
     <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
@@ -1436,19 +1436,19 @@ async function saveUser(id) {
 }
 async function toggleUserActive(id, active) {
   await PATCH(`/api/users/${id}`, { active: !!active });
-  toast(active ? 'User activated' : 'User deactivated and signed out', active ? '#059669' : 'var(--rose)');
+  toast(active ? 'User activated' : 'User deactivated and signed out', active ? '#237a46' : 'var(--rose)');
   _metaCache = null; refreshCurrentPage();
 }
 function openResetPassword(id, name) {
   openModal(`<div class="modal-box modal-in" style="max-width:420px">${mhead('Reset Password', esc(name))}
-    <div class="modal-body"><div class="form-group"><label class="form-label">New Password</label><input id="rp-pw" type="text" class="form-input" placeholder="At least 6 characters"/></div>
+    <div class="modal-body"><div class="form-group"><label class="form-label">New Password</label><input id="rp-pw" type="text" class="form-input" placeholder="At least 10 characters"/></div>
       <div style="font-size:11px;color:var(--t3)">The user is signed out of all devices.</div><div id="rp-err" class="form-err"></div></div>
     <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="doResetPassword(${id})">Reset</button></div></div>`);
 }
 async function doResetPassword(id) {
   const pw = val('rp-pw');
   const err = document.getElementById('rp-err');
-  if (pw.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.style.display = 'block'; return; }
+  if (pw.length < 10) { err.textContent = 'Password must be at least 10 characters.'; err.style.display = 'block'; return; }
   try { await POST(`/api/users/${id}/reset-password`, { password: pw }); closeModal(); toast('Password reset'); }
   catch (e) { err.textContent = e.message; err.style.display = 'block'; }
 }

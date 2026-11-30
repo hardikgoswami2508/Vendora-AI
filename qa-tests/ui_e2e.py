@@ -146,7 +146,8 @@ def f_login(b):
     p.click("#login-btn")
     p.wait_for_timeout(800)
     rec("E2E-LOGIN-03", "UI: Sign in", "Wrong password shows an error message", p.is_visible("#login-err") and "Invalid" in p.inner_text("#login-err"), p.inner_text("#login-err"))
-    ver = p.evaluate("document.body.innerText.match(/1\\.6\\.1/) ? true : false")
+    expect_ver = os.environ.get("EXPECT_VERSION", "1.7.0")
+    ver = p.evaluate("document.body.innerText.includes(" + json.dumps("Server v" + expect_ver) + ")")
     rec("E2E-LOGIN-04", "UI: Sign in", "Version shown on the login screen", ver, "")
     # forgot password
     p.fill("#login-email", "hm-reset@test.io")
@@ -157,7 +158,7 @@ def f_login(b):
     rec("E2E-LOGIN-05", "UI: Account security", "Forgot password dialog sends a reset link", "reset link has been sent" in p.inner_text("#fg-msg"), p.inner_text("#fg-msg"))
     ctx.close()
     # reset through the link for a test user
-    A("/api/users", "admin", "POST", {"name": "Reset UI", "email": "resetui@test.io", "role": "recruiter", "password": "secret1"})
+    A("/api/users", "admin", "POST", {"name": "Reset UI", "email": "resetui@test.io", "role": "recruiter", "password": "Secret-Pass-1"})
     api("POST", "/api/auth/forgot", {"email": "resetui@test.io"})
     mail = [m for m in A("/api/outbox?q=resetui")[1]["emails"] if "Reset" in m["subject"]][0]
     token = re.search(r"#reset=([\w-]+)", mail["body_text"]).group(1)
@@ -165,12 +166,12 @@ def f_login(b):
     p = ctx.new_page()
     p.goto(WEB + "/#reset=" + token)
     p.wait_for_selector("#rs-1", timeout=5000)
-    p.fill("#rs-1", "brandnew1")
-    p.fill("#rs-2", "brandnew1")
+    p.fill("#rs-1", "Brand-New-1")
+    p.fill("#rs-2", "Brand-New-1")
     p.locator("#auth-modal button", has_text="Reset password").click()
     p.wait_for_timeout(900)
     msg = p.inner_text("#rs-msg")
-    st, j = api("POST", "/api/auth/login", {"email": "resetui@test.io", "password": "brandnew1"})
+    st, j = api("POST", "/api/auth/login", {"email": "resetui@test.io", "password": "Brand-New-1"})
     rec("E2E-LOGIN-06", "UI: Account security", "Reset link opens the new-password form and the new password works", "has been reset" in msg and st == 200, (msg, st))
     ctx.close()
     rec("E2E-LOGIN-07", "UI: Sign in", "No JavaScript errors on the login screen", not errs, errs)
@@ -667,8 +668,8 @@ def f_hr(hr, browser):
         e2 = S(browser, "x", "dev.patel@test.io", temp)
         e2.idle(800)
         forced = e2.page.locator("#fp-1").count() == 1
-        e2.page.fill("#fp-1", "devpatel1")
-        e2.page.fill("#fp-2", "devpatel1")
+        e2.page.fill("#fp-1", "Dev-Patel-1")
+        e2.page.fill("#fp-2", "Dev-Patel-1")
         e2.page.locator("#modal-root button", has_text="Save and continue").click()
         e2.idle(1500)
         rec("E2E-HR-08", "UI: Account security", "First sign-in forces a new password, then the portal opens", forced and e2.page.locator("#fp-1").count() == 0 and e2.clean(allow_http=("403",)), e2.problems())
@@ -823,7 +824,7 @@ def f_hr(hr, browser):
             s.js(f"toggleObTask({t['id']}, true, {oid})", 500)
     emp = A(f"/api/employees/{eid}", "hr")[1]
     rec("E2E-HR-28", "UI: Offboarding", "Add a task and tick every task: employee Exited, login switched off",
-        len(det["tasks"]) == 8 and emp["status"] == "exited" and api("POST", "/api/auth/login", {"email": "dev.patel@test.io", "password": "devpatel1"})[0] == 403 and s.clean(), (len(det["tasks"]), emp["status"], s.problems()))
+        len(det["tasks"]) == 8 and emp["status"] == "exited" and api("POST", "/api/auth/login", {"email": "dev.patel@test.io", "password": "Dev-Patel-1"})[0] == 403 and s.clean(), (len(det["tasks"]), emp["status"], s.problems()))
 
 
 @flow("E2E-EMP", "UI: Self-service", "Employee self-service")
@@ -927,7 +928,7 @@ def f_admin(a, browser):
     a.go("users")
     a.clear()
     a.js("openUserForm()", 1000)
-    a.fill({"us-name": "Pooja Iyer", "us-email": "pooja@test.io", "us-role": "recruiter", "us-title": "Recruiter", "us-pw": "pooja123"})
+    a.fill({"us-name": "Pooja Iyer", "us-email": "pooja@test.io", "us-role": "recruiter", "us-title": "Recruiter", "us-pw": "Pooja-Pass-1"})
     a.click("Create User")
     u = [x for x in A("/api/users")[1] if x["email"] == "pooja@test.io"]
     rec("E2E-ADM-01", "UI: Users & Roles", "Create a user", u and a.clean(), (u[:1], a.problems()))
@@ -940,9 +941,9 @@ def f_admin(a, browser):
     rec("E2E-ADM-03", "UI: Users & Roles", "Deactivate a user", [x for x in A("/api/users")[1] if x["id"] == uid][0]["active"] == 0, "")
     a.js(f"toggleUserActive({uid}, true)", 1000)
     a.js(f"openResetPassword({uid}, 'Pooja')", 800)
-    a.page.fill("#rp-pw", "newpooja1")
+    a.page.fill("#rp-pw", "New-Pooja-1")
     a.click("Reset")
-    rec("E2E-ADM-04", "UI: Users & Roles", "Reset a user's password", api("POST", "/api/auth/login", {"email": "pooja@test.io", "password": "newpooja1"})[0] == 200, "")
+    rec("E2E-ADM-04", "UI: Users & Roles", "Reset a user's password", api("POST", "/api/auth/login", {"email": "pooja@test.io", "password": "New-Pooja-1"})[0] == 200, "")
     # admin settings
     a.go("adminsettings")
     a.clear()
@@ -1047,10 +1048,11 @@ def f_admin(a, browser):
     a.fill({"s-name": "Admin Pruthvi"})
     a.js("saveProfile()", 1000)
     rec("E2E-ADM-19", "UI: Profile", "Update own name on Settings", A("/api/me")[1]["name"] == "Admin Pruthvi" and a.clean(), a.problems())
-    a.fill({"s-pw1": "admin456", "s-pw2": "admin456"})
+    a.fill({"s-pw1": "Admin-Pass-456", "s-pw2": "Admin-Pass-456"})
     a.js("savePassword()", 1000)
-    ok = api("POST", "/api/auth/login", {"email": "admin@vendora.ai", "password": "admin456"})[0] == 200
-    A("/api/me", "admin", "PATCH", {"password": "admin123", "name": "Admin User"})
+    ok = api("POST", "/api/auth/login", {"email": "admin@vendora.ai", "password": "Admin-Pass-456"})[0] == 200
+    # The admin password is left changed for the rest of this suite; run prepare_db.py before the next suite.
+    lib.PW["admin"] = ("admin@vendora.ai", "Admin-Pass-456"); ROLES["admin"] = ("admin@vendora.ai", "Admin-Pass-456")
     rec("E2E-ADM-20", "UI: Profile", "Change own password on Settings", ok and a.clean(), a.problems())
     # logout
     a.js("doLogout()", 800)

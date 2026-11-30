@@ -76,7 +76,9 @@ before, and the change is written to `sg_rule_history`. Every calculation record
 retroactive - confirmed by test `SGK-02` (a rule effective in the far future does not affect a calculation
 made today).
 
-**Field encryption.** NRIC and work-pass numbers are stored via a home-rolled HMAC-SHA256-keystream cipher
+**Field encryption.** NRIC and work-pass numbers are encrypted with AES-256-GCM (the `cryptography` package), keyed from `VENDORA_FIELD_KEY`. The earlier HMAC-keystream cipher is no longer used for new values.
+(Superseded: the text below describes the original stopgap, kept for the record.)
+**Original note.** NRIC and work-pass numbers were first stored via a home-rolled HMAC-SHA256-keystream cipher
 (`encrypt_field`/`decrypt_field`), because the project has zero external dependencies and no vetted AEAD
 library is available offline. **This is an explicitly documented stopgap, not production-grade encryption**
 - see §7.
@@ -129,7 +131,7 @@ payslip.
 These are flagged deliberately rather than papered over, per the brief's own instruction to flag unclear
 items for specialist review instead of inventing an interpretation:
 
-1. **NRIC/work-pass encryption is a stopgap.** HMAC-SHA256-keystream XOR with a server-local key in
+1. **NRIC/work-pass encryption (resolved in Phase 1 security work).** The original HMAC-SHA256-keystream XOR, with its key in
    `app_meta`, not a vetted AEAD cipher (e.g. AES-GCM). It is adequate to avoid storing these fields in
    plaintext, but should be upgraded before this is treated as meeting a formal data-protection standard.
 2. **Lunar/Islamic-calendar public holidays are not computed.** Chinese New Year, Hari Raya Puasa, Hari Raya

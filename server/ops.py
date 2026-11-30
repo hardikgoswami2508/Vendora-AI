@@ -19,6 +19,7 @@ from email.message import EmailMessage
 from email.utils import formataddr, make_msgid
 
 import rbac
+import security
 
 X = None             # index module (bound at import end of index.py)
 NOT_HANDLED = object()
@@ -78,6 +79,7 @@ DEFAULT_SETTINGS = {
              "from_email": "", "from_name": "Vendora AI"},
     "notifications": {"email_copies": True},
     "privacy": {"retention_months": 24, "auto_anonymise": False, "request_due_days": 30,
+                "notice_version": "2026-11-27",  # changes automatically whenever the consent text or notice is edited
                 "careers_consent_text": ("I agree that my personal data and CV will be processed to assess my application "
                                          "for this and similar roles, and kept for up to 24 months unless I ask for it to be deleted."),
                 "privacy_notice": ("We collect the details you provide (name, contact details, CV and cover note) to assess your "
@@ -149,7 +151,11 @@ def migrate(conn):
     c.executescript(SCHEMA)
     _add_cols(c, "users", [("must_change_password", "INTEGER DEFAULT 0"), ("email_notifications", "INTEGER DEFAULT 1")])
     _add_cols(c, "candidates", [("consent_at", "DATETIME"), ("consent_source", "TEXT"), ("consent_text", "TEXT"),
-                                ("consent_ip", "TEXT"), ("anonymised_at", "DATETIME")])
+                                ("consent_ip", "TEXT"), ("anonymised_at", "DATETIME"), ("consent_notice_version", "TEXT")])
+    c.execute("""CREATE TABLE IF NOT EXISTS privacy_notice_versions (
+                 version TEXT PRIMARY KEY, consent_text TEXT, privacy_notice TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)""")
+    # Careers consents recorded before notice versions existed: label them honestly rather than guess a version
+    c.execute("UPDATE candidates SET consent_notice_version='unversioned' WHERE consent_source='careers' AND consent_notice_version IS NULL")
     for key, name, cat, subject, body in SYSTEM_TEMPLATES:
         if not c.execute("SELECT 1 FROM email_templates WHERE key=?", (key,)).fetchone():
             c.execute("INSERT INTO email_templates (key, name, category, subject, body, is_system) VALUES (?,?,?,?,?,1)",
@@ -196,6 +202,14 @@ def settings(conn=None, fresh=False):
     data = _merge(DEFAULT_SETTINGS, stored)
     _settings_cache.update(at=time.time(), data=data)
     return data
+
+
+def record_notice_version(conn, privacy):
+    """Keep the consent statement and privacy notice under their version, so each consent traces to the text shown."""
+    version = privacy.get("notice_version")
+    if version:
+        conn.execute("INSERT OR IGNORE INTO privacy_notice_versions (version, consent_text, privacy_notice) VALUES (?,?,?)",
+                     (version, privacy.get("careers_consent_text"), privacy.get("privacy_notice")))
 
 
 def save_settings(conn, section, values):
@@ -740,14 +754,35 @@ def daily_checks(conn):
 # ════════════════════════════════════════════════════════════════════════════
 # Password and login safety
 # ════════════════════════════════════════════════════════════════════════════
+# Sign-in throttling. Nothing is locked for good: a wait ends on its own, and a correct password is accepted
+# as soon as the wait has passed. Failed attempts are counted over LOCK_WINDOW seconds.
 LOCK_WINDOW = 15 * 60
-LOCK_LIMIT = 5
+ACCOUNT_FREE_FAILURES = 5      # failed sign-ins for one account before waits start
+ACCOUNT_MAX_WAIT = 300         # longest wait for one account, in seconds (it doubles with each failure)
+NETWORK_FAILURE_LIMIT = 30     # failed sign-ins from one address before it is paused for the window
 
 
-def login_locked(conn, email):
-    n = conn.execute("SELECT COUNT(*) FROM login_attempts WHERE email=? AND success=0 AND at>?",
-                     (email, time.time() - LOCK_WINDOW)).fetchone()[0]
-    return n >= LOCK_LIMIT
+def login_wait(conn, email, ip):
+    """Seconds the sign-in must wait before its password is checked (0 = no wait)."""
+    now = time.time()
+    since = now - LOCK_WINDOW
+    row = conn.execute("SELECT COUNT(*) AS n, MAX(at) AS last FROM login_attempts WHERE email=? AND success=0 AND at>?",
+                       (email, since)).fetchone()
+    wait = 0.0
+    if row["n"] >= ACCOUNT_FREE_FAILURES:
+        delay = min(ACCOUNT_MAX_WAIT, 5 * 2 ** (row["n"] - ACCOUNT_FREE_FAILURES))
+        wait = max(wait, row["last"] + delay - now)
+    if ip:
+        times = [r["at"] for r in conn.execute(
+            "SELECT at FROM login_attempts WHERE ip=? AND success=0 AND at>? ORDER BY at DESC LIMIT ?",
+            (ip, since, NETWORK_FAILURE_LIMIT)).fetchall()]
+        if len(times) >= NETWORK_FAILURE_LIMIT:
+            wait = max(wait, times[NETWORK_FAILURE_LIMIT - 1] + LOCK_WINDOW - now)
+    return int(wait) + 1 if wait > 0 else 0
+
+
+def unlock_account(conn, email):
+    conn.execute("DELETE FROM login_attempts WHERE email=? AND success=0", (str(email).lower(),))
 
 
 def record_login(conn, email, ip, success, user=None):
@@ -917,7 +952,7 @@ _reset_log = {}
 
 def public_route(handler, method, path, body):
     conn = X.get_db()
-    ip = handler.client_address[0]
+    ip = handler.client_ip()
     try:
         if method == "POST" and path == "/api/auth/forgot":
             email = str(body.get("email") or "").strip().lower()
@@ -942,8 +977,9 @@ def public_route(handler, method, path, body):
         if method == "POST" and path == "/api/auth/reset":
             token = str(body.get("token") or "")
             pw = str(body.get("password") or "")
-            if len(pw) < 6:
-                raise X.ApiError("Password must be at least 6 characters")
+            problem = security.password_problem(pw)
+            if problem:
+                raise X.ApiError(problem)
             r = conn.execute("SELECT * FROM password_resets WHERE token_hash=? AND used=0", (hashlib.sha256(token.encode()).hexdigest(),)).fetchone()
             if not r or r["expires"] < time.time():
                 raise X.ApiError("This reset link is invalid or has expired. Please request a new one.")
@@ -1001,7 +1037,7 @@ def route(handler, conn, method, path, qs, body, s):
     parts = path.split("/")
     q1 = lambda k, d="": qs.get(k, [d])[0]
     uid = s["user_id"]
-    ip = handler.client_address[0]
+    ip = handler.client_ip()
 
     # ── employee role: no access to global numbers or search ──
     if s["role"] in rbac.SELF_ONLY_ROLES:
@@ -1056,6 +1092,12 @@ def route(handler, conn, method, path, qs, body, s):
                         raise X.ApiError("SMTP security must be starttls, ssl or none")
                 if sec == "company" and "utc_offset" in vals and not re.match(r"^[+-]\d{1,2}:\d{2}$", str(vals["utc_offset"]).strip()):
                     raise X.ApiError("Time zone offset must look like +05:30")
+                if sec == "privacy":
+                    vals.pop("notice_version", None)  # set by the server only
+                    current = settings(conn, fresh=True)["privacy"]
+                    if any(k in vals and vals[k] != current.get(k) for k in ("careers_consent_text", "privacy_notice")):
+                        record_notice_version(conn, current)  # the outgoing wording stays on record under its version
+                        vals["notice_version"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 if sec == "privacy" and "retention_months" in vals:
                     vals["retention_months"] = X.to_int(vals["retention_months"], "Retention months", 1, 120)
                 if sec == "invoice" and "tax_pct" in vals:

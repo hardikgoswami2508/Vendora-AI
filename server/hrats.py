@@ -11,6 +11,8 @@ import time
 from datetime import date, datetime, timedelta
 
 import rbac
+import config
+import security
 
 X = None  # the main server module (bound at start-up to reuse its helpers)
 NOT_HANDLED = object()
@@ -172,7 +174,7 @@ def migrate_and_seed(conn):
                  (SELECT candidate_id FROM interviews WHERE status IN ('scheduled','pending'))""")
 
     done = c.execute("SELECT value FROM app_meta WHERE key='seed_roles_v1'").fetchone()
-    if not done:
+    if not done and config.DEMO:  # demo users and records only
         _seed(c)
         c.execute("INSERT OR REPLACE INTO app_meta (key, value) VALUES ('seed_roles_v1', ?)", (datetime.now().isoformat(),))
 
@@ -794,7 +796,7 @@ def public_route(handler, method, path, body):
         if method == "POST" and path == "/api/public/apply":
             if body.get("website"):  # honeypot field: bots fill it, people never see it
                 return {"success": True, "message": "Thank you for applying."}
-            ip = handler.client_address[0]
+            ip = handler.client_ip()
             now = time.time()
             recent = [t for t in _apply_log.get(ip, []) if now - t < 3600]
             if len(recent) >= 10:
@@ -1299,13 +1301,23 @@ def route(handler, conn, method, path, qs, body, s):
         if method == "POST" and len(parts) == 5 and parts[4] == "reset-password":
             uid = pid(3)
             pw = str(body.get("password") or "")
-            if len(pw) < 6:
-                raise X.ApiError("Password must be at least 6 characters")
+            problem = security.password_problem(pw)
+            if problem:
+                raise X.ApiError(problem)
             if not conn.execute("SELECT 1 FROM users WHERE id=?", (uid,)).fetchone():
                 raise X.ApiError("User not found", 404)
             conn.execute("UPDATE users SET password_hash=? WHERE id=?", (X.hash_password(pw), uid))
             conn.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
             conn.execute("DELETE FROM login_attempts WHERE email=(SELECT LOWER(email) FROM users WHERE id=?) AND success=0", (uid,))
+            conn.commit()
+            return {"success": True}
+        if method == "POST" and len(parts) == 5 and parts[4] == "unlock":
+            uid = pid(3)
+            row = conn.execute("SELECT email FROM users WHERE id=?", (uid,)).fetchone()
+            if not row:
+                raise X.ApiError("User not found", 404)
+            X.ops.unlock_account(conn, row["email"])
+            X.ops.audit(conn, s, "unlocked", "users", uid, row["email"])
             conn.commit()
             return {"success": True}
         if method in ("POST", "PATCH"):
@@ -1340,8 +1352,9 @@ def route(handler, conn, method, path, qs, body, s):
                     if not f.get(req):
                         raise X.ApiError(f"{req.title()} is required")
                 pw = str(body.get("password") or "")
-                if len(pw) < 6:
-                    raise X.ApiError("Password must be at least 6 characters")
+                problem = security.password_problem(pw)
+                if problem:
+                    raise X.ApiError(problem)
                 if f["role"] == "vendor" and not f.get("vendor_id"):
                     raise X.ApiError("Choose the vendor company for a Vendor Partner user")
                 if conn.execute("SELECT 1 FROM users WHERE LOWER(email)=?", (f["email"],)).fetchone():

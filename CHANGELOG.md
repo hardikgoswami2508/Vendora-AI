@@ -1,5 +1,37 @@
 # Vendora AI: Change Log
 
+## Unreleased: design round 3 (visual refresh)
+
+- New look across the app: a soft lavender background, white rounded cards, lime green for primary actions and the current page, pastel colours for KPI tiles, and soft filled status pills without symbol prefixes. Text and pill colours meet WCAG 2.1 AA contrast.
+- Font: Poppins (Google Fonts, already allowed by the content security policy) replaces Plus Jakarta Sans and Inter in the app, the careers page and the offer page.
+- Icons: one outline icon set (`VIcon` in `client/theme.js`) for the navigation, the top bar and button icons. Leading emoji in buttons (add, upload, download, calendar and similar) are shown as outline icons.
+- Sidebar: a slim icon rail that expands with labels and section names on hover or keyboard focus. A "Keep menu open" button pins it open (remembered in the browser). Sign out is at the bottom of the rail. The phone drawer is unchanged.
+- Top bar: account chip with name and role, notification and search controls restyled.
+- Main dashboard (Admin, Recruiter, HR, Management) rebuilt: KPI tiles with this-month and last-month counts, a weekly hiring activity chart (new candidates, interviews held and interviews already scheduled ahead), a submitted vs progressed chart for open requirements, a hiring-in-progress card per open requirement, items needing attention under the greeting, recent candidates, hiring pipeline, top vendors, upcoming interviews and recent activity.
+- `GET /api/stats` (unscoped roles only) returns a new read-only `dashboard` block: weekly counts, this-month and last-month counts, and open requirements with submitted, progressed and hired counts. Scoped roles (vendor partner, hiring manager) and employees are unchanged.
+- Fix: the Workspace section header lost its collapse chevron after sign-in.
+- Careers and offer pages use the same palette and font.
+
+## Unreleased: security Phase 1 (audit actions)
+
+- Demo accounts are created only when `VENDORA_DEMO=1` (`start.py` sets it for local use). Their default passwords must be changed at first sign-in. With demo mode off, a demo account still on its default password is deactivated at start-up. The printed default admin password is removed from the console output.
+- Administrator: `VENDORA_ADMIN_EMAIL` and `VENDORA_ADMIN_PASSWORD` create the first administrator and restore one if none is active.
+- Manual candidates are no longer given a random AI score. The score stays blank until a CV is analysed or the team enters one.
+- Careers consent records now store the privacy notice version shown to the applicant. Editing the consent wording or notice creates a new version automatically; the wording of every version is kept on record.
+- Responses carry a Content-Security-Policy, `nosniff`, a referrer policy and a permissions policy. CORS is limited to the origins in `VENDORA_CORS_ORIGINS`. The Caddy configuration sends Strict-Transport-Security. Note: the policy allows inline scripts and styles because the single-page app uses them; removing that is planned work.
+- Passwords must be at least 10 characters and must not be on a short list of common passwords.
+- Sign-in throttling no longer locks an account for 15 minutes after five failures. After five failures an account waits 5 seconds, doubling with each further failure up to 5 minutes; an address is paused for 15 minutes after 30 failures. Administrators can clear a wait with the new unlock endpoint `POST /api/users/{id}/unlock`.
+- NRIC and work-pass numbers use AES-256-GCM from the `cryptography` package, with the key in `VENDORA_FIELD_KEY` instead of the database. Values saved by earlier builds are upgraded automatically at the first start with the key set, and the old key row is removed.
+- CSV exports neutralise spreadsheet formulas: cells starting with `=`, `+`, `-`, `@`, tab or carriage return are prefixed with an apostrophe.
+- New checks: `qa-tests/policy_test.py` (34 Phase 1 checks on its own temporary servers) and `qa-tests/prepare_db.py` (resets demo passwords in a QA database before a suite).
+
+## Unreleased: design round 2 (navigation, accessibility, phone layout)
+
+- Sidebar sections (Workspace, My Workspace, People, Reports, Admin and Singapore Compliance) can be collapsed and expanded. The state is remembered in each browser, and a section that contains the current page always opens.
+- Demo sign-in panel: the panel is shown only when the server reports that demo logins are enabled (`VENDORA_DEMO`). The login form is no longer prefilled.
+- Accessibility: muted text and status badges meet WCAG 2.1 AA contrast; form controls and icon buttons have accessible names; the login screen, navigation, and main content are landmarks; navigation items and top-bar controls work with the keyboard (Enter and Space); a visible focus outline; reduced-motion support; decorative icons are hidden from screen readers. An automated axe-core scan reports no violations on the login, careers, dashboard, candidates and requirements pages at 1280 px and 390 px (previously 2 to 7 rule types per page).
+- Phone layout (600 px and narrower): the sidebar opens as a drawer from a menu button, wide tables scroll horizontally within their card, and the top bar and dialogs fit the screen.
+
 ## Version 1.7.0: Singapore MOM employment compliance (November 2026)
 
 A native extension of the Employees module covering Singapore Ministry of Manpower (MOM) Employment Act

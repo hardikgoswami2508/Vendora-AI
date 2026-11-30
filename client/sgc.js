@@ -13,21 +13,21 @@
   .sg-flag{border:1px solid var(--b);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
   .sg-flag-head{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
   .sg-flag-title{font-size:12px;font-weight:700;color:var(--t)}
-  .sg-flag-count{font-size:11px;font-weight:800;color:#fff;background:var(--amber);border-radius:99px;padding:1px 8px}
-  .sg-flag-count.ok{background:#059669}
+  .sg-flag-count{font-size:11px;font-weight:600;color:#fff;background:var(--amber);border-radius:99px;padding:1px 8px}
+  .sg-flag-count.ok{background:#237a46}
   .sg-flag-body{margin-top:8px;display:none}
   .sg-flag.open .sg-flag-body{display:block}
   .sg-flag-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--b2)}
   .sg-flag-row:last-child{border-bottom:none}
   .b-pending_approval2,.b-draft2{background:var(--adm);color:var(--amber);border-color:var(--amb)}
-  .b-confirmed,.b-approved2{background:rgba(5,150,105,.08);color:#059669;border-color:rgba(5,150,105,.25)}
+  .b-confirmed,.b-approved2{background:rgba(5,150,105,.08);color:#237a46;border-color:rgba(5,150,105,.25)}
   .b-disputed{background:var(--rdim);color:var(--rose);border-color:var(--rb)}
   .b-exempted{background:var(--s3);color:var(--t2);border-color:var(--b)}
   .b-unpaid{background:var(--rdim);color:var(--rose);border-color:var(--rb)}
   .b-generated{background:var(--vdim);color:var(--violet);border-color:var(--vb)}
   .b-issued{background:var(--cdim);color:var(--cyan);border-color:var(--cb)}
   .sg-chip{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;border:1px solid var(--b)}
-  .sg-chip.yes{color:#059669;border-color:rgba(5,150,105,.3);background:rgba(5,150,105,.06)}
+  .sg-chip.yes{color:#237a46;border-color:rgba(5,150,105,.3);background:rgba(5,150,105,.06)}
   .sg-chip.no{color:var(--t3);border-color:var(--b);background:var(--s3)}
   .sg-rule-card{border:1px solid var(--b);border-radius:10px;padding:12px 14px;margin-bottom:10px}
   .sg-rule-key{font-family:monospace;font-size:11px;background:var(--s3);padding:1px 6px;border-radius:4px}

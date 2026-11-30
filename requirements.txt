@@ -1,0 +1,3 @@
+# Runtime dependencies. Install with: pip install -r requirements.txt
+# AES-GCM for the Singapore identity fields (NRIC, work pass numbers). Pure-Python fallback does not exist, so this is required.
+cryptography>=43.0

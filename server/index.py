@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Vendora AI — Backend API Server
-Python 3 + SQLite | No external dependencies required
+Python 3 + SQLite | One dependency: cryptography (see requirements.txt)
 Runs on port 8000
 """
 
@@ -13,7 +13,6 @@ import hashlib
 import hmac
 import mimetypes
 mimetypes.add_type("application/javascript", ".js")  # Windows registries sometimes map .js to text/plain
-import random
 import re
 import secrets
 import os
@@ -25,8 +24,6 @@ from datetime import datetime, timedelta, date
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("VENDORA_DB", os.path.join(BASE_DIR, "vendora.db"))
-# Demo sign-in panel and prefilled demo credentials on the login screen. Set VENDORA_DEMO_LOGINS=0 on hosted instances.
-DEMO_LOGINS = os.environ.get("VENDORA_DEMO_LOGINS", "1").strip().lower() not in ("0", "false", "no", "off")
 CLIENT_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "client"))
 UPLOAD_DIR = os.environ.get("VENDORA_UPLOADS", os.path.join(BASE_DIR, "uploads"))
 MAX_CV_BYTES = 10 * 1024 * 1024  # 10 MB per CV
@@ -36,6 +33,9 @@ if BASE_DIR not in sys.path:
 import cv_extract   # noqa: E402  (offline CV text extraction)
 import cv_analyzer  # noqa: E402  (offline CV parsing and scoring)
 import cv_preview   # noqa: E402  (in-browser preview of Word / text CVs)
+import config       # noqa: E402  (environment settings)
+import security     # noqa: E402  (passwords, demo accounts, bootstrap admin)
+from security import hash_password, verify_password, security_headers  # noqa: E402
 import rbac         # noqa: E402  (roles and permissions)
 import hrats        # noqa: E402  (ATS, HR, users)
 import ops          # noqa: E402  (settings, notifications, email, audit, privacy)
@@ -108,25 +108,7 @@ def delete_session(token):
         conn.close()
 
 
-# ─── Password hashing (salted PBKDF2; legacy unsalted SHA-256 still accepted) ─
-def hash_password(pw):
-    salt = secrets.token_hex(16)
-    dk = hashlib.pbkdf2_hmac("sha256", pw.encode(), salt.encode(), 200_000).hex()
-    return f"pbkdf2${salt}${dk}"
-
-
-def verify_password(pw, stored):
-    if not stored:
-        return False
-    if stored.startswith("pbkdf2$"):
-        try:
-            _, salt, dk = stored.split("$", 2)
-        except ValueError:
-            return False
-        test = hashlib.pbkdf2_hmac("sha256", pw.encode(), salt.encode(), 200_000).hex()
-        return hmac.compare_digest(test, dk)
-    # Legacy format from earlier builds
-    return hmac.compare_digest(hashlib.sha256(pw.encode()).hexdigest(), stored)
+# Password hashing and the account policy live in security.py
 
 
 # ─── Input helpers ───────────────────────────────────────────────────────────
@@ -349,16 +331,20 @@ def init_db():
     def pd(days):
         return (today + timedelta(days=days)).strftime("%b %d, %Y")
 
-    # Seed default admin user
-    c.execute("SELECT id FROM users WHERE email=?", ("admin@vendora.ai",))
-    if not c.fetchone():
-        c.execute("""INSERT INTO users (name, email, password_hash, role)
-                     VALUES (?, ?, ?, ?)""",
+    # First-start accounts. The demo admin exists only when VENDORA_DEMO is on; its forced password change
+    # is applied by security.apply_account_policy at the end of init_db.
+    if config.DEMO:
+        c.execute("INSERT OR IGNORE INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)",
                   ("Admin User", "admin@vendora.ai", hash_password("admin123"), "admin"))
+    # Bootstrap administrator from VENDORA_ADMIN_EMAIL / VENDORA_ADMIN_PASSWORD, only while no administrator exists.
+    if (config.ADMIN_EMAIL and not security.password_problem(config.ADMIN_PASSWORD)
+            and not c.execute("SELECT 1 FROM users WHERE role='admin'").fetchone()):
+        c.execute("INSERT OR IGNORE INTO users (name, email, password_hash, role) VALUES ('Administrator', ?, ?, 'admin')",
+                  (config.ADMIN_EMAIL, hash_password(config.ADMIN_PASSWORD)))
 
     # Seed vendors
     c.execute("SELECT COUNT(*) FROM vendors")
-    if c.fetchone()[0] == 0:
+    if config.DEMO and c.fetchone()[0] == 0:  # demo data only
         vendors = [
             ("Nexus Tech Solutions", "Arjun Mehta", "arjun@nexustech.io", "+1 415-920-3340", "51-200", "San Francisco, CA",
              '["React","Node.js","AWS","TypeScript"]', 8, 4.8, "active",
@@ -498,6 +484,7 @@ def init_db():
     ats2.migrate(conn)
     hr2.migrate(conn)
     sgc.migrate(conn)
+    security.apply_account_policy(conn)
 
     conn.commit()
     conn.close()
@@ -532,6 +519,80 @@ def rows_dict(rows):
 def log_activity(conn, action, entity, entity_id, description, user_id=1):
     conn.execute("""INSERT INTO activity_log (action,entity,entity_id,description,user_id)
                     VALUES (?,?,?,?,?)""", (action, entity, entity_id, description, user_id))
+
+# ─── Dashboard trend data (design round 3) ───────────────────────────────────
+def _as_date(value):
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def dashboard_extras(conn, weeks_back=7, weeks_ahead=2):
+    """Read-only figures for the dashboard charts. Organisation-wide, so only the unscoped stats branch uses it.
+
+    weekly: candidates added, interviews (held and scheduled) and hires per week, from weeks_back weeks
+            before the current week to weeks_ahead weeks after it.
+    month:  counts for this calendar month and the previous one, for the KPI tile trend lines.
+    requirements: open and in-progress requirements (nearest deadline first) with submitted,
+            progressed (shortlisted or later) and hired counts, and the furthest stage reached.
+    """
+    today = date.today()
+    start = today - timedelta(days=today.weekday()) - timedelta(weeks=weeks_back)
+    n = weeks_back + weeks_ahead + 1
+    end = start + timedelta(weeks=n)
+    rng = (start.isoformat(), end.isoformat())
+
+    def weekly(sql):
+        out = [0] * n
+        for (d,) in conn.execute(sql, rng).fetchall():
+            dd = _as_date(d)
+            if dd:
+                i = (dd - start).days // 7
+                if 0 <= i < n:
+                    out[i] += 1
+        return out
+
+    trend = {
+        "weeks": [(start + timedelta(weeks=i)).isoformat() for i in range(n)],
+        "current": weeks_back,
+        "candidates": weekly("SELECT created_at FROM candidates WHERE date(created_at) >= ? AND date(created_at) < ?"),
+        "interviews": weekly("SELECT interview_date FROM interviews WHERE interview_date >= ? AND interview_date < ?"),
+        "hires": weekly("SELECT created_at FROM stage_history WHERE to_stage='hired' AND date(created_at) >= ? AND date(created_at) < ?"),
+    }
+
+    this_month = today.replace(day=1)
+    last_month = (this_month - timedelta(days=1)).replace(day=1)
+    next_month = (this_month + timedelta(days=32)).replace(day=1)
+
+    def month_pair(sql):
+        cur = conn.execute(sql, (this_month.isoformat(), next_month.isoformat())).fetchone()[0]
+        prev = conn.execute(sql, (last_month.isoformat(), this_month.isoformat())).fetchone()[0]
+        return [cur, prev]
+
+    month = {
+        "vendors": month_pair("SELECT COUNT(*) FROM vendors WHERE date(created_at) >= ? AND date(created_at) < ?"),
+        "requirements": month_pair("SELECT COUNT(*) FROM requirements WHERE date(created_at) >= ? AND date(created_at) < ?"),
+        "candidates": month_pair("SELECT COUNT(*) FROM candidates WHERE date(created_at) >= ? AND date(created_at) < ?"),
+        "interviews": month_pair("SELECT COUNT(*) FROM interviews WHERE interview_date >= ? AND interview_date < ?"),
+    }
+
+    reqs = rows_dict(conn.execute("""SELECT r.id, r.title, r.client, r.status, r.priority, r.deadline,
+            COALESCE(r.headcount, 1) AS headcount,
+            (SELECT COUNT(*) FROM candidates c WHERE c.requirement_id=r.id) AS submitted,
+            (SELECT COUNT(*) FROM candidates c WHERE c.requirement_id=r.id
+                AND c.stage IN ('shortlisted','interview','offer','hired')) AS progressed,
+            (SELECT COUNT(*) FROM candidates c WHERE c.requirement_id=r.id AND c.stage='hired') AS hired
+        FROM requirements r WHERE r.status != 'closed'
+        ORDER BY (r.deadline IS NULL OR r.deadline = ''), r.deadline, r.id LIMIT 6""").fetchall())
+    order = {s: i for i, s in enumerate(hrats.STAGES)}
+    for r in reqs:
+        stages = [row[0] for row in conn.execute(
+            "SELECT stage FROM candidates WHERE requirement_id=? AND stage IS NOT NULL AND stage != 'rejected'", (r["id"],)).fetchall()]
+        stages = [s for s in stages if s in order]
+        r["furthest_stage"] = max(stages, key=lambda s: order[s]) if stages else None
+    return {"trend": trend, "month": month, "requirements": reqs}
+
 
 # ─── Domain helpers ──────────────────────────────────────────────────────────
 def adjust_placements(conn, vendor_id, delta):
@@ -819,10 +880,25 @@ class VendoraHandler(BaseHTTPRequestHandler):
         pass  # Suppress default logging
 
     # ── Response helpers ──
-    def cors_headers(self):
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type,Authorization")
+    def client_ip(self):
+        """The visitor's address. Behind the reverse proxy (VENDORA_TRUST_PROXY=1) it is the address the proxy records."""
+        if config.TRUST_PROXY:
+            forwarded = [p.strip() for p in self.headers.get("X-Forwarded-For", "").split(",") if p.strip()]
+            if forwarded:
+                return forwarded[-1]
+        return self.client_address[0]
+
+    def end_headers(self):
+        # Every response: security headers, and CORS only for origins listed in VENDORA_CORS_ORIGINS
+        origin = self.headers.get("Origin", "")
+        self.send_header("Vary", "Origin")
+        if origin and origin in config.CORS_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type,Authorization")
+        for name, value in security_headers():
+            self.send_header(name, value)
+        super().end_headers()
 
     def send_json(self, data, status=200):
         body = json.dumps(data, default=str).encode()
@@ -830,7 +906,6 @@ class VendoraHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
-        self.cors_headers()
         self.end_headers()
         self.wfile.write(body)
 
@@ -844,14 +919,12 @@ class VendoraHandler(BaseHTTPRequestHandler):
         safe = "".join(ch for ch in f.filename if ch.isalnum() or ch in " ._-()") or "cv"
         self.send_header("Content-Disposition", f'attachment; filename="{safe}"')
         self.send_header("Cache-Control", "no-store")
-        self.cors_headers()
         self.send_header("Access-Control-Expose-Headers", "Content-Disposition")
         self.end_headers()
         self.wfile.write(f.data)
 
     def do_OPTIONS(self):
         self.send_response(204)
-        self.cors_headers()
         self.end_headers()
 
     def get_body(self):
@@ -924,7 +997,7 @@ class VendoraHandler(BaseHTTPRequestHandler):
                 return self.handle_login()
             if method == "GET" and path == "/api/health":
                 return self.send_json({"status": "ok", "time": datetime.now().isoformat(),
-                                       "version": APP_VERSION, "build": APP_BUILD, "app": "vendora", "demo_logins": DEMO_LOGINS})
+                                       "version": APP_VERSION, "build": APP_BUILD, "app": "vendora", "demo_logins": config.DEMO})
 
             matched, perm = rbac.rule_for(method, path)
             if matched and perm == "public":
@@ -958,7 +1031,7 @@ class VendoraHandler(BaseHTTPRequestHandler):
                 if result is hrats.NOT_HANDLED:
                     handler = getattr(self, f"handle_{method.lower()}")
                     result = handler(conn, path, qs, body, session)
-                ops.after_request(conn, session, method, path, qs, body, before, result, self.client_address[0])
+                ops.after_request(conn, session, method, path, qs, body, before, result, self.client_ip())
                 if isinstance(result, FileResponse):
                     return self.send_file(result)
                 if isinstance(result, tuple):
@@ -1009,10 +1082,11 @@ class VendoraHandler(BaseHTTPRequestHandler):
         if not email or not password:
             raise ApiError("Email and password are required")
         conn = get_db()
-        ip = self.client_address[0]
+        ip = self.client_ip()
         try:
-            if ops.login_locked(conn, email):
-                raise ApiError("Too many failed sign-in attempts. Please wait 15 minutes or reset your password.", 429)
+            wait = ops.login_wait(conn, email, ip)
+            if wait:
+                raise ApiError(f"Too many failed sign-in attempts. Please try again in {wait} seconds.", 429)
             user = conn.execute("SELECT * FROM users WHERE LOWER(email)=?", (email,)).fetchone()
             if not user or not verify_password(password, user["password_hash"]):
                 ops.record_login(conn, email, ip, False, dict(user) if user else None)
@@ -1108,6 +1182,7 @@ class VendoraHandler(BaseHTTPRequestHandler):
                 LIMIT 5""").fetchall())
             stats["activity"] = rows_dict(conn.execute(
                 "SELECT * FROM activity_log ORDER BY id DESC LIMIT 8").fetchall())
+            stats["dashboard"] = dashboard_extras(conn)
             return stats
 
         if path == "/api/vendors":
@@ -1485,8 +1560,8 @@ class VendoraHandler(BaseHTTPRequestHandler):
             name = str(body.get("name", "")).strip()
             if not name:
                 raise ApiError("Candidate name is required")
-            score = body.get("score")
-            score = random.randint(70, 95) if score in (None, "") else to_int(score, "AI score", 0, 100)
+            # Manual candidates stay unscored (NULL) until a CV is analysed or the team enters a score
+            score = to_int(body.get("score"), "AI score", 0, 100, allow_none=True)
             status = check_enum(body.get("status", "active"), CAND_STATUSES, "status")
             if session["role"] != "vendor":
                 hrats.check_can_place(session, status)
@@ -1607,8 +1682,9 @@ class VendoraHandler(BaseHTTPRequestHandler):
                     raise ApiError("That email is already in use", 409)
                 updates.append("email=?"); params.append(email)
             if body.get("password"):
-                if len(str(body["password"])) < 6:
-                    raise ApiError("Password must be at least 6 characters")
+                problem = security.password_problem(str(body["password"]))
+                if problem:
+                    raise ApiError(problem)
                 updates.append("password_hash=?"); params.append(hash_password(str(body["password"])))
             if updates:
                 params.append(uid)
@@ -1689,7 +1765,7 @@ class VendoraHandler(BaseHTTPRequestHandler):
                 "experience": text, "location": text, "salary": text, "notes": text,
                 "vendor_id": lambda x: ref_exists(conn, "vendors", x or None),
                 "requirement_id": lambda x: ref_exists(conn, "requirements", x or None),
-                "score": lambda x: to_int(x, "AI score", 0, 100),
+                "score": lambda x: to_int(x, "AI score", 0, 100, allow_none=True),
                 "status": lambda x: check_enum(x, CAND_STATUSES, "status"),
             })
             if "skills" in body:
@@ -1714,7 +1790,7 @@ class VendoraHandler(BaseHTTPRequestHandler):
                 elif new["requirement_id"] != c["requirement_id"] and c["cv_text"]:
                     # score was edited by hand together with the requirement: keep the team's score
                     rescore_candidate(conn, eid, update_notes=False)
-                    conn.execute("UPDATE candidates SET score=? WHERE id=?", (to_int(body["score"], "AI score", 0, 100), eid))
+                    conn.execute("UPDATE candidates SET score=? WHERE id=?", (to_int(body["score"], "AI score", 0, 100, allow_none=True), eid))
                 if "status" in body and body["status"] != c["status"]:
                     hrats.sync_stage_from_status(conn, session, eid, c, body["status"])
                     action = "placed" if body["status"] == "placed" else "updated"
@@ -1888,7 +1964,7 @@ def run(port=PORT):
     server = VendoraServer(("0.0.0.0", port), VendoraHandler)
     print(f"🚀 Vendora AI {APP_VERSION} API running on http://localhost:{port}", flush=True)
     print(f"🚀 Vendora AI API running on http://localhost:{port}", flush=True)
-    print(f"   Default login: admin@vendora.ai / admin123", flush=True)
+    print(f"   Demo accounts: {'on (VENDORA_DEMO=1)' if config.DEMO else 'off'}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -16,6 +16,7 @@ from datetime import date, datetime, timedelta
 import rbac
 import ops
 import hrats
+import config
 
 X = None
 NOT_HANDLED = ops.NOT_HANDLED
@@ -113,14 +114,15 @@ def migrate(conn):
         for yr in (y, y + 1):
             for md, name in (("01-26", "Republic Day"), ("08-15", "Independence Day"), ("10-02", "Gandhi Jayanti"), ("12-25", "Christmas")):
                 c.execute("INSERT OR IGNORE INTO holidays (holiday_date, name) VALUES (?,?)", (f"{yr}-{md}", name))
-        # Self-service demo login for the consultant Rahul Dev
+        c.execute("INSERT OR REPLACE INTO app_meta (key, value) VALUES ('seed_hr2_v1', ?)", (datetime.now().isoformat(),))
+    # Demo self-service login for the consultant Rahul Dev (VENDORA_DEMO only). Checked on every start.
+    if config.DEMO and not c.execute("SELECT 1 FROM users WHERE LOWER(email)='consultant@vendora.ai'").fetchone():
         emp = c.execute("SELECT id, name FROM employees WHERE candidate_id=5").fetchone() or \
             c.execute("SELECT id, name FROM employees WHERE employment_type='Consultant' ORDER BY id LIMIT 1").fetchone()
-        if emp and not c.execute("SELECT 1 FROM users WHERE LOWER(email)='consultant@vendora.ai'").fetchone():
+        if emp:
             c.execute("""INSERT INTO users (name, email, password_hash, role, title, employee_id, active)
                          VALUES (?, 'consultant@vendora.ai', ?, 'employee', 'Consultant', ?, 1)""",
                       (emp["name"], X.hash_password("demo123"), emp["id"]))
-        c.execute("INSERT OR REPLACE INTO app_meta (key, value) VALUES ('seed_hr2_v1', ?)", (datetime.now().isoformat(),))
     _hol["at"] = 0
 
 

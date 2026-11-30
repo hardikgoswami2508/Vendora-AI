@@ -8,36 +8,38 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#f4f6f9;--t:#1e2a4a;--t2:#4a5568;--t3:#58637a;--b:rgba(30,40,80,.12);--acid:#2d5be3;--acid2:#1e47cc;--rose:#e11d48;--green:#059669}
+/* Vendora design round 3 */
+:root{--bg:#edeef6;--t:#1b1c24;--t2:#454859;--t3:#5f6275;--b:rgba(28,30,60,.1);--acid:#5b4fd6;--acid2:#4a3fc2;--rose:#bb2a4a;--green:#237a46;--lime:#d6f26b;--lime2:#c8e74f;--lime-b:#bcdc42;--ink:#1b1c24;--shadow:0 1px 2px rgba(28,30,60,.04),0 8px 24px rgba(28,30,60,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
-.top{background:linear-gradient(135deg,#2d5be3,#1e3a8a);color:#fff;padding:22px 16px 60px;text-align:center}
-.top h1{font-size:24px;font-weight:800;margin-top:6px}.top p{opacity:.85;font-size:14px;margin-top:4px}
+body{font-family:'Poppins',system-ui,Arial,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;-webkit-font-smoothing:antialiased}
+.top{background:radial-gradient(520px 260px at 88% 0%,rgba(214,242,107,.28),transparent 65%),radial-gradient(520px 300px at 8% 100%,rgba(165,147,242,.35),transparent 65%),linear-gradient(135deg,#1b1c24,#2b2a45);color:#fff;padding:26px 16px 64px;text-align:center}
+.top h1{font-size:26px;font-weight:600;margin-top:6px;letter-spacing:-.01em}.top p{color:#d9dbe8;font-size:14px;margin-top:4px}
 .wrap{max-width:900px;margin:-40px auto 40px;padding:0 16px;display:grid;gap:16px}
-.panel{background:#fff;border:1px solid var(--b);border-radius:14px;box-shadow:0 4px 20px rgba(30,40,80,.07);overflow:hidden}
-.panel-body{padding:22px}
-iframe{width:100%;height:760px;border:0;display:block;background:#f4f6f9}
-.btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:14px;font-weight:700;padding:11px 20px;border-radius:9px;cursor:pointer;border:none;background:var(--acid);color:#fff}
-.btn:hover{background:var(--acid2)}.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-ghost{background:#fff;color:var(--t2);border:1px solid var(--b)}.btn-ghost:hover{background:#f4f6f9}
-.btn-red{background:#fff;color:var(--rose);border:1px solid rgba(225,29,72,.3)}
-label{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--t3);text-transform:uppercase;display:block;margin-bottom:6px}
-.input{width:100%;border:1px solid rgba(30,40,80,.18);border-radius:9px;padding:11px 12px;font-size:15px;font-family:inherit;color:var(--t);outline:none}
-.input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(45,91,227,.12)}
+.panel{background:#fff;border:0;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.panel-body{padding:24px}
+iframe{width:100%;height:760px;border:0;display:block;background:#f3f4fa}
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:14px;font-weight:600;padding:11px 20px;border-radius:11px;cursor:pointer;border:1px solid var(--lime-b);background:var(--lime);color:var(--ink)}
+.btn:hover{background:var(--lime2)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{background:#fff;color:var(--t);border:1px solid var(--b)}.btn-ghost:hover{background:#f3f4fa}
+.btn-red{background:#fff;color:var(--rose);border:1px solid #f7c8d3}.btn-red:hover{background:#fde9ed}
+label{font-size:12px;font-weight:500;color:var(--t2);display:block;margin-bottom:6px}
+.input{width:100%;border:1px solid #dfe1ec;border-radius:11px;padding:11px 13px;font-size:15px;font-family:inherit;color:var(--t);outline:none}
+.input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(91,79,214,.13)}
 .sig{font-family:'Brush Script MT','Segoe Script',cursive;font-size:26px}
-.msg{border-radius:10px;padding:12px 14px;font-size:14px;box-shadow:0 4px 16px rgba(30,40,80,.08)}
-.ok{background:#ecfdf5;border:1px solid rgba(5,150,105,.25);color:#047857}
-.err{background:#fff1f2;border:1px solid rgba(225,29,72,.2);color:var(--rose)}
-.info{background:#eff6ff;border:1px solid rgba(45,91,227,.2);color:#1e3a8a}
+.msg{border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:var(--shadow)}
+.ok{background:#e1f5e8;border:1px solid #bfe7cd;color:var(--green)}
+.err{background:#fde9ed;border:1px solid #f7c8d3;color:var(--rose)}
+.info{background:#efedfd;border:1px solid #dcd7fa;color:#3b2fa8}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--t2);line-height:1.5;cursor:pointer}
 .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--acid)}
-h2{font-size:18px;font-weight:800;margin-bottom:14px}
+h2{font-size:18px;font-weight:600;margin-bottom:14px}
 </style>
 </head>
 <body>
-<div class="top"><div style="font-size:13px;font-weight:700;opacity:.9" id="co">&nbsp;</div><h1 id="title">Your offer</h1><p id="sub">&nbsp;</p></div>
+<div class="top"><div style="font-size:13px;font-weight:600;color:#d6f26b" id="co">&nbsp;</div><h1 id="title">Your offer</h1><p id="sub">&nbsp;</p></div>
 <div class="wrap" id="app"><div class="panel"><div class="panel-body">Loading your offer…</div></div></div>
 <script>
 const API_PORT = '8000';
@@ -77,7 +79,7 @@ function render(extraMsg) {
       <div id="msg"></div>
       <div style="display:grid;gap:14px;margin-top:6px">
         <div><label for="nm">Full name (electronic signature)</label><input id="nm" class="input" autocomplete="name" oninput="document.getElementById('prev').textContent=this.value"/>
-          <div class="sig" id="prev" style="min-height:38px;margin-top:6px;color:#1e2a4a"></div></div>
+          <div class="sig" id="prev" style="min-height:38px;margin-top:6px;color:#1b1c24"></div></div>
         <label class="check" style="text-transform:none;letter-spacing:0;font-weight:400"><input type="checkbox" id="ag"/> I have read and accept the terms of this offer, and I agree that typing my name above is my electronic signature.</label>
         <div class="row"><button class="btn" id="acc" onclick="respond('accept')">Accept and sign offer</button>
           <button class="btn btn-red" onclick="document.getElementById('dec').style.display='block'">Decline</button>

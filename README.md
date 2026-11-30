@@ -10,7 +10,7 @@ python3 start.py
 
 The app opens at **http://localhost:3000** (the API also serves the app at **http://localhost:8000**).
 
-**Login:** `admin@vendora.ai` / `admin123` (other demo roles below). The public careers page is at **http://localhost:3000/careers.html**.
+**Login (local demo):** `admin@vendora.ai` / `admin123` (other demo roles below). Each demo account must choose a new password at its first sign-in. The public careers page is at **http://localhost:3000/careers.html**.
 
 ### Demo logins
 
@@ -34,7 +34,7 @@ The login screen lists these accounts; click one to fill the form. The public ca
 4. Review the leave policy, privacy notice and retention period, invoice tax and bank details.
 5. **Singapore Compliance (if you employ staff in Singapore):** under **Singapore Compliance → SG Profiles**, add each Singapore-based employee's compliance profile (NRIC/work pass, salary basis, contractual hours). Under **SG Public Holidays**, confirm this year's lunar/Islamic-calendar holiday dates (Chinese New Year, Hari Raya, Vesak Day, Deepavali) - only the 4 fixed-date holidays are pre-filled. Register any clock-in devices under **Attendance & Devices**. See `SINGAPORE_MOM_COMPLIANCE.md` for the full setup and validation notes.
 
-Requirements: Python 3.8 or later and a modern browser. No npm or pip installs are needed.
+Requirements: Python 3.8 or later and a modern browser. One package is needed: `pip install -r requirements.txt` (the `cryptography` package, which encrypts the Singapore NRIC and work-pass fields). No npm installs are needed.
 
 Optional environment variables:
 
@@ -44,6 +44,11 @@ Optional environment variables:
 | `VENDORA_WEB_PORT` | 3000 | Frontend port |
 | `VENDORA_DB` | `server/vendora.db` | SQLite database file |
 | `VENDORA_UPLOADS` | `server/uploads` | Folder for uploaded CV files |
+| `VENDORA_DEMO` | `1` with `start.py`, otherwise off | Demo accounts (admin@, recruiter@, hr@, manager@, leadership@, consultant@, vendor@) and the demo sign-in panel. They are created only when this is `1`; their passwords must be changed at first sign-in. With it off, any demo account still using its demo password is deactivated at start-up. Never enable it on a hosted instance. |
+| `VENDORA_ADMIN_EMAIL` / `VENDORA_ADMIN_PASSWORD` | (unset) | Administrator for a new database. Also restores an administrator if none is active (for example after the demo accounts are switched off). The password must be at least 10 characters and not a common one. |
+| `VENDORA_FIELD_KEY` | (unset) | Key for the Singapore NRIC and work-pass fields (AES-256-GCM). At least 32 random characters. Keep a copy somewhere safe: without it those fields cannot be read. `start.py` uses a development key on your computer only. |
+| `VENDORA_CORS_ORIGINS` | (empty) | Browser addresses allowed to call the API directly, comma-separated. A hosted instance serves the app from the same address and needs none. |
+| `VENDORA_TRUST_PROXY` | `0` | Set to `1` behind the Caddy reverse proxy, so sign-in throttling and audit logs use the visitor's real address. |
 | `VENDORA_NO_BROWSER` | (unset) | Set to `1` to skip opening a browser |
 
 To run only the API (which also serves the frontend): `python3 server/index.py`
@@ -85,6 +90,8 @@ vendora/
     ├── modules.js        Role based UI, ATS and HR pages
     ├── modules2.js       Notifications, admin and compliance pages, ATS and HR extensions
     ├── sgc.js             Singapore Compliance nav section + "My SG Compliance" self-service page
+    ├── theme.js          Visual theme: icon set, expanding icon sidebar, top bar, pastel tiles and status pills
+    ├── dashboard.js      Main dashboard (KPI tiles, hiring charts, hiring-in-progress card)
     ├── careers.html      Public careers page with consent and data requests (no sign-in)
     └── offer.html        Public offer page where candidates read and sign their offer
 ```
@@ -97,7 +104,7 @@ statement - read the validation statement before relying on this module for a re
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | Vanilla JS + CSS (no framework) |
+| Frontend | Vanilla JS + CSS (no framework), Poppins font from Google Fonts, outline SVG icons |
 | Backend | Python 3 standard library (threaded http.server) |
 | Database | SQLite via sqlite3 |
 | Auth | Bearer tokens stored in SQLite (survive restarts, 7 day expiry), salted PBKDF2 passwords |
@@ -218,7 +225,12 @@ Deleting a vendor or requirement unlinks its related records; deleting a candida
 ## Features
 
 ### Dashboard
-- Live KPI cards, top vendors, upcoming interviews, activity feed, placement pipeline
+- Pastel KPI tiles (vendors, open requirements, candidates, interviews) with this-month and last-month counts
+- Hiring activity chart: new candidates and interviews per week, with interviews already scheduled for the next two weeks
+- Submitted vs progressed chart for open requirements, nearest deadline first
+- Hiring in progress card for each open requirement (furthest stage reached, deadline), upcoming interviews, recent candidates, hiring pipeline, top vendors and recent activity
+- Items waiting for the signed-in user (offers to approve, leave, timesheets, contracts ending, new joiners) shown under the greeting
+- Vendor partners, hiring managers and employees keep their own dashboards
 
 ### Vendors
 - Full CRUD, active/inactive toggle, search and filters by status and size
