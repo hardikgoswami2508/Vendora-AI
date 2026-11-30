@@ -26,6 +26,11 @@ for _stream in (sys.stdout, sys.stderr):  # never crash on consoles that cannot 
 CLIENT_DIR = os.path.join(ROOT, "client")
 API_PORT = int(os.environ.get("VENDORA_API_PORT", "8000"))
 WEB_PORT = int(os.environ.get("VENDORA_WEB_PORT", "3000"))
+# Local runs show the demo accounts and allow the frontend port to call the API. Hosted instances leave VENDORA_DEMO unset.
+os.environ.setdefault("VENDORA_DEMO", "1")
+os.environ.setdefault("VENDORA_CORS_ORIGINS", f"http://localhost:{WEB_PORT},http://127.0.0.1:{WEB_PORT}")
+# Development-only key for the Singapore identity fields on this computer. Hosted instances must set their own.
+os.environ.setdefault("VENDORA_FIELD_KEY", "local-development-only-field-key-do-not-host")
 
 
 def load_backend():
@@ -90,8 +95,11 @@ def main():
     print(f"\n✅ Both servers running! (Vendora AI {backend.APP_VERSION})")
     print(f"   Frontend → http://localhost:{WEB_PORT}")
     print(f"   Backend  → http://localhost:{API_PORT}  (also serves the app)")
-    print(f"   Login    → admin@vendora.ai / admin123")
-    print(f"   Demo     → recruiter@, hr@, manager@, leadership@, consultant@vendora.ai and vendor@nexustech.io (password demo123)")
+    if backend.config.DEMO:
+        print("   Demo     → admin@, recruiter@, hr@, manager@, leadership@, consultant@vendora.ai and vendor@nexustech.io")
+        print("              Passwords are listed in the README. Each demo account must choose a new password at first sign-in.")
+    else:
+        print("   Demo     → off (VENDORA_DEMO=0). Sign in with the administrator set by VENDORA_ADMIN_EMAIL.")
     print(f"   Careers  → http://localhost:{WEB_PORT}/careers.html")
     print("\n   Press Ctrl+C to stop\n")
 

@@ -34,9 +34,7 @@ function v16OpenHtml(html) {
   if (!w) toast('Allow pop-ups to open the document in a new tab', 'var(--amber)');
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
-function v16Csv(rows) {
-  return rows.map(r => r.map(v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(',')).join('\n');
-}
+function v16Csv(rows) { return csvJoin(rows); }  // csvCell/csvJoin are defined in index.html
 function relTime(d) {
   const dt = parseDate(d); if (!dt) return '';
   const s = (Date.now() - dt.getTime()) / 1000;
@@ -61,10 +59,10 @@ function v16Tabs(id, tabs, cur, onclick) {
   .np-item:hover{background:#f8faff}.np-item.unread{background:rgba(45,91,227,.04)}
   .np-item.unread .np-title{font-weight:700}.np-title{font-size:12px;color:var(--t)}.np-body{font-size:11px;color:var(--t3);margin-top:2px}
   .np-dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0;background:transparent}.np-item.unread .np-dot{background:var(--acid)}
-  #notif-count{position:absolute;top:2px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--rose);color:#fff;font-size:9px;font-weight:800;display:none;align-items:center;justify-content:center;border:1.5px solid #fff}
+  #notif-count{position:absolute;top:2px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--rose);color:#fff;font-size:9px;font-weight:600;display:none;align-items:center;justify-content:center;border:1.5px solid #fff}
   .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:12px}.kv>div:nth-child(odd){color:var(--t3)}
   .v16-bar{height:8px;border-radius:99px;background:var(--s3);overflow:hidden}.v16-bar>div{height:100%;background:var(--acid);border-radius:99px}
-  .chg{font-size:11px;color:var(--t2)}.chg b{color:var(--t)}.chg del{color:var(--rose);text-decoration:line-through}.chg ins{color:#059669;text-decoration:none}
+  .chg{font-size:11px;color:var(--t2)}.chg b{color:var(--t)}.chg del{color:var(--rose);text-decoration:line-through}.chg ins{color:#237a46;text-decoration:none}
   .warn-box{border:1px solid var(--amb);background:var(--adm);color:#92400e;border-radius:9px;padding:9px 12px;font-size:12px}
   .err-box{border:1px solid var(--rb);background:var(--rdim);color:var(--rose);border-radius:9px;padding:9px 12px;font-size:12px}
   .ok-box{border:1px solid rgba(5,150,105,.25);background:rgba(5,150,105,.06);color:#047857;border-radius:9px;padding:9px 12px;font-size:12px}
@@ -73,8 +71,8 @@ function v16Tabs(id, tabs, cur, onclick) {
   .set-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.set-grid{grid-template-columns:1fr}}
   .ph{font-family:monospace;font-size:11px;background:var(--s3);padding:1px 5px;border-radius:4px;cursor:pointer}
   .b-in_progress{background:var(--vdim);color:var(--violet);border-color:var(--vb)}
-  .b-issued{background:var(--cdim);color:var(--cyan);border-color:var(--cb)}.b-paid{background:rgba(5,150,105,.08);color:#059669;border-color:rgba(5,150,105,.25)}
-  .b-verified,.b-sent_mail{background:rgba(5,150,105,.08);color:#059669;border-color:rgba(5,150,105,.25)}
+  .b-issued{background:var(--cdim);color:var(--cyan);border-color:var(--cb)}.b-paid{background:rgba(5,150,105,.08);color:#237a46;border-color:rgba(5,150,105,.25)}
+  .b-verified,.b-sent_mail{background:rgba(5,150,105,.08);color:#237a46;border-color:rgba(5,150,105,.25)}
   .b-logged,.b-queued{background:var(--s3);color:var(--t2);border-color:var(--b)}
   @media (max-width:900px){#page-area .card-body[style*="grid-template-columns"]{grid-template-columns:1fr 1fr !important}.kv{grid-template-columns:110px 1fr}#notif-panel{width:calc(100vw - 24px) !important;right:12px !important}}
   @media (max-width:600px){#page-area .card-body[style*="grid-template-columns"]{grid-template-columns:1fr !important}}
@@ -149,7 +147,7 @@ window.applyRoleNav = function () {
   sec('nav-sec-admin', ['users', 'adminsettings', 'templates', 'audit', 'privacy', 'outbox']);
   // Employees: the workspace section only holds the dashboard
   const ws = document.getElementById('nav-sec-workspace');
-  if (ws) ws.textContent = isRole('employee') ? 'Overview' : 'Workspace';
+  if (ws) (ws.querySelector('span') || ws).textContent = isRole('employee') ? 'Overview' : 'Workspace';  // keep the section toggle's chevron
 };
 // Re-run with the new items in place
 if (USER && document.getElementById('root')?.style.display !== 'none') applyRoleNav();
@@ -203,7 +201,7 @@ let _notifCache = [];
   if (panel) {
     panel.style.width = '380px';
     panel.innerHTML = `<div style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center">
-        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px">Notifications</div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px">Notifications</div>
         <span style="font-size:11px;color:var(--acid);font-weight:700;cursor:pointer" onclick="markAllNotifs()">Mark all as read</span></div>
       <div class="np-tabs" id="np-tabs"></div><div id="notif-body" style="max-height:420px;overflow-y:auto"></div>`;
   }
@@ -275,7 +273,7 @@ function showForcedPasswordChange() {
   document.getElementById('root').style.display = 'flex';
   document.getElementById('page-area').innerHTML = '';
   openModal(`<div class="modal-box modal-in" style="max-width:420px">
-    <div class="modal-head"><div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Choose a new password</h3>
+    <div class="modal-head"><div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Choose a new password</h3>
       <p style="font-size:12px;color:var(--t3);margin-top:2px">You signed in with a temporary password. Please set your own to continue.</p></div></div>
     <div class="modal-body">
       <div class="form-group"><label class="form-label">New password</label><input id="fp-1" type="password" class="form-input" autocomplete="new-password"/></div>
@@ -286,7 +284,7 @@ function showForcedPasswordChange() {
 }
 async function saveForcedPassword() {
   const a = val('fp-1'), b = val('fp-2'), err = document.getElementById('fp-err');
-  if (a.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.style.display = 'block'; return; }
+  if (a.length < 10) { err.textContent = 'Password must be at least 10 characters.'; err.style.display = 'block'; return; }
   if (a !== b) { err.textContent = 'The passwords do not match.'; err.style.display = 'block'; return; }
   try {
     await apiFetch('PATCH', '/api/me', { password: a }, false);
@@ -317,7 +315,7 @@ function authModal(html) {
   document.body.appendChild(host);
 }
 function openForgot() {
-  authModal(`<div class="modal-box modal-in" style="max-width:400px"><div class="modal-head"><div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Reset your password</h3>
+  authModal(`<div class="modal-box modal-in" style="max-width:400px"><div class="modal-head"><div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Reset your password</h3>
     <p style="font-size:12px;color:var(--t3);margin-top:2px">We will email you a link that is valid for one hour.</p></div>
     <button class="close-btn" onclick="document.getElementById('auth-modal').remove()">✕</button></div>
     <div class="modal-body"><div class="form-group"><label class="form-label">Email</label><input id="fg-email" type="email" class="form-input" value="${esc(document.getElementById('login-email').value)}"/></div>
@@ -337,7 +335,7 @@ async function sendForgot() {
   document.getElementById('fg-btn').disabled = false;
 }
 function openResetForm(token) {
-  authModal(`<div class="modal-box modal-in" style="max-width:400px"><div class="modal-head"><div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Choose a new password</h3></div>
+  authModal(`<div class="modal-box modal-in" style="max-width:400px"><div class="modal-head"><div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Choose a new password</h3></div>
     <button class="close-btn" onclick="document.getElementById('auth-modal').remove()">✕</button></div>
     <div class="modal-body"><div class="form-group"><label class="form-label">New password</label><input id="rs-1" type="password" class="form-input"/></div>
     <div class="form-group"><label class="form-label">Confirm</label><input id="rs-2" type="password" class="form-input"/></div><div id="rs-msg"></div></div>
@@ -815,9 +813,9 @@ async function renderTalent() {
     <div style="font-size:12px;color:var(--t3);margin:0 2px 8px">${plural(d.total, 'candidate')}${d.requirement ? ` ranked for <b>${d.requirement.title}</b> (candidates already on it are excluded)` : ''}</div>
     <div class="card">${d.candidates.length ? `<table class="tbl"><thead><tr>${d.requirement ? '<th>Fit</th>' : ''}<th>Candidate</th><th>Skills</th><th>Experience</th><th>Last role applied</th><th>Stage</th><th>Last activity</th><th></th></tr></thead><tbody>
       ${d.candidates.map(c => `<tr onclick="openCandidateDetail(${c.id})">
-        ${d.requirement ? `<td><div style="font-weight:800;color:${c.fit >= 70 ? '#059669' : c.fit >= 40 ? 'var(--amber)' : 'var(--t3)'}">${c.fit}%</div></td>` : ''}
+        ${d.requirement ? `<td><div style="font-weight:600;color:${c.fit >= 70 ? '#237a46' : c.fit >= 40 ? 'var(--amber)' : 'var(--t3)'}">${c.fit}%</div></td>` : ''}
         <td><div style="font-weight:700;font-size:13px">${c.name}</div><div style="font-size:11px;color:var(--t3)">${c.role || ''}${c.location ? ' · ' + c.location : ''}</div></td>
-        <td style="max-width:260px">${(c.skills || []).slice(0, 6).map(s => `<span class="tag" style="${(c.matched_skills || []).some(m => m.toLowerCase() === s.toLowerCase() || s.toLowerCase().includes(m.toLowerCase())) ? 'background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.3)' : 'background:var(--s3);color:var(--t2);border-color:var(--b)'}">${s}</span>`).join('')}</td>
+        <td style="max-width:260px">${(c.skills || []).slice(0, 6).map(s => `<span class="tag" style="${(c.matched_skills || []).some(m => m.toLowerCase() === s.toLowerCase() || s.toLowerCase().includes(m.toLowerCase())) ? 'background:rgba(5,150,105,.1);color:#237a46;border-color:rgba(5,150,105,.3)' : 'background:var(--s3);color:var(--t2);border-color:var(--b)'}">${s}</span>`).join('')}</td>
         <td style="font-size:12px">${c.experience || '—'}</td><td style="font-size:12px">${c.req_title || '—'}<div style="font-size:10px;color:var(--t3)">${c.vendor_name || 'Direct'}</div></td>
         <td>${stageBadge(c.stage)}</td><td style="font-size:11px;color:var(--t3)">${relTime(c.updated_at)}</td>
         <td onclick="event.stopPropagation()">${can('candidates.write') && c.stage !== 'hired' ? `<button class="btn btn-ghost btn-xs" onclick="openReengage(${c.id},'${jsq(unesc(c.name))}')">Re-engage</button>` : ''}</td></tr>`).join('')}
@@ -862,7 +860,7 @@ async function renderReports() {
     <div class="v15-tiles">
       ${statTile('Candidates', o.candidates, 'Added in the period', 'var(--acid)')}
       ${statTile('Interviewed', o.interviewed, o.interview_rate_pct + '% of candidates', 'var(--amber)')}
-      ${statTile('Hired', o.hired, o.conversion_pct + '% conversion', '#059669')}
+      ${statTile('Hired', o.hired, o.conversion_pct + '% conversion', '#237a46')}
       ${statTile('Time to hire', d.time_to_hire.average_days === null ? '—' : d.time_to_hire.average_days + ' d', d.time_to_hire.median_days === null ? 'No hires yet' : 'Median ' + d.time_to_hire.median_days + ' days', 'var(--violet)')}
       ${statTile('Offer acceptance', d.offers.acceptance_rate_pct === null ? '—' : d.offers.acceptance_rate_pct + '%', `${d.offers.by_status.accepted || 0} accepted, ${d.offers.by_status.declined || 0} declined`, 'var(--cyan)')}
     </div>
@@ -925,7 +923,7 @@ async function decorateEmployeeModal(id) {
     if (body && !document.getElementById('adj-box')) {
       body.insertAdjacentHTML('beforeend', `<div id="adj-box"><div class="section-label">Balance adjustments</div>
         ${adj.length ? `<table class="mini-tbl"><thead><tr><th>Year</th><th>Type</th><th>Days</th><th>Reason</th><th>By</th><th></th></tr></thead><tbody>
-          ${adj.map(a => `<tr><td>${a.year}</td><td>${(e.leave_balance[a.leave_type] || {}).label || a.leave_type}</td><td style="font-weight:700;color:${a.days < 0 ? 'var(--rose)' : '#059669'}">${a.days > 0 ? '+' : ''}${fmtNum(a.days)}</td>
+          ${adj.map(a => `<tr><td>${a.year}</td><td>${(e.leave_balance[a.leave_type] || {}).label || a.leave_type}</td><td style="font-weight:700;color:${a.days < 0 ? 'var(--rose)' : '#237a46'}">${a.days > 0 ? '+' : ''}${fmtNum(a.days)}</td>
             <td>${a.reason}</td><td>${a.created_by_name || ''}<div style="font-size:10px;color:var(--t3)">${fmt(a.created_at)}</div></td>
             <td>${can('hr.write') ? `<button class="btn btn-ghost btn-xs" onclick="deleteLeaveAdj(${a.id},${id})">✕</button>` : ''}</td></tr>`).join('')}</tbody></table>`
           : '<div style="font-size:12px;color:var(--t3)">No adjustments. Use one to enter an opening balance from a previous system, or a correction.</div>'}
@@ -955,7 +953,7 @@ async function openEmployeeDocs(id) {
   const tabs = [['profile', 'Profile'], ['onboarding', `Onboarding (${e.onboarding.filter(t => t.done).length}/${e.onboarding.length})`], ['leave', 'Leave'], ['placements', `Placements (${e.placements.length})`], ['documents', `Documents (${docs.length})`]];
   openModal(`<div class="modal-box modal-in" style="max-width:720px">
     <div class="modal-head"><div style="display:flex;gap:12px;align-items:center">${ava(unesc(e.name) || '?', 44)}<div>
-      <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">${e.name}</h3>
+      <h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">${e.name}</h3>
       <p style="font-size:12px;color:var(--t3);margin-top:2px">${e.designation || '—'} · ${e.employment_type} · ${e.employee_code || ''}</p><div style="margin-top:5px">${badge(e.status)}</div></div></div>${closeBtn()}</div>
     <div class="v15-tabs">${tabs.map(([k, l]) => `<div class="v15-tab${k === 'documents' ? ' on' : ''}" ${k === 'documents' ? 'data-docs' : ''} onclick="openEmployee(${id},'${k}')">${l}</div>`).join('')}</div>
     <div class="modal-body">${docTable(docs, true)}
@@ -1046,7 +1044,7 @@ async function renderOffboarding() {
     return `<div class="card" style="cursor:pointer" onclick="openOffboarding(${o.id})"><div class="card-body">
       <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${ava(unesc(o.employee_name) || '?', 36)}<div style="flex:1;min-width:0">
         <div style="font-weight:700;font-size:14px">${o.employee_name}</div><div style="font-size:11px;color:var(--t3)">${o.designation || ''} · ${reason[o.reason] || o.reason}</div></div>${badge(o.status)}</div>
-      ${progBar(pct, pct === 100 ? '#059669' : 'var(--violet)')}
+      ${progBar(pct, pct === 100 ? '#237a46' : 'var(--violet)')}
       <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-top:8px"><span>${o.tasks_done} of ${o.tasks_total} tasks</span>
         <span>Last day ${fmt(o.last_working_day)}${o.status === 'in_progress' ? ` (${days >= 0 ? 'in ' + days + ' d' : -days + ' d ago'})` : ''}</span></div>
       ${o.overdue ? `<div style="font-size:11px;color:var(--rose);font-weight:600;margin-top:6px">⚠ ${plural(o.overdue, 'task')} overdue</div>` : ''}</div></div>`;
@@ -1081,7 +1079,7 @@ async function openOffboarding(id) {
 }
 async function toggleObTask(tid, done, oid) {
   const r = await PATCH(`/api/offboarding-tasks/${tid}`, { done });
-  if (r.offboarding_completed) toast('All tasks done: employee exited, login switched off', '#059669');
+  if (r.offboarding_completed) toast('All tasks done: employee exited, login switched off', '#237a46');
   openOffboarding(oid); if (currentPage === 'offboarding') refreshCurrentPage();
 }
 async function deleteObTask(tid, oid) { await DELETE(`/api/offboarding-tasks/${tid}`); openOffboarding(oid); }
@@ -1101,7 +1099,7 @@ async function obAction(oid, act) {
     if (!confirm(e.message + '\n\nClose the offboarding now anyway?')) return;
     await POST(`/api/offboarding/${oid}/complete`, { force: true });
   }
-  toast('Exit completed: employee marked Exited', '#059669'); closeModal(); refreshCurrentPage();
+  toast('Exit completed: employee marked Exited', '#237a46'); closeModal(); refreshCurrentPage();
 }
 
 // ════════════════════════════════════════
@@ -1335,7 +1333,7 @@ async function renderMyProfile() {
         <div><button class="btn btn-primary btn-sm" onclick="saveMyProfile()">Save details</button></div></div></div>
       <div class="card"><div class="card-head"><div class="card-title">Leave balance ${new Date().getFullYear()}</div><button class="btn btn-ghost btn-xs" onclick="goTo('leave')">Apply ›</button></div><div class="card-body" style="display:grid;gap:8px">
         ${Object.values(p.leave_balance).map(b => `<div style="display:flex;justify-content:space-between;font-size:12px"><span><b>${b.label}</b><div style="font-size:10px;color:var(--t3)">${balanceSub(b)}</div></span>
-          <span style="font-size:18px;font-weight:800;color:var(--acid)">${b.available === null ? '∞' : fmtNum(b.available)}</span></div>`).join('')}
+          <span style="font-size:18px;font-weight:600;color:var(--acid)">${b.available === null ? '∞' : fmtNum(b.available)}</span></div>`).join('')}
         ${p.placements.length ? `<div class="section-label" style="margin-top:8px">Client assignments</div>${p.placements.map(pl => `<div style="font-size:12px"><b>${pl.client}</b> · ${pl.role || ''} ${badge(pl.status)}<div style="font-size:10px;color:var(--t3)">${fmt(pl.start_date)} to ${fmt(pl.end_date)}</div></div>`).join('')}` : ''}</div></div></div>
     <div class="card"><div class="card-head"><div class="card-title">My documents</div><button class="btn btn-primary btn-sm" onclick="openMyUpload()">+ Upload document</button></div><div class="card-body">${docTable(p.documents, false)}</div></div>
   </div>`;
@@ -1344,7 +1342,7 @@ async function saveMyProfile() {
   await PATCH('/api/my/profile', { phone: val('mp-phone'), location: val('mp-loc'), address: document.getElementById('mp-addr').value, emergency_contact: val('mp-emer') });
   toast('Details saved');
 }
-async function myTask(id, done) { const r = await POST(`/api/my/tasks/${id}/${done ? 'done' : 'undo'}`, {}); if (r.completed) toast('Onboarding complete. Welcome aboard!', '#059669'); renderMyProfile(); updateBadges(); }
+async function myTask(id, done) { const r = await POST(`/api/my/tasks/${id}/${done ? 'done' : 'undo'}`, {}); if (r.completed) toast('Onboarding complete. Welcome aboard!', '#237a46'); renderMyProfile(); updateBadges(); }
 async function myObTask(id, done) { await POST(`/api/my/offboarding-tasks/${id}/${done ? 'done' : 'undo'}`, {}); renderMyProfile(); updateBadges(); }
 function openMyUpload(taskId) {
   const p = window._myProfile; const t = taskId ? p.onboarding.find(x => x.id === taskId) : null;
@@ -1382,7 +1380,7 @@ async function renderMyTimesheets() {
         <div style="display:grid;grid-template-columns:repeat(7,1fr) 90px;gap:8px;align-items:end">
           ${d.days.map((day, i) => `<div class="form-group"><label class="form-label" style="${d.holidays[day] ? 'color:var(--rose)' : ''}" title="${d.holidays[day] || ''}">${names[i]} ${parseDate(day).getDate()}${d.holidays[day] ? ' · holiday' : ''}</label>
             <input class="form-input mts-in" data-row="${idx}" type="number" min="0" max="24" step="0.5" value="${t.hours[i] || ''}" placeholder="0" ${ed ? '' : 'disabled'} oninput="myTsTotal(${idx})" style="text-align:center;${i > 4 || d.holidays[day] ? 'background:#f8f9fc' : ''}"/></div>`).join('')}
-          <div style="text-align:center"><div class="form-label">Total</div><div id="mts-total-${idx}" style="font-size:20px;font-weight:800">${fmtNum(t.total)}</div></div></div>
+          <div style="text-align:center"><div class="form-label">Total</div><div id="mts-total-${idx}" style="font-size:20px;font-weight:600">${fmtNum(t.total)}</div></div></div>
         ${ed ? `<div style="display:flex;gap:8px;margin-top:12px"><input id="mts-note-${idx}" class="form-input" placeholder="Note for the approver (optional)" value="${t.note && t.status !== 'rejected' ? t.note : ''}"/>
           <button class="btn btn-ghost" onclick="saveMyTs(${idx},false)">Save draft</button><button class="btn btn-primary" onclick="saveMyTs(${idx},true)">Submit for approval</button></div>` : `<div style="font-size:12px;color:var(--t3);margin-top:10px">${t.status === 'approved' ? 'Approved' + (t.approved_by_name ? ' by ' + t.approved_by_name : '') : 'Submitted, waiting for approval'}.</div>`}
       </div></div>`; }).join('') : emptyBox('You have no active client assignment for this week.')}</div>`;
@@ -1432,6 +1430,7 @@ async function renderAdminSettings() {
     <div class="set-grid">${inp('st-ol-days', 'Signing link valid for (days)', s.ats.offer_link_days, 'number')}</div>`;
   if (_setTab === 'privacy') body = `<div class="set-grid">${inp('st-pv-ret', 'Keep candidate data for (months after last activity)', s.privacy.retention_months, 'number')}${inp('st-pv-due', 'Respond to privacy requests within (days)', s.privacy.request_due_days, 'number')}</div>
     ${chk('st-pv-auto', 'Anonymise candidates automatically when the retention period ends (otherwise listed for review on the Data Privacy page)', s.privacy.auto_anonymise)}
+    <div style="font-size:12px;color:var(--t3);margin-bottom:8px">Notice version ${s.privacy.notice_version || ''}. It changes automatically when the consent statement or notice below is saved, and each application records the version it was shown.</div>
     ${ta('st-pv-consent', 'Consent statement on the careers application form', s.privacy.careers_consent_text, 80)}
     ${ta('st-pv-notice', 'Privacy notice (shown on the careers page)', s.privacy.privacy_notice, 160)}`;
   if (_setTab === 'leave') body = `${chk('st-lv-pro', 'Pro-rate allocations for employees who join during the year', s.leave_policy.prorate_joiners)}
@@ -1474,7 +1473,7 @@ function collectSettings() {
 async function saveAdminSettings() { await PATCH('/api/settings', collectSettings()); toast('Settings saved'); renderAdminSettings(); }
 async function testEmail() {
   await PATCH('/api/settings', collectSettings());
-  try { const r = await POST('/api/settings/test-email', { to: val('st-test-to') }); toast(r.message, '#059669'); } catch {}
+  try { const r = await POST('/api/settings/test-email', { to: val('st-test-to') }); toast(r.message, '#237a46'); } catch {}
   renderAdminSettings();
 }
 
@@ -1580,7 +1579,7 @@ async function renderPrivacy() {
       ${statTile('Open requests', o.open_requests, 'Access, correction or erasure', o.open_requests ? 'var(--amber)' : 'var(--t3)')}
       ${statTile('Past retention', o.retention_due.length, o.auto_anonymise ? 'Anonymised automatically each day' : 'Waiting for your review', o.retention_due.length ? 'var(--rose)' : 'var(--t3)')}
       ${statTile('Anonymised', o.anonymised, 'Records with personal data removed', 'var(--violet)')}
-      ${statTile('Consent on file', Object.values(o.consent).reduce((a, b) => a + b, 0), Object.entries(o.consent).map(([k, v]) => `${cons[k] || k}: ${v}`).join(' · '), '#059669')}
+      ${statTile('Consent on file', Object.values(o.consent).reduce((a, b) => a + b, 0), Object.entries(o.consent).map(([k, v]) => `${cons[k] || k}: ${v}`).join(' · '), '#237a46')}
     </div>
     <div class="card" style="margin-bottom:16px"><div class="card-head"><div class="card-title">Data subject requests</div></div>
       ${reqs.length ? `<table class="tbl"><thead><tr><th>Reference</th><th>Type</th><th>Requester</th><th>Matched candidate</th><th>Due</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead><tbody>

@@ -21,11 +21,20 @@ playwright install chromium
 
 ## Running
 
+The demo accounts start with a forced password change on a new database. `prepare_db.py` resets them to their demo passwords and clears the forced change, so run it after `start.py` has created the database and before each browser or API suite. It writes passwords directly and is for test databases only.
+
+`policy_test.py` starts its own API servers on temporary databases (it needs no running server) and checks the Phase 1 security rules: demo accounts and the administrator bootstrap, the password rules, sign-in throttling and unlock, forced password change, security headers and CORS, careers consent versions, manual candidate scores, Singapore field encryption, CSV formula escaping and HSTS.
+
+```bash
+python3 qa-tests/policy_test.py
+```
+
 Each suite expects a **fresh demo database** (the demo data is created relative to today's date). Use a separate database file for the API suite and the browser suite.
 
 ```bash
 # API suite
 VENDORA_DB=/tmp/qa-api.db VENDORA_UPLOADS=/tmp/qa-api-uploads VENDORA_NO_BROWSER=1 python3 start.py &
+python3 qa-tests/prepare_db.py /tmp/qa-api.db
 VENDORA_DB=/tmp/qa-api.db python3 qa-tests/api_test.py
 # stop the server (Ctrl+C or kill), then:
 
@@ -36,8 +45,11 @@ VENDORA_DB=/tmp/qa-sgc.db python3 qa-tests/sgc_test.py
 
 # Browser suites
 VENDORA_DB=/tmp/qa-ui.db VENDORA_UPLOADS=/tmp/qa-ui-uploads VENDORA_NO_BROWSER=1 python3 start.py &
+python3 qa-tests/prepare_db.py /tmp/qa-ui.db
 python3 qa-tests/ui_e2e.py
+python3 qa-tests/prepare_db.py /tmp/qa-ui.db
 python3 qa-tests/ui_crawl.py
+python3 qa-tests/prepare_db.py /tmp/qa-ui.db
 python3 qa-tests/ui_modals.py
 ```
 

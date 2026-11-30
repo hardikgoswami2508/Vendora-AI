@@ -7,44 +7,58 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  /* ── Warm Light HR Theme ── */
-  /* Backgrounds — warm off-whites and soft grays, never pure white */
-  --bg:#f4f6f9;--s1:#ffffff;--s2:#ffffff;--s3:#f0f2f5;
-  /* Borders — subtle warm grays */
-  --b:rgba(30,40,80,.1);--b2:rgba(30,40,80,.06);
-  /* Text — deep navy, not harsh black */
-  --t:#1e2a4a;--t2:#4a5568;--t3:#58637a;--t4:#646f82;
-  /* Primary — deep trusted navy/indigo (HR software standard) */
-  --acid:#2d5be3;--acid2:#1e47cc;--adim:rgba(45,91,227,.08);--ab:rgba(45,91,227,.2);
-  /* Teal — success / active states */
-  --cyan:#0891b2;--cdim:rgba(8,145,178,.08);--cb:rgba(8,145,178,.18);
-  /* Warm amber — review / warnings */
-  --amber:#d97706;--adm:rgba(217,119,6,.08);--amb:rgba(217,119,6,.18);
-  /* Soft rose — errors / rejected */
-  --rose:#e11d48;--rdim:rgba(225,29,72,.07);--rb:rgba(225,29,72,.16);
-  /* Violet — in-progress / interviews */
-  --violet:#7c3aed;--vdim:rgba(124,58,237,.07);--vb:rgba(124,58,237,.16);
+  /* ── Vendora design round 3: soft lavender canvas, white cards, lime accent, pastel tiles ── */
+  /* Surfaces */
+  --bg:#edeef6;--s1:#ffffff;--s2:#ffffff;--s3:#f3f4fa;
+  /* Borders */
+  --b:rgba(28,30,60,.09);--b2:rgba(28,30,60,.055);
+  /* Text (all pass WCAG AA on white) */
+  --t:#1b1c24;--t2:#454859;--t3:#5f6275;--t4:#666a7e;
+  /* Brand ink: deep lavender for links, numbers and focus */
+  --acid:#5b4fd6;--acid2:#4a3fc2;--adim:#efedfd;--ab:#dcd7fa;
+  /* Teal: success and active states */
+  --cyan:#0c7678;--cdim:#e0f3f2;--cb:#bfe5e3;
+  /* Amber: review and warnings */
+  --amber:#a3560a;--adm:#fff0e1;--amb:#fbd9b6;
+  /* Rose: errors and rejections */
+  --rose:#bb2a4a;--rdim:#fde9ed;--rb:#f7c8d3;
+  /* Violet: in progress */
+  --violet:#7b3fd4;--vdim:#f3ebfe;--vb:#e2d3fb;
+  /* Green: approved and paid */
+  --green:#237a46;--gdim:#e1f5e8;--gb:#bfe7cd;
+  /* Accent and pastel tiles from the design reference */
+  --lime:#d6f26b;--lime2:#c8e74f;--lime-b:#bcdc42;--ink:#1b1c24;
+  --teal1:#1fa3a1;--teal2:#118589;
+  --p-lav:#d3cbfa;--p-blue:#b7cbfb;--p-mint:#aeeac5;--p-sky:#c0e7f8;--p-peach:#ffdcbd;--p-rose:#fbd0dc;
+  /* Shape */
+  --r-lg:18px;--r-md:12px;--r-sm:9px;
+  --shadow:0 1px 2px rgba(28,30,60,.04),0 6px 20px rgba(28,30,60,.05);
+  --shadow-lg:0 4px 10px rgba(28,30,60,.06),0 24px 60px rgba(28,30,60,.14);
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
-::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#cbd5e0;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#646f82}
+body{font-family:var(--font);font-size:13px;background:var(--bg);color:var(--t);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#cfd1e0;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#a9acc2}
+button,input,select,textarea{font-family:inherit}
 
 /* ── Layout ── */
-#root{display:flex;height:100vh;overflow:hidden}
-.sidebar{width:218px;flex-shrink:0;background:#ffffff;border-right:1px solid rgba(30,40,80,.1);display:flex;flex-direction:column;padding:14px 10px;overflow-y:auto;z-index:10;box-shadow:1px 0 0 rgba(30,40,80,.06)}
+#root{display:flex;height:100vh;overflow:hidden;background:var(--bg)}
+.sidebar{width:236px;flex-shrink:0;background:#ffffff;display:flex;flex-direction:column;padding:16px 12px;overflow-y:auto;z-index:10}
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
-.topbar{height:52px;border-bottom:1px solid rgba(30,40,80,.09);background:#ffffff;display:flex;align-items:center;padding:0 20px;gap:12px;flex-shrink:0;box-shadow:0 1px 3px rgba(30,40,80,.06)}
-.page{flex:1;overflow-y:auto;padding:22px}
+.topbar{height:68px;background:transparent;display:flex;align-items:center;padding:0 24px 0 8px;gap:12px;flex-shrink:0}
+.page{flex:1;overflow-y:auto;padding:6px 24px 28px 8px}
 
 /* ── Auth Screen ── */
-.demo-login{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:8px;border:1px solid var(--b);background:#fff;cursor:pointer;font-family:inherit;text-align:left}
-.demo-login:hover{border-color:var(--acid);background:var(--adim)}
-.demo-login b{font-size:11px;color:var(--t)}.demo-login span{font-size:10px;color:var(--t3)}
-#auth-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999}
-.auth-card{background:#ffffff;border:1px solid rgba(30,40,80,.12);border-radius:20px;padding:34px 36px;width:420px;max-width:calc(100vw - 24px);max-height:96vh;overflow-y:auto;box-shadow:0 4px 6px rgba(30,40,80,.05),0 20px 60px rgba(30,40,80,.08)}
+.demo-login{display:flex;flex-direction:column;gap:1px;padding:7px 9px;border-radius:10px;border:1px solid var(--b);background:#fff;cursor:pointer;font-family:inherit;text-align:left;transition:all .15s}
+.demo-login:hover{border-color:var(--lime-b);background:#f7fbe4}
+.demo-login b{font-size:11px;font-weight:600;color:var(--t)}.demo-login span{font-size:10px;color:var(--t3)}
+#auth-screen{position:fixed;inset:0;background:radial-gradient(1200px 600px at 15% 10%,#e4e1fb 0,transparent 60%),radial-gradient(900px 500px at 90% 90%,#dff3ea 0,transparent 60%),var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999}
+.auth-card{background:#ffffff;border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:34px 36px;width:420px;max-width:calc(100vw - 24px);max-height:96vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
 
 /* ── Animations ── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
@@ -58,176 +72,181 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);height:1
 .modal-in{animation:modalIn .22s cubic-bezier(.16,1,.3,1) both}
 
 /* ── Brand ── */
-.brand{display:flex;align-items:center;gap:9px;padding:4px 8px 16px;border-bottom:1px solid var(--b);margin-bottom:12px}
-.brand-logo{width:28px;height:28px;background:linear-gradient(135deg,var(--acid),#4e4e8f);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.brand-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 2px 18px;margin-bottom:6px}
+.brand-logo{width:44px;height:44px;background:var(--ink);border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-logo svg{stroke:var(--lime)}
+.brand-name{font-weight:600;font-size:16px;letter-spacing:-.01em}
 
 /* ── Nav ── */
-.nav-sec{font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--t4);padding:0 10px;margin:10px 0 4px;text-transform:uppercase}
-.nav-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:all .15s;font-size:13px;font-weight:500;color:var(--t3);border:1px solid transparent;position:relative;user-select:none}
-.nav-item:hover{background:rgba(45,91,227,.05);color:var(--t)}
-.nav-item.active{background:rgba(45,91,227,.09);color:var(--acid);border-color:rgba(45,91,227,.18);font-weight:600}
-.nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:.6}
-.nav-item.active svg{opacity:1}
-.nav-badge{margin-left:auto;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--adim);color:var(--acid)}
+.nav-sec{font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--t4);padding:0 12px;margin:10px 0 4px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:13px;cursor:pointer;transition:background .15s,color .15s;font-size:13px;font-weight:500;color:var(--t3);position:relative;user-select:none;margin-bottom:3px;white-space:nowrap}
+.nav-item:hover{background:var(--s3);color:var(--t)}
+.nav-item.active{background:var(--lime);color:var(--ink);font-weight:600}
+.nav-item svg{width:20px;height:20px;flex-shrink:0}
+.nav-badge{margin-left:auto;font-size:10px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--adim);color:var(--acid)}
 .nav-badge.cyan{background:var(--cdim);color:var(--cyan)}
 .nav-badge.violet{background:var(--vdim);color:var(--violet)}
 .nav-badge.amber{background:var(--adm);color:var(--amber)}
+.nav-badge.rose{background:var(--rdim);color:var(--rose)}
+.nav-item.active .nav-badge{background:rgba(27,28,36,.1);color:var(--ink)}
 
 /* ── Topbar ── */
-.search-box{position:relative;flex:1;max-width:300px}
-.search-box input{width:100%;background:#f4f6f9;border:1px solid rgba(30,40,80,.12);border-radius:9px;padding:7px 10px 7px 32px;font-size:12px;font-family:'Inter',sans-serif;color:var(--t);outline:none;transition:all .2s}
-.search-box input:focus{border-color:var(--ab)}
-.search-box input::placeholder{color:var(--t3)}
-.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.35;pointer-events:none}
-.tbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
-.icon-btn{width:32px;height:32px;background:#f4f6f9;border:1px solid rgba(30,40,80,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .15s;position:relative;flex-shrink:0}
-.icon-btn:hover{background:#e8edf5;color:var(--t)}
-.ava-sm{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2d5be3,#1e3a8a);display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:12px;color:#ffffff;cursor:pointer;flex-shrink:0}
+.search-box{position:relative;flex:1;max-width:340px}
+.search-box input{width:100%;height:42px;background:#ffffff;border:1px solid transparent;border-radius:13px;padding:0 14px 0 40px;font-size:13px;font-family:var(--font);color:var(--t);outline:none;transition:all .2s;box-shadow:var(--shadow)}
+.search-box input:focus{border-color:var(--ab);box-shadow:0 0 0 3px rgba(91,79,214,.12)}
+.search-box input::placeholder{color:var(--t4)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55;pointer-events:none;width:16px;height:16px}
+.tbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;background:#ffffff;border:1px solid var(--b2);border-radius:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t);transition:all .15s;position:relative;flex-shrink:0;box-shadow:var(--shadow)}
+.icon-btn:hover{background:#f7f7fc}
+.icon-btn svg{width:19px;height:19px}
+.ava-sm{width:38px;height:38px;border-radius:50%;background:var(--p-lav);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:600;font-size:14px;color:#3b2fa8;cursor:pointer;flex-shrink:0}
 
 /* ── Cards ── */
-.card{background:#ffffff;border:1px solid rgba(30,40,80,.09);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(30,40,80,.05),0 1px 2px rgba(30,40,80,.04)}
-.card-head{padding:15px 18px;border-bottom:1px solid var(--b2);display:flex;align-items:center;justify-content:space-between}
-.card-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700}
-.card-body{padding:16px 18px}
+.card{background:#ffffff;border:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.card-head{padding:18px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-title{font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:-.005em}
+.card-body{padding:12px 20px 18px}
 
 /* ── KPI Grid ── */
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.kpi{border-radius:12px;padding:18px;position:relative;overflow:hidden;border:1px solid;box-shadow:0 1px 3px rgba(30,40,80,.05)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.kpi{border-radius:var(--r-lg);padding:18px 20px;position:relative;overflow:hidden;border:0;background:var(--p-lav)}
 .kpi-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-.kpi-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;line-height:1}
-.kpi-label{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--t3);margin-bottom:5px;text-transform:uppercase}
-.kpi-sub{font-size:11px;color:var(--t3);margin-top:5px;font-weight:500}
-.kpi-glow{position:absolute;top:-15px;right:-15px;width:60px;height:60px;border-radius:50%;filter:blur(16px);opacity:.2}
+.kpi-val{font-family:var(--font);font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.kpi-label{font-size:13px;font-weight:500;color:var(--t);margin-bottom:6px}
+.kpi-sub{font-size:11px;color:var(--t2);margin-top:6px;font-weight:400}
+.kpi-glow{display:none}
 
 /* ── Buttons ── */
-.btn{display:inline-flex;align-items:center;gap:6px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;padding:8px 16px;border-radius:9px;cursor:pointer;transition:all .2s;border:none;line-height:1;white-space:nowrap}
-.btn-primary{background:var(--acid);color:#ffffff;box-shadow:0 1px 3px rgba(45,91,227,.2),0 4px 12px rgba(45,91,227,.15)}
-.btn-primary:hover{background:var(--acid2);box-shadow:0 2px 6px rgba(45,91,227,.25),0 6px 16px rgba(45,91,227,.2)}
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--font);font-size:13px;font-weight:500;padding:9px 16px;border-radius:11px;cursor:pointer;transition:all .18s;border:1px solid transparent;line-height:1.1;white-space:nowrap}
+.btn svg{flex-shrink:0}
+.btn-primary{background:var(--lime);color:var(--ink);border-color:var(--lime-b)}
+.btn-primary:hover{background:var(--lime2)}
 .btn-primary:disabled{opacity:.5;cursor:not-allowed}
-.btn-ghost{background:#ffffff;color:var(--t2);border:1px solid rgba(30,40,80,.15);box-shadow:0 1px 2px rgba(30,40,80,.05)}
-.btn-ghost:hover{background:#f4f6f9;color:var(--t);border-color:rgba(30,40,80,.2)}
-.btn-danger{background:var(--rdim);color:var(--rose);border:1px solid var(--rb)}
-.btn-danger:hover{background:rgba(255,85,128,.18)}
-.btn-sm{padding:6px 12px;font-size:11px}
-.btn-xs{padding:4px 10px;font-size:10px;border-radius:7px}
+.btn-ghost{background:#ffffff;color:var(--t);border-color:rgba(28,30,60,.12)}
+.btn-ghost:hover{background:var(--s3);border-color:rgba(28,30,60,.18)}
+.btn-danger{background:var(--rdim);color:var(--rose);border-color:var(--rb)}
+.btn-danger:hover{background:#fbd9e1}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2c2d38}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:10px}
+.btn-xs{padding:5px 10px;font-size:11px;border-radius:8px}
 
 /* ── Table ── */
 .tbl{width:100%;border-collapse:collapse}
-.tbl th{text-align:left;padding:10px 14px;font-size:9px;font-weight:700;letter-spacing:.07em;color:var(--t3);border-bottom:1px solid rgba(30,40,80,.08);text-transform:uppercase;white-space:nowrap;background:#f8f9fc}
-.tbl td{padding:12px 14px;border-bottom:1px solid rgba(30,40,80,.06);vertical-align:middle}
+.tbl th{text-align:left;padding:12px 14px;font-size:12px;font-weight:500;color:var(--t3);border-bottom:1px solid var(--b);white-space:nowrap;background:transparent}
+.tbl td{padding:13px 14px;border-bottom:1px solid var(--b2);vertical-align:middle}
 .tbl tbody tr{transition:background .12s;cursor:pointer}
-.tbl tbody tr:hover{background:#f8faff}
+.tbl tbody tr:hover{background:#f7f7fc}
 .tbl tbody tr:last-child td{border-bottom:none}
 
-/* ── Design pass 1: pinned actions column, calmer KPI cards, neutral skill tags ── */
-.tbl-cands th:last-child,.tbl-cands td:last-child{position:sticky;right:0;z-index:2;background:#fff;box-shadow:-10px 0 10px -10px rgba(30,40,80,.14)}
-.tbl-cands th:last-child{background:#f8f9fc}
-.tbl-cands tbody tr:hover td:last-child{background:#f8faff}
+/* ── Design pass 1 (kept): pinned actions column, neutral skill tags ── */
+.tbl-cands th:last-child,.tbl-cands td:last-child{position:sticky;right:0;z-index:2;background:#fff;box-shadow:-10px 0 10px -10px rgba(28,30,60,.14)}
+.tbl-cands th:last-child{background:#fff}
+.tbl-cands tbody tr:hover td:last-child{background:#f7f7fc}
 .tbl-cands th,.tbl-cands td{padding-left:10px;padding-right:10px}
 .tbl-cands td:nth-child(3) div{max-width:118px !important}
 .tbl-cands td:nth-child(4) div{max-width:104px !important}
 .tbl-cands td:nth-child(5) > div{max-width:128px !important}
-.kpi{background:#fff !important;border-color:var(--b) !important}
-.kpi-glow{display:none}
-.tag-skill{background:#f1f4fb;color:#2b3a5c;border-color:#d9e0ee}
+.tag-skill{background:var(--s3);color:var(--t2);border-color:transparent}
 
-/* ── Badges ── */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;border:1px solid;white-space:nowrap}
-.b-active{background:var(--adim);color:var(--acid);border-color:var(--ab)}
-.b-inactive{background:rgba(255,255,255,.04);color:var(--t3);border-color:var(--b)}
-.b-open{background:var(--adim);color:var(--acid);border-color:var(--ab)}
-.b-closed{background:rgba(255,255,255,.04);color:var(--t3);border-color:var(--b)}
-.b-inprogress{background:var(--vdim);color:var(--violet);border-color:var(--vb)}
-.b-review{background:var(--adm);color:var(--amber);border-color:var(--amb)}
-.b-placed{background:var(--vdim);color:var(--violet);border-color:var(--vb)}
-.b-rejected{background:var(--rdim);color:var(--rose);border-color:var(--rb)}
-.b-scheduled{background:var(--cdim);color:var(--cyan);border-color:var(--cb)}
-.b-completed{background:var(--adim);color:var(--acid);border-color:var(--ab)}
-.b-pending{background:var(--adm);color:var(--amber);border-color:var(--amb)}
-.b-high{background:var(--rdim);color:var(--rose);border-color:var(--rb)}
-.b-medium{background:var(--adm);color:var(--amber);border-color:var(--amb)}
-.b-low{background:var(--adim);color:var(--acid);border-color:var(--ab)}
+/* ── Badges (soft filled pills) ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:500;border:1px solid transparent;white-space:nowrap;line-height:1.3}
+.b-active{background:var(--gdim);color:var(--green)}
+.b-inactive{background:var(--s3);color:var(--t3)}
+.b-open{background:#e6edfe;color:#3d63c9}
+.b-closed{background:var(--s3);color:var(--t3)}
+.b-inprogress{background:var(--vdim);color:var(--violet)}
+.b-review{background:var(--adm);color:var(--amber)}
+.b-placed{background:var(--gdim);color:var(--green)}
+.b-rejected{background:var(--rdim);color:var(--rose)}
+.b-scheduled{background:#e6edfe;color:#3d63c9}
+.b-completed{background:var(--gdim);color:var(--green)}
+.b-pending{background:var(--adm);color:var(--amber)}
+.b-high{background:var(--rdim);color:var(--rose)}
+.b-medium{background:var(--adm);color:var(--amber)}
+.b-low{background:var(--gdim);color:var(--green)}
 
 /* ── Toggle ── */
-.toggle{width:38px;height:21px;border-radius:99px;transition:background .2s;cursor:pointer;position:relative;flex-shrink:0;border:none;padding:0}
-.toggle-thumb{width:15px;height:15px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.toggle.on{background:#2d5be3}.toggle.on .toggle-thumb{transform:translateX(17px)}
-.toggle.off{background:#e2e8f0}
+.toggle{width:40px;height:22px;border-radius:99px;transition:background .2s;cursor:pointer;position:relative;flex-shrink:0;border:none;padding:0}
+.toggle-thumb{width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.toggle.on{background:var(--acid)}.toggle.on .toggle-thumb{transform:translateX(18px)}
+.toggle.off{background:#dcdeea}
 
 /* ── Stars ── */
 .stars{letter-spacing:1px;font-size:11px}
-.sf{color:#f59e0b}.se{color:#e2e8f0}
+.sf{color:#f2a93b}.se{color:#e1e3ee}
 
 /* ── Tech tags ── */
-.tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;margin:1px;border:1px solid}
+.tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:7px;font-size:10px;font-weight:500;margin:1px;border:1px solid}
 
 /* ── Form ── */
-.form-group{display:flex;flex-direction:column;gap:5px}
-.form-label{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--t3);text-transform:uppercase}
-.form-input{background:#ffffff;border:1px solid rgba(30,40,80,.14);border-radius:9px;padding:9px 12px;font-size:13px;font-family:'Inter',sans-serif;color:var(--t);outline:none;transition:all .2s;width:100%;box-shadow:0 1px 2px rgba(30,40,80,.04)}
-.form-input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(45,91,227,.12)}
-.form-input::placeholder{color:#646f82}
-select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%234e4e8f' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-color:rgba(255,255,255,.04);padding-right:28px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:12px;font-weight:500;color:var(--t2)}
+.form-input{background:#ffffff;border:1px solid #dfe1ec;border-radius:11px;padding:10px 13px;font-size:13px;font-family:var(--font);color:var(--t);outline:none;transition:all .2s;width:100%}
+.form-input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(91,79,214,.13)}
+.form-input::placeholder{color:var(--t4)}
+select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f6275' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-color:#fff;padding-right:32px}
 textarea.form-input{resize:vertical;min-height:72px}
-.form-err{background:var(--rdim);border:1px solid var(--rb);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--rose);display:none}
+.form-err{background:var(--rdim);border:1px solid var(--rb);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--rose);display:none}
 
 /* ── Modal ── */
-.modal-overlay{position:fixed;inset:0;background:rgba(30,40,80,.45);backdrop-filter:blur(6px);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal-box{background:#ffffff;border:1px solid rgba(30,40,80,.1);border-radius:16px;width:100%;box-shadow:0 4px 6px rgba(30,40,80,.04),0 20px 60px rgba(30,40,80,.15);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
-.modal-head{padding:20px 22px 16px;border-bottom:1px solid var(--b);display:flex;align-items:flex-start;justify-content:space-between;flex-shrink:0}
-.modal-body{padding:20px 22px;overflow-y:auto;flex:1;display:grid;gap:14px}
-.modal-foot{padding:14px 22px 18px;border-top:1px solid var(--b);display:flex;justify-content:flex-end;gap:10px;flex-shrink:0}
-.close-btn{width:26px;height:26px;background:#f4f6f9;border:1px solid rgba(30,40,80,.12);border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--t3);transition:all .15s;flex-shrink:0}
-.close-btn:hover{background:#e2e8f0;color:var(--t)}
+.modal-overlay{position:fixed;inset:0;background:rgba(27,28,36,.38);backdrop-filter:blur(6px);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#ffffff;border:0;border-radius:22px;width:100%;box-shadow:var(--shadow-lg);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{padding:22px 24px 14px;display:flex;align-items:flex-start;justify-content:space-between;flex-shrink:0;border-bottom:1px solid var(--b2)}
+.modal-body{padding:20px 24px;overflow-y:auto;flex:1;display:grid;gap:14px}
+.modal-foot{padding:14px 24px 20px;border-top:1px solid var(--b2);display:flex;justify-content:flex-end;gap:10px;flex-shrink:0}
+.close-btn{width:32px;height:32px;background:var(--s3);border:0;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--t2);transition:all .15s;flex-shrink:0}
+.close-btn:hover{background:#e6e7f1;color:var(--t)}
 
 /* ── Progress ── */
-.prog-bar{height:5px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.prog-bar{height:7px;background:#eceef6;border-radius:99px;overflow:hidden}
 .prog-fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.16,1,.3,1)}
 
 /* ── Info rows ── */
-.info-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(30,40,80,.07)}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b2)}
 .info-row:last-child{border-bottom:none}
-.ik{font-size:11px;color:var(--t3);font-weight:600}
-.iv{font-size:12px;color:var(--t);font-weight:600;text-align:right}
+.ik{font-size:12px;color:var(--t3);font-weight:400}
+.iv{font-size:12px;color:var(--t);font-weight:500;text-align:right}
 
 /* ── Chips ── */
-.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:99px;font-size:11px;font-weight:600;background:#ffffff;border:1px solid rgba(30,40,80,.14);color:var(--t2);cursor:pointer;transition:all .15s;box-shadow:0 1px 2px rgba(30,40,80,.05)}
-.chip:hover,.chip.sel{background:rgba(45,91,227,.08);border-color:rgba(45,91,227,.25);color:var(--acid)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:99px;font-size:12px;font-weight:500;background:#ffffff;border:1px solid rgba(28,30,60,.12);color:var(--t2);cursor:pointer;transition:all .15s}
+.chip:hover{background:var(--s3);color:var(--t)}
+.chip.sel{background:var(--lime);border-color:var(--lime-b);color:var(--ink)}
 
 /* ── Kanban ── */
-.kanban-col{flex:1;min-width:220px;background:#f8f9fc;border:1px solid rgba(30,40,80,.09);border-radius:12px;padding:12px;overflow-y:auto;max-height:480px}
-.k-card{background:#ffffff;border:1px solid rgba(30,40,80,.1);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;transition:all .2s;box-shadow:0 1px 3px rgba(30,40,80,.06)}
-.k-card:hover{border-color:rgba(45,91,227,.3);transform:translateY(-1px);box-shadow:0 4px 16px rgba(45,91,227,.1)}
+.kanban-col{flex:1;min-width:220px;background:#f6f7fb;border:0;border-radius:16px;padding:12px;overflow-y:auto;max-height:480px}
+.k-card{background:#ffffff;border:1px solid var(--b2);border-radius:13px;padding:12px;margin-bottom:8px;cursor:pointer;transition:all .2s;box-shadow:0 1px 2px rgba(28,30,60,.05)}
+.k-card:hover{border-color:var(--ab);transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,79,214,.12)}
 
 /* ── Toast ── */
 #toast-root{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-.toast{background:#ffffff;border:1px solid rgba(45,91,227,.2);border-radius:10px;padding:11px 16px;font-size:12px;font-weight:600;color:var(--t);box-shadow:0 4px 12px rgba(30,40,80,.1),0 12px 32px rgba(30,40,80,.08);animation:fadeUp .3s cubic-bezier(.16,1,.3,1) both;display:flex;align-items:center;gap:8px;max-width:280px}
+.toast{background:var(--ink);border:0;border-radius:13px;padding:12px 16px;font-size:12px;font-weight:500;color:#fff;box-shadow:var(--shadow-lg);animation:fadeUp .3s cubic-bezier(.16,1,.3,1) both;display:flex;align-items:center;gap:8px;max-width:300px}
 
 /* ── Loader ── */
 .loader{display:flex;align-items:center;justify-content:center;padding:48px;color:var(--t3);font-weight:500}
-.spinner{width:20px;height:20px;border:2px solid #e2e8f0;border-top-color:var(--acid);border-radius:50%;animation:spin .7s linear infinite;margin-right:10px}
+.spinner{width:20px;height:20px;border:2px solid #e3e4ee;border-top-color:var(--acid);border-radius:50%;animation:spin .7s linear infinite;margin-right:10px}
 
 /* ── Notification panel ── */
-.notif-panel{position:fixed;top:56px;right:16px;width:300px;background:#ffffff;border:1px solid rgba(30,40,80,.12);border-radius:14px;z-index:400;box-shadow:0 4px 20px rgba(30,40,80,.12),0 20px 50px rgba(30,40,80,.08);display:none}
+.notif-panel{position:fixed;top:70px;right:24px;width:330px;background:#ffffff;border:0;border-radius:18px;z-index:400;box-shadow:var(--shadow-lg);display:none;overflow:hidden}
 .notif-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--b2)}
 .notif-item:last-child{border-bottom:none}
 .notif-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
 
 /* ── Profile dropdown ── */
-.profile-drop{position:fixed;top:56px;right:16px;width:220px;background:#ffffff;border:1px solid rgba(30,40,80,.12);border-radius:14px;z-index:400;box-shadow:0 4px 20px rgba(30,40,80,.12);display:none;padding:8px}
-.profile-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;transition:background .15s;font-size:13px;color:var(--t2);font-weight:500}
-.profile-item:hover{background:#f0f4ff;color:var(--t)}
+.profile-drop{position:fixed;top:70px;right:24px;width:240px;background:#ffffff;border:0;border-radius:18px;z-index:400;box-shadow:var(--shadow-lg);display:none;padding:8px}
+.profile-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;cursor:pointer;transition:background .15s;font-size:13px;color:var(--t2);font-weight:500}
+.profile-item:hover{background:var(--s3);color:var(--t)}
 
 /* ── Empty state ── */
-.empty{text-align:center;padding:48px 20px;color:var(--t3);font-weight:500}
+.empty{text-align:center;padding:48px 20px;color:var(--t3);font-weight:400}
 .empty svg{margin:0 auto 14px;display:block;opacity:.3}
 
 /* ── Detail header ── */
-.detail-hero{background:linear-gradient(135deg,#f0f4ff,#e8edf8);padding:22px;position:relative;overflow:hidden;flex-shrink:0;border-bottom:1px solid rgba(30,40,80,.1)}
-.detail-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:var(--acid);opacity:.05;filter:blur(20px)}
+.detail-hero{background:linear-gradient(135deg,#efecfd,#e7effe);padding:22px 24px;position:relative;overflow:hidden;flex-shrink:0}
+.detail-hero::before{content:'';position:absolute;top:-40px;right:-30px;width:160px;height:160px;border-radius:50%;background:var(--lime);opacity:.35;filter:blur(30px)}
 
-/* ── 2-col grid ── */
+/* ── Grids ── */
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -236,35 +255,35 @@ textarea.form-input{resize:vertical;min-height:72px}
 .score-ring{position:relative;display:inline-flex}
 
 /* ── Stat mini ── */
-.stat-mini{background:#ffffff;border:1px solid rgba(30,40,80,.09);border-radius:10px;padding:12px;text-align:center;box-shadow:0 1px 3px rgba(30,40,80,.05)}
-.stat-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;line-height:1}
-.stat-lbl{font-size:10px;color:var(--t3);font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.stat-mini{background:var(--s3);border:0;border-radius:13px;padding:12px;text-align:center}
+.stat-val{font-family:var(--font);font-size:22px;font-weight:600;line-height:1.1}
+.stat-lbl{font-size:11px;color:var(--t3);font-weight:500;margin-top:4px}
 
 /* ── Misc ── */
 .divider{height:1px;background:var(--b2);margin:14px 0}
-.section-label{font-size:10px;font-weight:700;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.section-label{font-size:12px;font-weight:600;color:var(--t2);margin-bottom:8px}
 /* ── CV viewer ── */
 .cv-viewer{width:min(1100px,96vw);height:92vh;max-width:none;display:flex;flex-direction:column;padding:0}
 .cv-viewer .cvv-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--b)}
-.cv-viewer .cvv-body{flex:1;background:#e9ecf2;position:relative;min-height:0}
-.cv-viewer iframe{width:100%;height:100%;border:0;display:block;background:#e9ecf2}
+.cv-viewer .cvv-body{flex:1;background:#e9eaf2;position:relative;min-height:0}
+.cv-viewer iframe{width:100%;height:100%;border:0;display:block;background:#e9eaf2}
 /* ── CV upload & AI assessment ── */
-.dropzone{border:2px dashed rgba(45,91,227,.3);border-radius:12px;padding:26px 18px;text-align:center;background:var(--adim);cursor:pointer;transition:all .15s}
-.dropzone:hover,.dropzone.drag{border-color:var(--acid);background:rgba(45,91,227,.12)}
+.dropzone{border:2px dashed #c9c2f6;border-radius:16px;padding:26px 18px;text-align:center;background:#f7f6fe;cursor:pointer;transition:all .15s}
+.dropzone:hover,.dropzone.drag{border-color:var(--acid);background:var(--adim)}
 .dropzone.busy{opacity:.6;pointer-events:none}
-.up-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--b);border-radius:9px;margin-bottom:6px;background:#fff}
+.up-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--b);border-radius:11px;margin-bottom:6px;background:#fff}
 .up-row.err{border-color:var(--rb);background:var(--rdim)}
-.cv-chip{display:inline-block;font-size:8px;font-weight:800;letter-spacing:.04em;color:var(--acid);background:var(--adim);border:1px solid var(--ab);border-radius:4px;padding:0 4px;vertical-align:middle;margin-left:3px}
-.ai-panel{border:1px solid var(--ab);border-radius:12px;overflow:hidden}
-.ai-head{display:flex;align-items:center;gap:14px;padding:14px;background:linear-gradient(135deg,rgba(45,91,227,.08),rgba(124,58,237,.06))}
-.ai-pill{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;letter-spacing:.03em}
+.cv-chip{display:inline-block;font-size:8px;font-weight:600;letter-spacing:.04em;color:var(--acid);background:var(--adim);border:1px solid var(--ab);border-radius:4px;padding:0 4px;vertical-align:middle;margin-left:3px}
+.ai-panel{border:1px solid var(--ab);border-radius:16px;overflow:hidden}
+.ai-head{display:flex;align-items:center;gap:14px;padding:14px;background:linear-gradient(135deg,#f1effd,#eaf6f0)}
+.ai-pill{font-size:10px;font-weight:600;padding:3px 9px;border-radius:99px;letter-spacing:.03em}
 .ai-body{padding:14px;display:grid;gap:12px}
 .ai-list{list-style:none;display:grid;gap:5px}
 .ai-list li{font-size:12px;color:var(--t2);line-height:1.5;display:flex;gap:7px}
 .ai-bd{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .ai-bd-row{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:8px;font-size:11px;margin-bottom:5px}
-.ai-bd-row .lbl{color:var(--t2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ai-bd-row .val{text-align:right;font-weight:700;color:var(--t)}
+.ai-bd-row .lbl{color:var(--t2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-bd-row .val{text-align:right;font-weight:600;color:var(--t)}
 @media (max-width:700px){.ai-bd{grid-template-columns:1fr}}
 </style>
 </head>
@@ -274,10 +293,10 @@ textarea.form-input{resize:vertical;min-height:72px}
 <div id="auth-screen" role="main">
   <div class="auth-card fade-up">
     <div style="text-align:center;margin-bottom:28px">
-      <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--acid),#4e4e8f);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="width:52px;height:52px;background:var(--ink);border-radius:15px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d6f26b" stroke-width="2.2"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800">Vendora <span style="color:var(--acid)">AI</span></div>
+      <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:600">Vendora <span style="color:var(--acid)">AI</span></div>
       <div style="font-size:13px;color:var(--t3);margin-top:4px">Vendor Intelligence Platform</div>
     </div>
     <div style="display:grid;gap:14px">
@@ -305,12 +324,12 @@ textarea.form-input{resize:vertical;min-height:72px}
         <button type="button" class="demo-login" onclick="fillDemo('vendor@nexustech.io','demo123')"><b>Vendor Partner</b><span>vendor@nexustech.io</span></button>
         <button type="button" class="demo-login" onclick="fillDemo('leadership@vendora.ai','demo123')"><b>Management</b><span>leadership@vendora.ai</span></button>
       </div>
-      <div style="margin-top:6px">Admin password: admin123 · all other demo users: demo123</div></div>
+      <div style="margin-top:6px">Admin password: admin123 · all other demo users: demo123. Each account must choose a new password at first sign-in.</div></div>
       <div style="margin-top:10px"><a href="careers.html" target="_blank" rel="noopener" style="color:var(--acid);font-weight:700;text-decoration:none">🌐 View open jobs on the careers page</a></div>
       <div class="app-version" style="margin-top:6px;font-size:10px;color:var(--t4)"></div>
     </div>
-    <div id="server-status" style="margin-top:12px;padding:10px 14px;border-radius:10px;font-size:11px;font-weight:600;text-align:center;background:rgba(255,153,71,.1);border:1px solid rgba(255,153,71,.2);color:#ff9947;display:none">
-      ⚠️ Backend not running. Start it with: <code style="background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px">python3 start.py</code>
+    <div id="server-status" style="margin-top:12px;padding:10px 14px;border-radius:10px;font-size:11px;font-weight:600;text-align:center;background:var(--adm);border:1px solid var(--amb);color:var(--amber);display:none">
+      ⚠️ Backend not running. Start it with: <code style="background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px">python3 start.py</code>
     </div>
   </div>
 </div>
@@ -320,8 +339,8 @@ textarea.form-input{resize:vertical;min-height:72px}
   <!-- Sidebar -->
   <nav class="sidebar" id="app-sidebar" aria-label="Main navigation">
     <div class="brand">
-      <div class="brand-logo" style="background:linear-gradient(135deg,#2d5be3,#1e3a8a)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="brand-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6f26b" stroke-width="2.2"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div>
         <div class="brand-name">Vendora <span style="color:var(--acid)">AI</span></div>
@@ -384,7 +403,7 @@ textarea.form-input{resize:vertical;min-height:72px}
     <!-- Topbar -->
     <div class="topbar">
       <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar" onclick="toggleNavDrawer()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
-      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:var(--t3)" id="breadcrumb">Dashboard</div>
+      <div style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;color:var(--t3)" id="breadcrumb">Dashboard</div>
       <div class="tb-div" style="width:1px;height:16px;background:var(--b);margin:0 2px"></div>
       <div class="search-box">
         <svg class="search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -407,7 +426,7 @@ textarea.form-input{resize:vertical;min-height:72px}
 <!-- Notification Panel -->
 <div class="notif-panel" id="notif-panel">
   <div style="padding:12px 14px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center">
-    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px">Activity</div>
+    <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px">Activity</div>
     <span style="font-size:10px;color:var(--acid);font-weight:700;cursor:pointer" onclick="document.getElementById('notif-dot').style.display='none';document.getElementById('notif-panel').style.display='none'">Dismiss</span>
   </div>
   <div id="notif-body" style="padding:8px 14px;max-height:300px;overflow-y:auto"></div>
@@ -496,8 +515,9 @@ const STACK_COLORS = {
   'Ruby on Rails':'#cc0000','Redis':'#dc382d','Kafka':'#e8c44b','Next.js':'#c4c4de',
   'FastAPI':'#009688','Tableau':'#e97627','Heroku':'#7952b3',
 };
-const AVA_GRADS = [['#2d5be3','#1e3a8a'],['#0891b2','#0e4d6a'],['#d97706','#7c2d12'],
-  ['#7c3aed','#3b1e7a'],['#e11d48','#7c1a3a'],['#059669','#064e3b']];
+// Pastel avatar tiles from the design palette: [background, initial colour]
+const AVA_GRADS = [['#d3cbfa','#3b2fa8'],['#b7cbfb','#23458f'],['#aeeac5','#1b6b3c'],
+  ['#c0e7f8','#145a73'],['#ffdcbd','#8a4510'],['#fbd0dc','#8c1f3d']];
 
 // ════════════════════════════════════════
 // API LAYER
@@ -666,7 +686,7 @@ function ava(name = '?', size = 32) {
   const idx = (name.charCodeAt(0) || 0) % AVA_GRADS.length;
   const [c1, c2] = AVA_GRADS[idx];
   const fs = Math.floor(size * 0.38);
-  return `<div style="width:${size}px;height:${size}px;font-size:${fs}px;border-radius:50%;background:linear-gradient(135deg,${c1},${c2});display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#ffffff;flex-shrink:0">${name[0].toUpperCase()}</div>`;
+  return `<div style="width:${size}px;height:${size}px;font-size:${fs}px;border-radius:50%;background:${c1};display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:600;color:${c2};flex-shrink:0">${(name[0] || '?').toUpperCase()}</div>`;
 }
 
 function techTag(t) {
@@ -691,6 +711,17 @@ function badge(status = '') {
   return `<span class="badge ${cls[status]||'b-inactive'}">${lbl[status]||status}</span>`;
 }
 
+// CSV cells. Quoted when needed; text starting with = + - @ or a tab/CR is prefixed with an apostrophe so that
+// spreadsheet programs show it as text instead of running it as a formula (CSV formula injection).
+function csvCell(v) {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+  let s = String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+function csvJoin(rows) { return rows.map(r => r.map(csvCell).join(',')).join('\n'); }
+
 function scoreRing(score, size = 36) {
   const c = score >= 90 ? 'var(--acid)' : score >= 80 ? 'var(--cyan)' : 'var(--amber)';
   const r = size * 0.4; const circ = 2 * Math.PI * r;
@@ -701,7 +732,7 @@ function scoreRing(score, size = 36) {
       <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${c}" stroke-width="3"
         stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-linecap="round"/>
     </svg>
-    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:${Math.floor(size*0.28)}px;font-weight:800;color:${c}">${score}</div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:${Math.floor(size*0.28)}px;font-weight:600;color:${c}">${score}</div>
   </div>`;
 }
 
@@ -860,7 +891,7 @@ async function renderDashboard() {
   <div style="max-width:1300px" class="fade-up">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
       <div>
-        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">Good ${getGreeting()}, ${esc(USER?.name?.split(' ')[0]||'Admin')} 👋</h1>
+        <h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Good ${getGreeting()}, ${esc(USER?.name?.split(' ')[0]||'Admin')} 👋</h1>
         <p style="font-size:13px;color:var(--t3);margin-top:3px">Your vendor intelligence overview</p>
       </div>
       <div style="display:flex;gap:8px">
@@ -913,7 +944,7 @@ async function renderDashboard() {
           <div style="display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:9px;cursor:pointer;transition:background .12s"
             onclick="goTo('vendors');setTimeout(()=>openVendorDetail(${v.id}),200)"
             onmouseover="this.style.background='#f8faff'" onmouseout="this.style.background='transparent'">
-            <div style="width:18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;color:${i===0?'var(--acid)':i===1?'var(--t2)':'var(--t4)'};text-align:center">${i+1}</div>
+            <div style="width:18px;font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;color:${i===0?'var(--acid)':i===1?'var(--t2)':'var(--t4)'};text-align:center">${i+1}</div>
             ${ava(v.name,30)}
             <div style="flex:1;min-width:0">
               <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${v.name}</div>
@@ -975,7 +1006,7 @@ async function renderDashboard() {
               <tr onclick="goTo('candidates');setTimeout(()=>openCandidateDetail(${c.id}),200)">
                 <td><div style="display:flex;align-items:center;gap:8px">${ava(c.name,26)}<div><div style="font-size:12px;font-weight:600">${c.name}</div><div style="font-size:10px;color:var(--t3)">${c.vendor_name||'—'}</div></div></div></td>
                 <td><div style="font-size:11px;color:var(--t2);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.role||'—'}</div></td>
-                <td><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;color:${c.score>=90?'var(--acid)':c.score>=80?'var(--cyan)':'var(--amber)'}">${c.score}</span></td>
+                <td><span style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:${c.score>=90?'var(--acid)':c.score>=80?'var(--cyan)':'var(--amber)'}">${c.score ?? '—'}</span></td>
                 <td>${badge(c.status)}</td>
               </tr>`).join('')}
             </tbody>
@@ -1022,7 +1053,7 @@ async function renderVendors(q = '') {
   <div style="max-width:1300px" class="fade-up">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
       <div>
-        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">Vendors</h1>
+        <h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Vendors</h1>
         <p style="font-size:13px;color:var(--t3);margin-top:3px">Manage your entire vendor network</p>
       </div>
       <button class="btn btn-primary" onclick="openAddVendorModal()">
@@ -1107,7 +1138,7 @@ async function renderVendorTable(q = '') {
     <td><span style="font-size:12px;color:var(--t2)">${v.size||'—'}</span></td>
     <td><span style="font-size:12px;color:var(--t2)">${v.location||'—'}</span></td>
     <td>${stars(v.rating)}</td>
-    <td><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--acid)">${v.placements||0}</span></td>
+    <td><span style="font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--acid)">${v.placements||0}</span></td>
     <td onclick="event.stopPropagation()">
       <div style="display:flex;align-items:center;gap:7px">
         <button class="toggle ${v.status==='active'?'on':'off'}" id="tgl-${v.id}" onclick="toggleVendorStatus(${v.id})"><div class="toggle-thumb"></div></button>
@@ -1145,7 +1176,7 @@ async function openVendorDetail(id) {
       <div style="display:flex;align-items:flex-start;gap:14px">
         ${ava(v.name,52)}
         <div>
-          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.01em">${v.name}</h2>
+          <h2 style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:600;letter-spacing:-.01em">${v.name}</h2>
           <div style="font-size:13px;color:var(--t3);margin-top:2px">${v.location||'—'}</div>
           <div style="display:flex;align-items:center;gap:10px;margin-top:8px">${stars(v.rating)} ${badge(v.status)}</div>
         </div>
@@ -1195,7 +1226,7 @@ async function openAddVendorModal() {
   const html = `
   <div class="modal-box modal-in" style="max-width:520px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Add New Vendor</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Register a vendor to your network</p></div>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Add New Vendor</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Register a vendor to your network</p></div>
       ${closeBtn()}
     </div>
     <div class="modal-body">
@@ -1253,7 +1284,7 @@ async function openEditVendorModal(id) {
   openModal(`
   <div class="modal-box modal-in" style="max-width:520px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Edit Vendor</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">${v.name}</p></div>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Edit Vendor</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">${v.name}</p></div>
       ${closeBtn()}
     </div>
     <div class="modal-body">
@@ -1328,7 +1359,7 @@ async function renderRequirements(q = '') {
   <div style="max-width:1300px" class="fade-up">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
       <div>
-        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">Requirements</h1>
+        <h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Requirements</h1>
         <p style="font-size:13px;color:var(--t3);margin-top:3px">Post and manage job requirements</p>
       </div>
       <button class="btn btn-primary" onclick="openAddReqModal()">
@@ -1371,7 +1402,7 @@ function renderReqCards(list) {
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px">
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
-            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;margin:1em 0">${r.title}</h2>
+            <h2 style="font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;margin:1em 0">${r.title}</h2>
             ${badge(r.status)} ${badge(r.priority)}
           </div>
           <div style="font-size:12px;color:var(--t3)">${r.client} · ${r.location||'Remote'} · ${r.budget||'TBD'}</div>
@@ -1387,7 +1418,7 @@ function renderReqCards(list) {
           <div>${(r.stack||[]).map(techTag).join('')}</div>
         </div>
         <div style="display:flex;align-items:center;gap:14px">
-          <div style="text-align:center"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:var(--violet)">${r.submissions||0}</div><div style="font-size:9px;color:var(--t3);font-weight:600;text-transform:uppercase">Submissions</div></div>
+          <div style="text-align:center"><div style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600;color:var(--violet)">${r.submissions||0}</div><div style="font-size:9px;color:var(--t3);font-weight:600;text-transform:uppercase">Submissions</div></div>
           <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openReqDetail(${r.id})">View →</button>
         </div>
       </div>
@@ -1424,7 +1455,7 @@ async function openReqDetail(id) {
     <div class="modal-head">
       <div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">${badge(r.status)} ${badge(r.priority)}</div>
-        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800">${r.title}</h3>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:18px;font-weight:600">${r.title}</h3>
         <p style="font-size:12px;color:var(--t3);margin-top:2px">${r.client} · ${r.location||'Remote'}</p>
       </div>
       ${closeBtn()}
@@ -1464,7 +1495,7 @@ function openAddReqModal() {
   openModal(`
   <div class="modal-box modal-in" style="max-width:520px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">New Requirement</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Post a job and assign a vendor</p></div>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">New Requirement</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Post a job and assign a vendor</p></div>
       ${closeBtn()}
     </div>
     <div class="modal-body">
@@ -1536,7 +1567,7 @@ async function renderCandidates(q = '') {
   <div style="max-width:1300px" class="fade-up">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
       <div>
-        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">Candidates</h1>
+        <h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Candidates</h1>
         <p style="font-size:13px;color:var(--t3);margin-top:3px">Track and evaluate all submitted candidates</p>
       </div>
       <div style="display:flex;gap:8px">
@@ -1648,7 +1679,7 @@ async function openCandidateDetail(id) {
       <div style="display:flex;align-items:flex-start;gap:14px">
         ${ava(c.name,52)}
         <div style="flex:1">
-          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800">${c.name}</h2>
+          <h2 style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:600">${c.name}</h2>
           <div style="font-size:13px;color:var(--t3);margin-top:2px">${c.role||'—'} · ${c.location||'—'}</div>
           <div style="display:flex;align-items:center;gap:10px;margin-top:8px">${badge(c.status)}<span style="font-size:12px;color:var(--t3)">Submitted ${c.submitted_date||'—'}</span></div>
         </div>
@@ -1718,7 +1749,7 @@ function openAddCandModal() {
   openModal(`
   <div class="modal-box modal-in" style="max-width:520px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Add Candidate</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Submit a candidate for a requirement</p></div>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Add Candidate</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Submit a candidate for a requirement</p></div>
       ${closeBtn()}
     </div>
     <div class="modal-body">
@@ -1788,7 +1819,7 @@ async function renderInterviews() {
   <div style="max-width:1300px" class="fade-up">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
       <div>
-        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">Interviews</h1>
+        <h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Interviews</h1>
         <p style="font-size:13px;color:var(--t3);margin-top:3px">Schedule and track all candidate interviews</p>
       </div>
       <div style="display:flex;gap:8px">
@@ -1804,7 +1835,7 @@ async function renderInterviews() {
       ${[['Scheduled',byStatus.scheduled.length,'var(--cyan)','◷'],['Pending',byStatus.pending.length,'var(--amber)','◌'],['Completed',byStatus.completed.length,'var(--acid)','✓']].map(([l,n,c,ic])=>`
       <div style="background:rgba(255,255,255,.03);border:1px solid var(--b);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px">
         <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:16px;color:${c}">${ic}</div>
-        <div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;color:${c}">${n}</div><div style="font-size:11px;color:var(--t3);font-weight:600">${l}</div></div>
+        <div><div style="font-family:'Poppins',sans-serif;font-size:24px;font-weight:600;color:${c}">${n}</div><div style="font-size:11px;color:var(--t3);font-weight:600">${l}</div></div>
       </div>`).join('')}
     </div>
 
@@ -1814,7 +1845,7 @@ async function renderInterviews() {
       <div class="kanban-col">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
           <div style="display:flex;align-items:center;gap:6px">
-            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700">${label}</span>
+            <span style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:700">${label}</span>
             <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--t3)">${byStatus[status].length}</span>
           </div>
           <button class="btn btn-ghost btn-xs" onclick="openScheduleModal()">+</button>
@@ -1870,7 +1901,7 @@ async function openInterviewDetail(id) {
     <div class="modal-head">
       <div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">${badge(i.status)}<span style="font-size:10px;font-weight:700;color:var(--violet)">${i.interview_type} Round</span></div>
-        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800">${i.candidate_name||'Unknown'}</h3>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:18px;font-weight:600">${i.candidate_name||'Unknown'}</h3>
         <p style="font-size:12px;color:var(--t3);margin-top:2px">${i.candidate_role||i.req_title||'—'} · ${i.vendor_name||'—'}</p>
       </div>
       ${closeBtn()}
@@ -1916,7 +1947,7 @@ async function openScheduleModal(candId = null) {
   openModal(`
   <div class="modal-box modal-in" style="max-width:500px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Schedule Interview</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Book a session for a candidate</p></div>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Schedule Interview</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Book a session for a candidate</p></div>
       ${closeBtn()}
     </div>
     <div class="modal-body">
@@ -2065,7 +2096,7 @@ if (TOKEN && USER) {
 // ════════════════════════════════════════
 async function renderAnalytics() {
   const area = document.getElementById('page-area');
-  area.innerHTML = `<div style="max-width:1300px" class="fade-up"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px"><div><h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">Analytics</h1><p style="font-size:13px;color:var(--t3);margin-top:3px">Platform performance insights</p></div><button class="btn btn-ghost" onclick="exportAnalyticsCSV()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</button></div><div id="analytics-content">${loader()}</div></div>`;
+  area.innerHTML = `<div style="max-width:1300px" class="fade-up"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px"><div><h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Analytics</h1><p style="font-size:13px;color:var(--t3);margin-top:3px">Platform performance insights</p></div><button class="btn btn-ghost" onclick="exportAnalyticsCSV()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</button></div><div id="analytics-content">${loader()}</div></div>`;
 
   const a = await GET('/api/analytics');
 
@@ -2096,13 +2127,13 @@ async function renderAnalytics() {
       <div class="card-body">
         <div style="display:flex;align-items:center;gap:24px">
           ${donutChart([
-            {label:'Active', value:a.candidate_pipeline.active, color:'#47c8ff'},
-            {label:'Review', value:a.candidate_pipeline.review, color:'#ff9947'},
-            {label:'Placed', value:a.candidate_pipeline.placed, color:'#2d5be3'},
-            {label:'Rejected', value:a.candidate_pipeline.rejected, color:'#ff5580'},
+            {label:'Active', value:a.candidate_pipeline.active, color:'#7fa6f5'},
+            {label:'Review', value:a.candidate_pipeline.review, color:'#f4ad66'},
+            {label:'Placed', value:a.candidate_pipeline.placed, color:'#8e7cf0'},
+            {label:'Rejected', value:a.candidate_pipeline.rejected, color:'#ee8aa1'},
           ], total)}
           <div style="flex:1;display:grid;gap:8px">
-            ${[['Active',a.candidate_pipeline.active,'#47c8ff'],['Review',a.candidate_pipeline.review,'#ff9947'],['Placed',a.candidate_pipeline.placed,'#2d5be3'],['Rejected',a.candidate_pipeline.rejected,'#ff5580']].map(([l,v,c])=>`
+            ${[['Active',a.candidate_pipeline.active,'#7fa6f5'],['Review',a.candidate_pipeline.review,'#f4ad66'],['Placed',a.candidate_pipeline.placed,'#8e7cf0'],['Rejected',a.candidate_pipeline.rejected,'#ee8aa1']].map(([l,v,c])=>`
             <div>
               <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--t2)">${l}</span><span style="font-size:12px;font-weight:700;color:${c}">${v}</span></div>
               ${progBar(total ? Math.round(v/total*100) : 0, c)}
@@ -2118,12 +2149,12 @@ async function renderAnalytics() {
       <div class="card-body">
         <div style="display:flex;align-items:center;gap:24px">
           ${donutChart([
-            {label:'Open', value:a.requirements_by_status.open, color:'#2d5be3'},
-            {label:'In Progress', value:a.requirements_by_status.inprogress, color:'#b47aff'},
-            {label:'Closed', value:a.requirements_by_status.closed, color:'#4e4e8f'},
+            {label:'Open', value:a.requirements_by_status.open, color:'#8e7cf0'},
+            {label:'In Progress', value:a.requirements_by_status.inprogress, color:'#6fd39a'},
+            {label:'Closed', value:a.requirements_by_status.closed, color:'#b9bcd0'},
           ], totalReqs)}
           <div style="flex:1;display:grid;gap:10px">
-            ${[['Open',a.requirements_by_status.open,'#2d5be3'],['In Progress',a.requirements_by_status.inprogress,'#b47aff'],['Closed',a.requirements_by_status.closed,'#4e4e8f']].map(([l,v,c])=>`
+            ${[['Open',a.requirements_by_status.open,'#8e7cf0'],['In Progress',a.requirements_by_status.inprogress,'#6fd39a'],['Closed',a.requirements_by_status.closed,'#b9bcd0']].map(([l,v,c])=>`
             <div>
               <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:var(--t2)">${l}</span><span style="font-size:12px;font-weight:700;color:${c}">${v}</span></div>
               ${progBar(totalReqs ? Math.round(v/totalReqs*100) : 0, c)}
@@ -2146,7 +2177,7 @@ async function renderAnalytics() {
         ${(a.top_stacks||[]).map((s,i) => {
           const max = a.top_stacks[0]?.count || 1;
           const pct = Math.round(s.count / max * 100);
-          const c = STACK_COLORS[s.stack] || '#2d5be3';
+          const c = STACK_COLORS[s.stack] || '#8e7cf0';
           return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:11px">
             <div style="width:90px;font-size:11px;font-weight:700;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.stack}</div>
             <div style="flex:1"><div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${c}"></div></div></div>
@@ -2185,14 +2216,14 @@ async function renderAnalytics() {
         <div style="display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:9px;cursor:pointer;transition:background .12s"
           onclick="goTo('vendors');setTimeout(()=>openVendorDetail(${v.id}),200)"
           onmouseover="this.style.background='#f8faff'" onmouseout="this.style.background='transparent'">
-          <div style="width:18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;color:${i===0?'var(--acid)':i===1?'var(--t2)':'var(--t4)'};text-align:center">${i+1}</div>
+          <div style="width:18px;font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;color:${i===0?'var(--acid)':i===1?'var(--t2)':'var(--t4)'};text-align:center">${i+1}</div>
           ${ava(v.name, 30)}
           <div style="flex:1;min-width:0">
             <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${v.name}</div>
             <div style="font-size:10px;color:var(--t3)">${v.location||'—'} · ★${v.rating}</div>
           </div>
           <div style="text-align:right">
-            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:var(--acid)">${v.placements}</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;color:var(--acid)">${v.placements}</div>
             <div style="font-size:9px;color:var(--t3)">placements</div>
           </div>
         </div>`).join('')}
@@ -2215,7 +2246,7 @@ async function renderAnalytics() {
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           ${Object.entries(a.interviews_by_type).map(([type, count]) => `
           <div style="background:rgba(255,255,255,.04);border:1px solid var(--b);border-radius:9px;padding:8px 14px;text-align:center">
-            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:var(--violet)">${count}</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:18px;font-weight:600;color:var(--violet)">${count}</div>
             <div style="font-size:10px;color:var(--t3);margin-top:2px">${type}</div>
           </div>`).join('')}
         </div>
@@ -2242,7 +2273,7 @@ function donutChart(segments, total) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="transform:rotate(-90deg);flex-shrink:0">
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--s3)" stroke-width="10"/>
     ${paths}
-    <text x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:var(--t);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;transform:rotate(90deg);transform-origin:${cx}px ${cy}px">${total}</text>
+    <text x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:var(--t);font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;transform:rotate(90deg);transform-origin:${cx}px ${cy}px">${total}</text>
   </svg>`;
 }
 
@@ -2261,7 +2292,7 @@ function exportAnalyticsCSV() {
       ['In Progress Requirements', a.requirements_by_status.inprogress],
       ['Closed Requirements', a.requirements_by_status.closed],
     ];
-    const csv = rows.map(r => r.join(',')).join('\n');
+    const csv = csvJoin(rows);
     const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
     const url = URL.createObjectURL(blob);
     const a2 = document.createElement('a'); a2.href = url; a2.download = 'vendora-analytics.csv';
@@ -2279,7 +2310,7 @@ async function renderSettings() {
   area.innerHTML = `
   <div style="max-width:800px" class="fade-up">
     <div style="margin-bottom:22px">
-      <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">Settings</h1>
+      <h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Settings</h1>
       <p style="font-size:13px;color:var(--t3);margin-top:3px">Manage your profile and platform preferences</p>
     </div>
 
@@ -2290,7 +2321,7 @@ async function renderSettings() {
         <div style="display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--b2)">
           <div class="ava-sm" style="width:56px;height:56px;font-size:22px" id="settings-ava">${esc((USER?.name||'A')[0].toUpperCase())}</div>
           <div>
-            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700" id="settings-name">${esc(USER?.name||'Admin')}</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:16px;font-weight:700" id="settings-name">${esc(USER?.name||'Admin')}</div>
             <div style="font-size:13px;color:var(--t3)" id="settings-email">${esc(USER?.email||'')}</div>
             <span class="badge b-active" style="margin-top:6px">${esc(USER?.role||'admin')}</span>
           </div>
@@ -2400,7 +2431,7 @@ async function savePassword() {
   const pw2 = document.getElementById('s-pw2').value;
   const err = document.getElementById('s-pw-err');
   if (!pw1 || pw1 !== pw2) { err.textContent = 'Passwords do not match.'; err.style.display = 'block'; return; }
-  if (pw1.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.style.display = 'block'; return; }
+  if (pw1.length < 10) { err.textContent = 'Password must be at least 10 characters.'; err.style.display = 'block'; return; }
   err.style.display = 'none';
   await apiFetch('PATCH', '/api/me', {password: pw1});
   document.getElementById('s-pw1').value = '';
@@ -2415,12 +2446,10 @@ async function exportData(type) {
   const cell = v => {
     if (Array.isArray(v)) v = v.map(unesc).join('; ');
     else if (typeof v === 'string') v = unesc(v);
-    if (v === null || v === undefined) return '';
-    const str = String(v);
-    return /[",\n\r]/.test(str) || typeof v === 'string' ? `"${str.replace(/"/g,'""')}"` : str;
+    return csvCell(v);
   };
   const rows = [headers, ...data.map(row => headers.map(h => cell(row[h])))];
-  const csv = '\ufeff' + rows.map(r => r.join(',')).join('\n');
+  const csv = '\ufeff' + rows.map(r => r.join(',')).join('\n');  // cells are already encoded by cell()
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = `vendora-${type}.csv`;
@@ -2437,7 +2466,7 @@ async function openEditReqModal(id) {
   openModal(`
   <div class="modal-box modal-in" style="max-width:520px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Edit Requirement</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">${r.title}</p></div>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Edit Requirement</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">${r.title}</p></div>
       ${closeBtn()}
     </div>
     <div class="modal-body">
@@ -2517,7 +2546,7 @@ async function openEditCandModal(id) {
   openModal(`
   <div class="modal-box modal-in" style="max-width:520px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Edit Candidate</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">${c.name}</p></div>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Edit Candidate</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">${c.name}</p></div>
       ${closeBtn()}
     </div>
     <div class="modal-body">
@@ -2534,7 +2563,7 @@ async function openEditCandModal(id) {
         <div class="form-group"><label class="form-label">Salary Ask</label><input id="ec-salary" class="form-input" value="${c.salary||''}"/></div>
       </div>
       <div class="g2">
-        <div class="form-group"><label class="form-label">AI Score</label><input id="ec-score" class="form-input" type="number" min="0" max="100" value="${c.score||75}"/></div>
+        <div class="form-group"><label class="form-label">AI Score</label><input id="ec-score" class="form-input" type="number" min="0" max="100" value="${c.score ?? ''}" placeholder="Not scored"/></div>
         <div class="form-group"><label class="form-label">Status</label>
           <select id="ec-status" class="form-input">
             ${['active','review','placed','rejected'].map(s=>`<option${c.status===s?' selected':''}>${s}</option>`).join('')}
@@ -2567,8 +2596,9 @@ async function openEditCandModal(id) {
 
 async function saveEditCand(id) {
   if (!document.getElementById('ec-name').value.trim()) { toast('Candidate name is required', 'var(--rose)'); return; }
-  const scoreVal = parseInt(document.getElementById('ec-score').value);
-  if (isNaN(scoreVal) || scoreVal < 0 || scoreVal > 100) { toast('AI score must be between 0 and 100', 'var(--rose)'); return; }
+  const scoreRaw = document.getElementById('ec-score').value.trim();
+  const scoreVal = scoreRaw === '' ? null : parseInt(scoreRaw);  // blank clears the score
+  if (scoreVal !== null && (isNaN(scoreVal) || scoreVal < 0 || scoreVal > 100)) { toast('AI score must be between 0 and 100', 'var(--rose)'); return; }
   const btn = document.getElementById('ec-btn'); btn.disabled=true; btn.textContent='Saving…';
   try {
     await apiFetch('PATCH', `/api/candidates/${id}`, {
@@ -2632,7 +2662,7 @@ function openRatingModal(vendorId, currentRating, vendorName) {
   openModal(`
   <div class="modal-box modal-in" style="max-width:380px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Update Rating</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">${vendorName}</p></div>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Update Rating</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">${vendorName}</p></div>
       ${closeBtn()}
     </div>
     <div class="modal-body" style="padding:24px 22px;text-align:center">
@@ -2700,7 +2730,7 @@ window.openVendorDetail = async function(id) {
       <div style="display:flex;align-items:flex-start;gap:14px">
         ${ava(v.name,52)}
         <div>
-          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.01em">${v.name}</h2>
+          <h2 style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:600;letter-spacing:-.01em">${v.name}</h2>
           <div style="font-size:13px;color:var(--t3);margin-top:2px">${v.location||'—'}</div>
           <div style="display:flex;align-items:center;gap:10px;margin-top:8px">${stars(v.rating)} ${badge(v.status)}</div>
         </div>
@@ -2758,7 +2788,7 @@ window.openCandidateDetail = async function(id) {
       <div style="display:flex;align-items:flex-start;gap:14px">
         ${ava(c.name,52)}
         <div style="flex:1">
-          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800">${c.name}</h2>
+          <h2 style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:600">${c.name}</h2>
           <div style="font-size:13px;color:var(--t3);margin-top:2px">${c.role||'—'} · ${c.location||'—'}</div>
           <div style="display:flex;align-items:center;gap:10px;margin-top:8px">${badge(c.status)}<span style="font-size:12px;color:var(--t3)">Submitted ${c.submitted_date||'—'}</span></div>
         </div>
@@ -2833,7 +2863,7 @@ window.renderReqCards = function(list) {
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px">
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
-            <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;margin:1em 0">${r.title}</h2>
+            <h2 style="font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;margin:1em 0">${r.title}</h2>
             ${badge(r.status)} ${badge(r.priority)}
           </div>
           <div style="font-size:12px;color:var(--t3)">${r.client} · ${r.location||'Remote'} · ${r.budget||'TBD'}</div>
@@ -2849,7 +2879,7 @@ window.renderReqCards = function(list) {
           <div>${(r.stack||[]).map(techTag).join('')}</div>
         </div>
         <div style="display:flex;align-items:center;gap:10px">
-          <div style="text-align:center"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:var(--violet)">${r.submissions||0}</div><div style="font-size:9px;color:var(--t3);font-weight:600;text-transform:uppercase">Submissions</div></div>
+          <div style="text-align:center"><div style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600;color:var(--violet)">${r.submissions||0}</div><div style="font-size:9px;color:var(--t3);font-weight:600;text-transform:uppercase">Submissions</div></div>
           <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openEditReqModal(${r.id})">Edit</button>
           <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openReqDetail(${r.id})">View →</button>
         </div>
@@ -2896,7 +2926,7 @@ window.renderVendorTable = async function(q = '') {
     <td><span style="font-size:12px;color:var(--t2)">${v.size||'—'}</span></td>
     <td><span style="font-size:12px;color:var(--t2)">${v.location||'—'}</span></td>
     <td>${stars(v.rating)}</td>
-    <td><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--acid)">${v.placements||0}</span></td>
+    <td><span style="font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--acid)">${v.placements||0}</span></td>
     <td onclick="event.stopPropagation()">
       <div style="display:flex;align-items:center;gap:7px">
         <button class="toggle ${v.status==='active'?'on':'off'}" id="tgl-${v.id}" onclick="toggleVendorStatus(${v.id})"><div class="toggle-thumb"></div></button>
@@ -2924,7 +2954,7 @@ window.openInterviewDetail = async function(id) {
     <div class="modal-head">
       <div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">${badge(i.status)}<span style="font-size:10px;font-weight:700;color:var(--violet)">${i.interview_type} Round</span></div>
-        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800">${i.candidate_name||'Unknown'}</h3>
+        <h3 style="font-family:'Poppins',sans-serif;font-size:18px;font-weight:600">${i.candidate_name||'Unknown'}</h3>
         <p style="font-size:12px;color:var(--t3);margin-top:2px">${i.candidate_role||i.req_title||'—'} · ${i.vendor_name||'—'}</p>
       </div>
       ${closeBtn()}
@@ -2967,17 +2997,17 @@ console.log('✅ Vendora AI Extensions Loaded');
       <div style="position:relative;border-bottom:1px solid rgba(30,40,80,.1)">
         <svg style="position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input id="gs-input" type="text" placeholder="Search vendors, candidates, requirements, interviews…"
-          style="width:100%;background:none;border:none;padding:18px 16px 18px 44px;font-size:15px;font-family:'Inter',sans-serif;color:#1e2a4a;outline:none"
+          style="width:100%;background:none;border:none;padding:18px 16px 18px 44px;font-size:15px;font-family:'Poppins',sans-serif;color:#1e2a4a;outline:none"
           oninput="runGlobalSearch(this.value)"/>
-        <kbd style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:10px;color:#4e4e8f;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:5px;padding:2px 6px">ESC</kbd>
+        <kbd style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--t3);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:5px;padding:2px 6px">ESC</kbd>
       </div>
       <div id="gs-results" style="max-height:420px;overflow-y:auto;padding:8px 0">
-        <div style="padding:20px;text-align:center;font-size:13px;color:#4e4e8f">Start typing to search…</div>
+        <div style="padding:20px;text-align:center;font-size:13px;color:var(--t3)">Start typing to search…</div>
       </div>
       <div style="padding:10px 16px;border-top:1px solid rgba(30,40,80,.08);display:flex;gap:16px;background:#f8f9fc">
-        <span style="font-size:11px;color:#3b3b72">↵ to navigate</span>
-        <span style="font-size:11px;color:#3b3b72">↑↓ to move</span>
-        <span style="font-size:11px;color:#3b3b72">ESC to close</span>
+        <span style="font-size:11px;color:var(--t4)">↵ to navigate</span>
+        <span style="font-size:11px;color:var(--t4)">↑↓ to move</span>
+        <span style="font-size:11px;color:var(--t4)">ESC to close</span>
       </div>
     </div>`;
   overlay.addEventListener('click', e => { if(e.target === overlay) closeGlobalSearch(); });
@@ -2996,7 +3026,7 @@ function closeGlobalSearch() {
   const inp = document.getElementById('gs-input');
   if(inp) { inp.value = ''; }
   const res = document.getElementById('gs-results');
-  if(res) res.innerHTML = '<div style="padding:20px;text-align:center;font-size:13px;color:#4e4e8f">Start typing to search…</div>';
+  if(res) res.innerHTML = '<div style="padding:20px;text-align:center;font-size:13px;color:var(--t3)">Start typing to search…</div>';
 }
 
 let _gsTimer = null;
@@ -3004,47 +3034,47 @@ async function runGlobalSearch(q) {
   clearTimeout(_gsTimer);
   const res = document.getElementById('gs-results');
   if (!q.trim()) {
-    res.innerHTML = '<div style="padding:20px;text-align:center;font-size:13px;color:#4e4e8f">Start typing to search…</div>';
+    res.innerHTML = '<div style="padding:20px;text-align:center;font-size:13px;color:var(--t3)">Start typing to search…</div>';
     return;
   }
-  res.innerHTML = '<div style="padding:20px;text-align:center;font-size:13px;color:#4e4e8f">Searching…</div>';
+  res.innerHTML = '<div style="padding:20px;text-align:center;font-size:13px;color:var(--t3)">Searching…</div>';
   _gsTimer = setTimeout(async () => {
     try {
       const data = await GET(`/api/search?q=${encodeURIComponent(q)}`);
       const total = data.vendors.length + data.requirements.length + data.candidates.length + data.interviews.length;
       if (!total) {
-        res.innerHTML = `<div style="padding:20px;text-align:center;font-size:13px;color:#4e4e8f">No results for "<strong style="color:#1e2a4a">${esc(q)}</strong>"</div>`;
+        res.innerHTML = `<div style="padding:20px;text-align:center;font-size:13px;color:var(--t3)">No results for "<strong style="color:var(--t)">${esc(q)}</strong>"</div>`;
         return;
       }
       // Highlight matches in (already escaped) text without breaking HTML entities
       const qe = esc(q.trim()).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-      const hl = (text) => String(text ?? '').replace(new RegExp('(&[#\\w]+;)|(' + qe + ')', 'gi'), (m, ent, hit) => ent ? ent : `<mark style="background:rgba(45,91,227,.15);color:#2d5be3;border-radius:3px;padding:0 2px">${hit}</mark>`);
+      const hl = (text) => String(text ?? '').replace(new RegExp('(&[#\\w]+;)|(' + qe + ')', 'gi'), (m, ent, hit) => ent ? ent : `<mark style="background:#eef9c4;color:var(--ink);border-radius:4px;padding:0 2px">${hit}</mark>`);
       let html = '';
       const section = (label, icon, items, renderFn) => {
         if (!items.length) return '';
-        return `<div style="padding:6px 12px 2px"><span style="font-size:9px;font-weight:700;letter-spacing:.08em;color:#4e4e8f;text-transform:uppercase">${icon} ${label}</span></div>` + items.map(renderFn).join('');
+        return `<div style="padding:6px 12px 2px"><span style="font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--t3);text-transform:uppercase">${icon} ${label}</span></div>` + items.map(renderFn).join('');
       };
       const itemWrap = (onclick, content) => `<div onclick="${onclick}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background .1s;border-radius:0" onmouseover="this.style.background='#f0f4ff'" onmouseout="this.style.background=''">${content}</div>`;
 
       html += section('Vendors','🏢', data.vendors, v =>
         itemWrap(`closeGlobalSearch();goTo('vendors');setTimeout(()=>openVendorDetail(${v.id}),200)`,
-          `${ava(v.name,28)}<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${hl(v.name)}</div><div style="font-size:11px;color:#6e6ea8">${v.location||'—'}</div></div>${badge(v.status)}`));
+          `${ava(v.name,28)}<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${hl(v.name)}</div><div style="font-size:11px;color:var(--t3)">${v.location||'—'}</div></div>${badge(v.status)}`));
 
       html += section('Requirements','📋', data.requirements, r =>
         itemWrap(`closeGlobalSearch();goTo('requirements');setTimeout(()=>openReqDetail(${r.id}),200)`,
-          `<div style="width:28px;height:28px;border-radius:8px;background:rgba(180,122,255,.12);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">📋</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${hl(r.title)}</div><div style="font-size:11px;color:#6e6ea8">${r.client}</div></div>${badge(r.status)}`));
+          `<div style="width:28px;height:28px;border-radius:8px;background:rgba(180,122,255,.12);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">📋</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${hl(r.title)}</div><div style="font-size:11px;color:var(--t3)">${r.client}</div></div>${badge(r.status)}`));
 
       html += section('Candidates','👤', data.candidates, c =>
         itemWrap(`closeGlobalSearch();goTo('candidates');setTimeout(()=>openCandidateDetail(${c.id}),200)`,
-          `${ava(c.name,28)}<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${hl(c.name)}</div><div style="font-size:11px;color:#6e6ea8">${c.role||'—'}</div></div>${scoreRing(c.score,26)} ${badge(c.status)}`));
+          `${ava(c.name,28)}<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${hl(c.name)}</div><div style="font-size:11px;color:var(--t3)">${c.role||'—'}</div></div>${scoreRing(c.score,26)} ${badge(c.status)}`));
 
       html += section('Interviews','📅', data.interviews, i =>
         itemWrap(`closeGlobalSearch();goTo('interviews');setTimeout(()=>openInterviewDetail(${i.id}),200)`,
-          `<div style="width:28px;height:28px;border-radius:8px;background:rgba(255,153,71,.1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">📅</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${hl(i.candidate_name||'?')}</div><div style="font-size:11px;color:#6e6ea8">${i.interview_type} · ${fmt(i.interview_date)}</div></div>${badge(i.status)}`));
+          `<div style="width:28px;height:28px;border-radius:8px;background:rgba(255,153,71,.1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">📅</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${hl(i.candidate_name||'?')}</div><div style="font-size:11px;color:var(--t3)">${i.interview_type} · ${fmt(i.interview_date)}</div></div>${badge(i.status)}`));
 
-      res.innerHTML = html || '<div style="padding:20px;text-align:center;font-size:13px;color:#4e4e8f">No results found</div>';
+      res.innerHTML = html || '<div style="padding:20px;text-align:center;font-size:13px;color:var(--t3)">No results found</div>';
     } catch(e) {
-      res.innerHTML = '<div style="padding:20px;text-align:center;font-size:13px;color:#ff5580">Search unavailable — is the backend running?</div>';
+      res.innerHTML = '<div style="padding:20px;text-align:center;font-size:13px;color:var(--rose)">Search unavailable — is the backend running?</div>';
     }
   }, 280);
 }
@@ -3244,7 +3274,7 @@ async function renderReqKanban() {
   <div style="max-width:1300px" class="fade-up">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
       <div>
-        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">Requirements</h1>
+        <h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Requirements</h1>
         <p style="font-size:13px;color:var(--t3);margin-top:3px">Kanban board view</p>
       </div>
       <div style="display:flex;gap:8px">
@@ -3259,7 +3289,7 @@ async function renderReqKanban() {
       <div style="flex:1;min-width:280px;background:rgba(255,255,255,.02);border:1px solid var(--b);border-radius:14px;padding:14px;max-height:calc(100vh - 200px);overflow-y:auto">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
           <div style="width:8px;height:8px;border-radius:50%;background:${col.color}"></div>
-          <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700">${col.label}</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:700">${col.label}</span>
           <span style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--t3)">${col.n}</span>
           <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="openAddReqModal()">+</button>
         </div>
@@ -3354,7 +3384,7 @@ async function renderCalendarView() {
   <div style="max-width:1300px" class="fade-up">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
       <div>
-        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em">Interview Calendar</h1>
+        <h1 style="font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em">Interview Calendar</h1>
         <p style="font-size:13px;color:var(--t3);margin-top:3px">${monthName} · ${monthCount} interview${monthCount!==1?'s':''}</p>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
@@ -3378,7 +3408,7 @@ async function renderCalendarView() {
           const borderRight = (idx+1) % 7 !== 0 ? 'border-right:1px solid var(--b2);' : '';
           const borderBottom = idx < cells.length - 7 ? 'border-bottom:1px solid var(--b2);' : '';
           return `<div style="min-height:90px;padding:8px;${borderRight}${borderBottom}${!d?'background:var(--bg);':''}">
-            ${d ? `<div style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:600;margin-bottom:4px;${isToday?'background:var(--acid);color:#ffffff;font-weight:800':'color:var(--t2)'}">${d}</div>` : ''}
+            ${d ? `<div style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:600;margin-bottom:4px;${isToday?'background:var(--acid);color:#ffffff;font-weight:600':'color:var(--t2)'}">${d}</div>` : ''}
             ${dayInts.slice(0,2).map(i => `<div onclick="openInterviewDetail(${i.id})" title="${i.candidate_name||''} · ${i.interview_time||''}" style="background:${i.status==='completed'?'var(--s3)':'var(--adim)'};border:1px solid ${i.status==='completed'?'var(--b)':'var(--ab)'};border-radius:5px;padding:2px 6px;margin-bottom:3px;cursor:pointer;font-size:10px;font-weight:600;color:${i.status==='completed'?'var(--t3)':'var(--acid)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i.interview_time&&i.interview_time!=='TBD'?i.interview_time+' · ':''}${i.candidate_name||'?'}</div>`).join('')}
             ${dayInts.length > 2 ? `<div style="font-size:9px;color:var(--t3);font-weight:600;cursor:pointer" onclick="openInterviewDetail(${dayInts[2].id})">+${dayInts.length-2} more</div>` : ''}
           </div>`;
@@ -3473,7 +3503,7 @@ async function openCompareModal() {
   openModal(`
   <div class="modal-box modal-in" style="max-width:700px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Vendor Comparison</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Side-by-side analysis</p></div>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Vendor Comparison</h3><p style="font-size:12px;color:var(--t3);margin-top:2px">Side-by-side analysis</p></div>
       ${closeBtn()}
     </div>
     <div class="modal-body" style="padding:0;overflow-x:auto">
@@ -3568,7 +3598,7 @@ window.renderVendorTable = async function(q = '') {
     <td><span style="font-size:12px;color:var(--t2)">${v.size||'—'}</span></td>
     <td><span style="font-size:12px;color:var(--t2)">${v.location||'—'}</span></td>
     <td>${stars(v.rating)}</td>
-    <td><span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--acid)">${v.placements||0}</span></td>
+    <td><span style="font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--acid)">${v.placements||0}</span></td>
     <td onclick="event.stopPropagation()">
       <div style="display:flex;align-items:center;gap:7px">
         <button class="toggle ${v.status==='active'?'on':'off'}" id="tgl-${v.id}" onclick="toggleVendorStatus(${v.id})"><div class="toggle-thumb"></div></button>
@@ -3598,7 +3628,7 @@ function openBulkCandModal() {
   openModal(`
   <div class="modal-box modal-in" style="max-width:380px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Bulk Update</h3>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Bulk Update</h3>
       <p style="font-size:12px;color:var(--t3);margin-top:2px">${_selectedCands.size} candidate${_selectedCands.size>1?'s':''} selected</p></div>
       ${closeBtn()}
     </div>
@@ -3782,14 +3812,6 @@ window.renderDashboard = async function() {
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
-    @media (min-width: 601px) and (max-width: 900px) {
-      .sidebar { width: 52px !important; padding: 12px 6px !important; }
-      .sidebar .brand-name, .sidebar .brand > div:last-child, .sidebar .nav-sec, .sidebar .nav-label, .sidebar .nav-badge,
-      .sidebar [style*="font-size:12px"], .sidebar [style*="font-size:10px"] { display: none !important; }
-      .sidebar .nav-item { justify-content: center; padding: 10px 6px !important; }
-      .sidebar .nav-item svg { width: 18px !important; height: 18px !important; }
-      .sidebar .nav-item.grp-hidden { display: flex; }
-    }
     @media (max-width: 900px) {
       .page > div > div:first-child { flex-wrap: wrap; gap: 10px; }
       .topbar .search-box { min-width: 0; flex: 1; }
@@ -3849,9 +3871,9 @@ let _cvUploading = false;
 
 function verdictColor(v) {
   v = String(v || '').toLowerCase();
-  if (v.startsWith('strong') || v.startsWith('excellent')) return '#0891b2';
-  if (v.startsWith('good')) return '#2d5be3';
-  if (v.startsWith('partial') || v.startsWith('average')) return '#d97706';
+  if (v.startsWith('strong') || v.startsWith('excellent')) return '#0c7678';
+  if (v.startsWith('good')) return '#5b4fd6';
+  if (v.startsWith('partial') || v.startsWith('average')) return '#a3560a';
   return '#e11d48';
 }
 
@@ -3870,7 +3892,7 @@ async function openUploadCvModal(opts = {}) {
   openModal(`
   <div class="modal-box modal-in" style="max-width:600px">
     <div class="modal-head">
-      <div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800">Upload CVs</h3>
+      <div><h3 style="font-family:'Poppins',sans-serif;font-size:17px;font-weight:600">Upload CVs</h3>
       <p style="font-size:12px;color:var(--t3);margin-top:2px">The platform reads each CV, creates the candidate and scores it automatically</p></div>
       ${closeBtn()}
     </div>
@@ -4001,7 +4023,7 @@ function aiAssessmentPanel(c) {
       ${scoreRing(a.overall_score, 54)}
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800">AI CV Assessment</span>
+          <span style="font-family:'Poppins',sans-serif;font-size:14px;font-weight:600">AI CV Assessment</span>
           <span class="ai-pill" style="background:${vc}1a;color:${vc};border:1px solid ${vc}40">${a.verdict}</span>
         </div>
         <div style="font-size:12px;color:var(--t2);margin-top:3px">${a.action || ''}</div>
@@ -4122,9 +4144,11 @@ async function rescoreCv(id) {
 
 console.log('✅ Vendora AI v3 — All Extensions Loaded (Global Search, Kanban, Calendar, Compare, Bulk, Responsive)');
 </script>
-<script src="modules.js?v=1.6.1"></script>
-<script src="modules2.js?v=1.6.1"></script>
-<script src="sgc.js?v=1.7.0"></script>
+<script src="modules.js?v=1.7.0-r3"></script>
+<script src="modules2.js?v=1.7.0-r3"></script>
+<script src="sgc.js?v=1.7.0-r3"></script>
+<script src="theme.js?v=1.7.0-r3"></script>
+<script src="dashboard.js?v=1.7.0-r3"></script>
 
 <script>
 // ════════════════════════════════════════

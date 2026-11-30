@@ -43,6 +43,7 @@ import sqlite3
 import time
 from datetime import date, datetime, timedelta
 
+import config
 import rbac
 import ops
 
@@ -247,6 +248,7 @@ DEVICE_TYPES = ["biometric", "rfid", "pin", "kiosk", "mobile"]
 def migrate(conn):
     c = conn.cursor()
     c.executescript(SCHEMA)
+    reencrypt_legacy_fields(conn)
     if not c.execute("SELECT value FROM app_meta WHERE key='seed_sgc_v1'").fetchone():
         today = date.today().isoformat()
         admin = c.execute("SELECT id, name FROM users WHERE role='admin' ORDER BY id LIMIT 1").fetchone()
@@ -265,24 +267,40 @@ def migrate(conn):
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# Baseline field-level protection for NRIC / work-pass numbers
-# ════════════════════════════════════════════════════════════════════════════
-# This app deliberately ships with no external dependencies, so there is no vetted AEAD cipher (e.g.
-# AES-GCM via the `cryptography` package) available. What follows is an HMAC-SHA256 keystream XOR with a
-# random per-value nonce, keyed by a server-local secret generated on first use - a defensible baseline so
-# these fields are not stored in plaintext, but NOT a substitute for a reviewed cipher. Flagged in the
-# compliance gap report as something to upgrade (e.g. by adding `cryptography` as the project's first
-# dependency) before a production PDPA security review.
-def _field_key(conn):
-    row = conn.execute("SELECT value FROM app_meta WHERE key='sg_field_key'").fetchone()
-    if row:
-        return row["value"].encode()
-    key = secrets.token_hex(32)
-    conn.execute("INSERT OR IGNORE INTO app_meta (key, value) VALUES ('sg_field_key', ?)", (key,))
-    return key.encode()
+# Field-level encryption for NRIC / work-pass numbers
+# ══════════════════════════════════════════════════════════════════
+# AES-256-GCM from the `cryptography` package, with a random 96-bit nonce per value. The key comes from the
+# VENDORA_FIELD_KEY environment variable (at least 32 characters) and is never stored in the database. Each value
+# is stored as "v2:" + base64(nonce + ciphertext + tag) and is bound to its column name, so a value cannot be
+# moved between the two columns unnoticed.
+# Values written by earlier builds (an HMAC keystream whose key sat in app_meta) are upgraded by
+# reencrypt_legacy_fields() at start-up once VENDORA_FIELD_KEY is set, and the old key row is then deleted.
+FIELD_PREFIX = "v2:"
+try:
+    from cryptography.exceptions import InvalidTag
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+except ImportError:  # reported at start-up; saving or revealing these fields then fails with a clear message
+    AESGCM = None
+    InvalidTag = Exception
 
 
-def _keystream(key, nonce, nbytes):
+def field_cipher_problem():
+    """Why field encryption is unavailable on this server, or None when it is ready."""
+    if AESGCM is None:
+        return "Field encryption needs the cryptography package (run: pip install -r requirements.txt)"
+    if len(config.FIELD_KEY) < 32:
+        return "Field encryption is not configured: set VENDORA_FIELD_KEY to at least 32 random characters"
+    return None
+
+
+def _cipher():
+    problem = field_cipher_problem()
+    if problem:
+        raise X.ApiError(problem, 500)
+    return AESGCM(hashlib.sha256(config.FIELD_KEY.encode()).digest())
+
+
+def _keystream(key, nonce, nbytes):  # legacy cipher, used only to read values written by earlier builds
     out, i = b"", 0
     while len(out) < nbytes:
         out += hmac.new(key, nonce + i.to_bytes(4, "big"), hashlib.sha256).digest()
@@ -290,23 +308,57 @@ def _keystream(key, nonce, nbytes):
     return out[:nbytes]
 
 
-def encrypt_field(conn, plaintext):
-    if not plaintext:
-        return None
-    key = _field_key(conn)
-    nonce = secrets.token_bytes(16)
-    data = str(plaintext).encode()
-    ct = bytes(a ^ b for a, b in zip(data, _keystream(key, nonce, len(data))))
-    return base64.b64encode(nonce + ct).decode()
-
-
-def decrypt_field(conn, token):
-    if not token:
-        return None
-    key = _field_key(conn)
+def _legacy_decrypt(conn, token):
+    row = conn.execute("SELECT value FROM app_meta WHERE key='sg_field_key'").fetchone()
+    if not row:
+        raise X.ApiError("A stored value cannot be read because its legacy key is missing", 500)
     raw = base64.b64decode(token)
     nonce, ct = raw[:16], raw[16:]
-    return bytes(a ^ b for a, b in zip(ct, _keystream(key, nonce, len(ct)))).decode()
+    return bytes(a ^ b for a, b in zip(ct, _keystream(row["value"].encode(), nonce, len(ct)))).decode()
+
+
+def encrypt_field(conn, plaintext, column):
+    if not plaintext:
+        return None
+    nonce = secrets.token_bytes(12)
+    ct = _cipher().encrypt(nonce, str(plaintext).encode(), column.encode())
+    return FIELD_PREFIX + base64.b64encode(nonce + ct).decode()
+
+
+def decrypt_field(conn, token, column):
+    if not token:
+        return None
+    if not token.startswith(FIELD_PREFIX):
+        return _legacy_decrypt(conn, token)
+    raw = base64.b64decode(token[len(FIELD_PREFIX):])
+    try:
+        return _cipher().decrypt(raw[:12], raw[12:], column.encode()).decode()
+    except InvalidTag:
+        raise X.ApiError("A stored value could not be decrypted. Check that VENDORA_FIELD_KEY is the key it was saved with.", 500)
+
+
+def reencrypt_legacy_fields(conn, log=print):
+    """Start-up: upgrade values from the earlier cipher, then remove that cipher's key from the database."""
+    if not conn.execute("SELECT 1 FROM app_meta WHERE key='sg_field_key'").fetchone():
+        return
+    problem = field_cipher_problem()
+    if problem:
+        log(f"   WARNING: Singapore identity fields are still on the earlier cipher. {problem}.")
+        return
+    upgraded = 0
+    for r in conn.execute("SELECT employee_id, nric_enc, work_pass_number_enc FROM sg_employee_profile").fetchall():
+        changes = {}
+        for col in ("nric_enc", "work_pass_number_enc"):
+            if r[col] and not r[col].startswith(FIELD_PREFIX):
+                changes[col] = encrypt_field(conn, _legacy_decrypt(conn, r[col]), col)
+        if changes:
+            conn.execute("UPDATE sg_employee_profile SET nric_enc=COALESCE(?, nric_enc), "
+                         "work_pass_number_enc=COALESCE(?, work_pass_number_enc) WHERE employee_id=?",
+                         (changes.get("nric_enc"), changes.get("work_pass_number_enc"), r["employee_id"]))
+            upgraded += 1
+    conn.execute("DELETE FROM app_meta WHERE key='sg_field_key'")
+    conn.commit()
+    log(f"   Singapore identity fields moved to AES-GCM ({upgraded} profile(s)). The old key was removed from the database.")
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -442,10 +494,10 @@ def upsert_profile(conn, s, employee_id, body, allow_override=False):
         f["work_pass_type"] = X.check_enum(body["work_pass_type"], set(WORK_PASS_TYPES), "work pass type")
     if "nric" in body and body["nric"]:
         nric = re.sub(r"\s+", "", str(body["nric"])).upper()
-        f["nric_enc"] = encrypt_field(conn, nric)
+        f["nric_enc"] = encrypt_field(conn, nric, "nric_enc")
         f["nric_last4"] = nric[-4:]
     if "work_pass_number" in body and body["work_pass_number"]:
-        f["work_pass_number_enc"] = encrypt_field(conn, str(body["work_pass_number"]).strip())
+        f["work_pass_number_enc"] = encrypt_field(conn, str(body["work_pass_number"]).strip(), "work_pass_number_enc")
     if "work_pass_expiry" in body:
         f["work_pass_expiry"] = X.to_date(body.get("work_pass_expiry"), "Work pass expiry")
     if "is_workman" in body:
@@ -1313,7 +1365,8 @@ def route(handler, conn, method, path, qs, body, s):
                 raise X.ApiError("No Singapore profile for this employee", 404)
             ops.audit(conn, s, "viewed", "sg_employee_profile", eid, detail={"field": "nric/work_pass_number (revealed)"})
             conn.commit()
-            return {"nric": decrypt_field(conn, row["nric_enc"]), "work_pass_number": decrypt_field(conn, row["work_pass_number_enc"])}
+            return {"nric": decrypt_field(conn, row["nric_enc"], "nric_enc"),
+                    "work_pass_number": decrypt_field(conn, row["work_pass_number_enc"], "work_pass_number_enc")}
         if tail == ["leave-entitlement"] and method == "GET":
             return {"annual_leave": statutory_annual_leave(conn, eid, q1("as_of") or None),
                    "sick_leave": statutory_sick_leave(conn, eid, q1("as_of") or None)}

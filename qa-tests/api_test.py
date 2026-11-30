@@ -29,7 +29,7 @@ def nxt_weekday(d, wd):
 @section("Platform and authentication")
 def t_auth():
     st, j = api("GET", "/api/health")
-    check("AUTH-01", "Platform", "Health check returns the running version", st == 200 and j.get("version") == os.environ.get("EXPECT_VERSION", "1.6.1"), j)
+    check("AUTH-01", "Platform", "Health check returns the running version", st == 200 and j.get("version") == os.environ.get("EXPECT_VERSION", "1.7.0"), j)
     for role in PW:
         st, j = login(role)
         check(f"AUTH-02-{role}", "Authentication", f"Demo login works ({PW[role][0]})", st == 200 and j.get("token"), (st, j))
@@ -69,24 +69,31 @@ def t_users():
     check("USR-01", "Users & Roles", "Admin lists users (7 demo users)", st == 200 and len(j) >= 7, (st, len(j) if isinstance(j, list) else j))
     st, j = api("GET", "/api/users", token="recruiter")
     check("USR-02", "Users & Roles", "Non-admin cannot list users (403)", st == 403, st)
-    st, j = api("POST", "/api/users", {"name": "Test Lock", "email": "lock@test.io", "role": "recruiter", "password": "secret1"}, token="admin")
+    st, j = api("POST", "/api/users", {"name": "Test Lock", "email": "lock@test.io", "role": "recruiter", "password": "Secret-Pass-1"}, token="admin")
     check("USR-03", "Users & Roles", "Admin creates a user", st == 201 and j.get("id"), (st, j))
     STATE["lock_uid"] = j.get("id") if isinstance(j, dict) else None
-    st, j = api("POST", "/api/users", {"name": "Dup", "email": "LOCK@test.io", "role": "recruiter", "password": "secret1"}, token="admin")
+    st, j = api("POST", "/api/users", {"name": "Dup", "email": "LOCK@test.io", "role": "recruiter", "password": "Secret-Pass-1"}, token="admin")
     check("USR-04", "Users & Roles", "Duplicate email rejected (409)", st == 409, (st, j))
-    st, j = api("POST", "/api/users", {"name": "V", "email": "v2@test.io", "role": "vendor", "password": "secret1"}, token="admin")
+    st, j = api("POST", "/api/users", {"name": "V", "email": "v2@test.io", "role": "vendor", "password": "Secret-Pass-1"}, token="admin")
     check("USR-05", "Users & Roles", "Vendor Partner user requires a vendor company", st == 400, (st, j))
     st, j = api("POST", "/api/users", {"name": "Short", "email": "short@test.io", "role": "hr", "password": "123"}, token="admin")
-    check("USR-06", "Users & Roles", "Password shorter than 6 characters rejected", st == 400, (st, j))
-    st, j = api("POST", "/api/users", {"name": "Bad", "email": "bad@test.io", "role": "superuser", "password": "secret1"}, token="admin")
+    check("USR-06", "Users & Roles", "Password shorter than 10 characters rejected", st == 400, (st, j))
+    st, j = api("POST", "/api/users", {"name": "Bad", "email": "bad@test.io", "role": "superuser", "password": "Secret-Pass-1"}, token="admin")
     check("USR-07", "Users & Roles", "Invalid role rejected", st == 400, (st, j))
     # lockout
     codes = [api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "bad"})[0] for _ in range(5)]
-    st, j = api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "secret1"})
-    check("USR-08", "Account security", "Five failed sign-ins lock the account (429 even with correct password)",
+    st, j = api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "Secret-Pass-1"})
+    check("USR-08", "Account security", "Five failed sign-ins start a wait (429, even with the correct password)",
           codes == [401] * 5 and st == 429, (codes, st, j))
+    st, j = api("POST", f"/api/users/{STATE['lock_uid']}/unlock", token="admin")
+    st2, j2 = api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "Secret-Pass-1"})
+    check("USR-12", "Account security", "Admin unlock ends the wait; the correct password then works", st == 200 and st2 == 200, (st, st2))
+    st, j = api("POST", "/api/users", {"name": "Common", "email": "common@test.io", "role": "recruiter", "password": "password123"}, token="admin")
+    check("USR-13", "Account security", "Common password rejected (400)", st == 400, (st, j))
+    st, j = api("POST", "/api/users", {"name": "Short Ten", "email": "short10@test.io", "role": "recruiter", "password": "Short-Ten1"}, token="admin")
+    check("USR-14", "Account security", "Ten-character password accepted (201)", st == 201, (st, j))
     # role change revokes sessions; reset password
-    st, j = api("POST", f"/api/users/{STATE['lock_uid']}/reset-password", {"password": "newpass1"}, token="admin")
+    st, j = api("POST", f"/api/users/{STATE['lock_uid']}/reset-password", {"password": "New-Pass-2026"}, token="admin")
     check("USR-09", "Users & Roles", "Admin resets a user's password", st == 200, (st, j))
     # self-protection
     st, j = api("PATCH", "/api/users/1", {"active": False}, token="admin")
@@ -94,20 +101,20 @@ def t_users():
     st, j = api("PATCH", "/api/users/1", {"role": "hr"}, token="admin")
     check("USR-11", "Users & Roles", "Admin cannot change own role", st == 400, (st, j))
     # deactivate another user -> cannot sign in and session revoked
-    st, j = api("POST", "/api/users", {"name": "Temp HR", "email": "temphr@test.io", "role": "hr", "password": "secret1"}, token="admin")
+    st, j = api("POST", "/api/users", {"name": "Temp HR", "email": "temphr@test.io", "role": "hr", "password": "Secret-Pass-1"}, token="admin")
     tid = j["id"]
-    st, j = api("POST", "/api/auth/login", {"email": "temphr@test.io", "password": "secret1"})
+    st, j = api("POST", "/api/auth/login", {"email": "temphr@test.io", "password": "Secret-Pass-1"})
     ttok = j["token"]
     st, j = api("PATCH", f"/api/users/{tid}", {"active": False}, token="admin")
     st2, _ = api("GET", "/api/me", token=ttok)
-    st3, j3 = api("POST", "/api/auth/login", {"email": "temphr@test.io", "password": "secret1"})
+    st3, j3 = api("POST", "/api/auth/login", {"email": "temphr@test.io", "password": "Secret-Pass-1"})
     check("USR-12", "Users & Roles", "Deactivating a user ends their session and blocks sign-in", st == 200 and st2 == 401 and st3 == 403, (st, st2, st3, j3))
     st, j = api("PATCH", f"/api/users/{tid}", {"active": True, "role": "management", "title": "Auditor"}, token="admin")
     check("USR-13", "Users & Roles", "Admin reactivates and changes role", st == 200 and j.get("role") == "management" and j.get("active") == 1, (st, j))
     # last admin protection: make a second admin, then try to demote original only admin scenario
-    st, j = api("POST", "/api/users", {"name": "Admin Two", "email": "admin2@test.io", "role": "admin", "password": "secret1"}, token="admin")
+    st, j = api("POST", "/api/users", {"name": "Admin Two", "email": "admin2@test.io", "role": "admin", "password": "Secret-Pass-1"}, token="admin")
     a2 = j["id"]
-    st, j = api("POST", "/api/auth/login", {"email": "admin2@test.io", "password": "secret1"})
+    st, j = api("POST", "/api/auth/login", {"email": "admin2@test.io", "password": "Secret-Pass-1"})
     TOKENS["admin2"] = j["token"]
     st, j = api("PATCH", f"/api/users/{a2}", {"role": "recruiter"}, token="admin")
     check("USR-14", "Users & Roles", "Admin can demote another admin when one remains", st == 200, (st, j))
@@ -128,17 +135,17 @@ def t_password():
     check("PWD-02", "Account security", "Reset email with link is placed in the outbox", bool(tok), mails[:1])
     st, j = api("POST", "/api/auth/forgot", {"email": "nobody@nowhere.io"})
     check("PWD-03", "Account security", "Unknown email gets the same response (no account enumeration)", st == 200, (st, j))
-    st, j = api("POST", "/api/auth/reset", {"token": tok, "password": "resetpw1"})
+    st, j = api("POST", "/api/auth/reset", {"token": tok, "password": "Reset-Pass-1"})
     check("PWD-04", "Account security", "Reset link sets a new password (also clears the lockout)", st == 200, (st, j))
-    st, j = api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "resetpw1"})
+    st, j = api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "Reset-Pass-1"})
     check("PWD-05", "Account security", "Sign in with the reset password works after lockout", st == 200, (st, j))
-    st, j = api("POST", "/api/auth/reset", {"token": tok, "password": "again123"})
+    st, j = api("POST", "/api/auth/reset", {"token": tok, "password": "Again-Pass-1"})
     check("PWD-06", "Account security", "A reset link cannot be used twice", st == 400, (st, j))
     # profile update
-    st, j = api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "resetpw1"})
+    st, j = api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "Reset-Pass-1"})
     t = j.get("token")
-    st, j = api("PATCH", "/api/me", {"name": "Lock Tester", "password": "changed1"}, token=t)
-    st2, j2 = api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "changed1"})
+    st, j = api("PATCH", "/api/me", {"name": "Lock Tester", "password": "Changed-Pass-1"}, token=t)
+    st2, j2 = api("POST", "/api/auth/login", {"email": "lock@test.io", "password": "Changed-Pass-1"})
     check("PWD-07", "Profile", "User updates own name and password", st == 200 and j.get("name") == "Lock Tester" and st2 == 200, (st, j, st2))
     st, j = api("PATCH", "/api/me", {"email": "admin@vendora.ai"}, token=t)
     check("PWD-08", "Profile", "Email already in use is rejected (409)", st == 409, (st, j))
@@ -1026,7 +1033,7 @@ def t_employees():
     check("EMP-12", "Account security", "Temporary password must be changed at first sign-in", st == 200 and j["user"]["must_change_password"], j.get("user"))
     st, j = api("GET", "/api/my/dashboard", token=jt)
     check("EMP-13", "Account security", "Other pages blocked until the password is changed", st == 403, (st, j))
-    st, j = api("PATCH", "/api/me", {"password": "joiner123"}, token=jt)
+    st, j = api("PATCH", "/api/me", {"password": "Joiner-Pass-1"}, token=jt)
     st2, j2 = api("GET", "/api/my/dashboard", token=jt)
     check("EMP-14", "Account security", "After changing the password the portal opens", st == 200 and st2 == 200, (st, st2, j2 if st2 != 200 else ""))
     TOKENS["joiner"] = jt
@@ -1245,7 +1252,7 @@ def t_offboarding():
     emp = api("GET", f"/api/employees/{eid}", token="hr")[1]
     check("OFB-10", "Offboarding", "Last task done: employee Exited, placements ended", res and res[1].get("offboarding_completed") and emp["status"] == "exited" and all(p["status"] == "ended" for p in emp["placements"]), (res, emp["status"], [p["status"] for p in emp["placements"]]))
     st, j = api("GET", "/api/me", token=jt)
-    st2, j2 = api("POST", "/api/auth/login", {"email": "joiner@test.io", "password": "joiner123"})
+    st2, j2 = api("POST", "/api/auth/login", {"email": "joiner@test.io", "password": "Joiner-Pass-1"})
     check("OFB-11", "Offboarding", "Login switched off after exit", st == 401 and st2 == 403, (st, st2))
     # cancel path on Ankit (7)
     st, j = api("POST", "/api/employees/7/offboarding", {"reason": "contract_end", "last_working_day": (TODAY + dt.timedelta(days=18)).isoformat()}, token="hr")
@@ -1351,12 +1358,12 @@ def t_edge():
     check("EDG-16", "Platform", "Bad paging values give a 400, not a server error", st == 400 and st2 == 400, (st, st2))
     st, j = api("DELETE", "/api/leave-adjustments/99999", token="hr")
     check("EDG-17", "Leave policy", "Deleting an unknown adjustment returns 404", st == 404, st)
-    api("POST", "/api/users", {"name": "Lock Two", "email": "lock2@test.io", "role": "recruiter", "password": "secret1"}, token="admin")
+    api("POST", "/api/users", {"name": "Lock Two", "email": "lock2@test.io", "role": "recruiter", "password": "Secret-Pass-1"}, token="admin")
     for _ in range(5):
         api("POST", "/api/auth/login", {"email": "lock2@test.io", "password": "bad"})
     uid = [u for u in api("GET", "/api/users", token="admin")[1] if u["email"] == "lock2@test.io"][0]["id"]
-    api("POST", f"/api/users/{uid}/reset-password", {"password": "fresh123"}, token="admin")
-    st, j = api("POST", "/api/auth/login", {"email": "lock2@test.io", "password": "fresh123"})
+    api("POST", f"/api/users/{uid}/reset-password", {"password": "Fresh-Pass-1"}, token="admin")
+    st, j = api("POST", "/api/auth/login", {"email": "lock2@test.io", "password": "Fresh-Pass-1"})
     check("EDG-18", "Account security", "Admin password reset lifts the sign-in lockout", st == 200, (st, j))
 
 

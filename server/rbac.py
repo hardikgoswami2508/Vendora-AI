@@ -240,6 +240,7 @@ ROUTE_RULES = [
     ("POST", r"/api/users", "users.manage"),
     ("PATCH", r"/api/users/\d+", "users.manage"),
     ("POST", r"/api/users/\d+/reset-password", "users.manage"),
+    ("POST", r"/api/users/\d+/unlock", "users.manage"),
 
     # Singapore MOM compliance
     ("GET", r"/api/sg/dashboard", "sg.read"),

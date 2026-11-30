@@ -14,6 +14,7 @@ from datetime import date, datetime, timedelta
 import rbac
 import ops
 import hrats
+import config
 
 X = None
 NOT_HANDLED = ops.NOT_HANDLED
@@ -47,7 +48,7 @@ def migrate(conn):
     ops._add_cols(c, "interviews", [("meeting_link", "TEXT"), ("ics_sequence", "INTEGER DEFAULT 0"),
                                     ("invite_candidate", "INTEGER DEFAULT 0"), ("extra_attendees", "TEXT"),
                                     ("invites_sent_at", "DATETIME")])
-    if not c.execute("SELECT value FROM app_meta WHERE key='seed_ats2_v1'").fetchone():
+    if config.DEMO and not c.execute("SELECT value FROM app_meta WHERE key='seed_ats2_v1'").fetchone():
         hm = c.execute("SELECT id FROM users WHERE email='manager@vendora.ai'").fetchone()
         if hm:
             c.execute("""INSERT INTO requisitions (title, department, client, employment_type, headcount, location, budget, stack,
@@ -533,7 +534,7 @@ def approve_requisition(conn, s, rq, note):
 # Public routes
 # ════════════════════════════════════════════════════════════════════════════
 def public_route(handler, method, path, body):
-    ip = handler.client_address[0]
+    ip = handler.client_ip()
     if method == "POST" and path == "/api/public/apply":
         if body.get("website"):
             return {"success": True, "message": "Thank you for applying."}
@@ -546,8 +547,10 @@ def public_route(handler, method, path, body):
             conn = X.get_db()
             try:
                 st = ops.settings(conn)
-                conn.execute("UPDATE candidates SET consent_source='careers', consent_at=CURRENT_TIMESTAMP, consent_text=?, consent_ip=? WHERE id=?",
-                             (st["privacy"].get("careers_consent_text"), ip, cid))
+                ops.record_notice_version(conn, st["privacy"])
+                conn.execute("UPDATE candidates SET consent_source='careers', consent_at=CURRENT_TIMESTAMP, consent_text=?, consent_ip=?, "
+                             "consent_notice_version=? WHERE id=?",
+                             (st["privacy"].get("careers_consent_text"), ip, st["privacy"].get("notice_version"), cid))
                 c = conn.execute("SELECT * FROM candidates WHERE id=?", (cid,)).fetchone()
                 if st["ats"].get("ack_email_on_apply") and c and c["email"]:
                     tpl = conn.execute("SELECT * FROM email_templates WHERE key='application_ack'").fetchone()

@@ -1,0 +1,923 @@
+{
+ "openAddVendorModal()": {
+  "modal": true,
+  "fields": [
+   "av-name:text",
+   "av-contact:text",
+   "av-email:email",
+   "av-phone:text",
+   "av-size:select-one[5]",
+   "av-exp:number",
+   "av-loc:text",
+   "av-stack:text",
+   "av-usp:textarea",
+   "av-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Add Vendor => saveVendor()"
+  ],
+  "text": "Add New Vendor\n\nRegister a vendor to your network\n\nCompany Name *\nContact Name\nEmail\nPhone\nCompany Size\n1-10\n11-50\n51-200\n201-500\n500+\nYears Experience\nLocation\nTech Stack (comma separated)\nUnique Sel"
+ },
+ "openEditVendorModal(11)": {
+  "modal": true,
+  "fields": [
+   "ev-name:text",
+   "ev-contact:text",
+   "ev-email:text",
+   "ev-phone:text",
+   "ev-size:select-one[5]",
+   "ev-loc:text",
+   "ev-stack:text",
+   "ev-status:select-one[2]",
+   "ev-exp:number",
+   "ev-usp:textarea",
+   "ev-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Delete => deleteEntity('vendors',11,'R&D <QA> \"Lab\" O Neil Co')",
+   "Cancel => closeModal()",
+   "Save Changes => updateVendor(11)"
+  ],
+  "text": "Edit Vendor\n\nR&D <QA> \"Lab\" O'Neil Co\n\nCompany Name *\nContact\nEmail\nPhone\nSize\n1-10\n11-50\n51-200\n201-500\n500+\nLocation\nTech Stack (comma separated)\nStatus\nActive\nInactive\nYears Experience\nUnique Selli"
+ },
+ "openVendorDetail(11)": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "\u2605 Rate => closeModal();openRatingModal(11,5,'R&D <QA> \"Lab\" O Neil Co')",
+   "Close => closeModal()",
+   "Edit => closeModal();openEditVendorModal(11)",
+   "Candidates => closeModal();goTo('candidates',()=>{const q=document.getElementById('c"
+  ],
+  "text": "R\nR&D <QA> \"Lab\" O'Neil Co\nMumbai, India\n\u2605\u2605\u2605\u2605\u2605\n5\nActive\nEXPERIENCE\n6 yrs\nSIZE\n11-50\nPLACEMENTS\n0\nJOINED\nNov 2026\nContact Info\nContact\nAsha Rao\nEmail\nasha@rd.test\nPhone\n+91 99\nRequirements (0)\nNone ass"
+ },
+ "openRatingModal(11, 4, 'X')": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "\u2605 => selectRating(1)",
+   "\u2605 => selectRating(2)",
+   "\u2605 => selectRating(3)",
+   "\u2605 => selectRating(4)",
+   "\u2606 => selectRating(5)",
+   "Cancel => closeModal()",
+   "Save Rating => saveRating(11)"
+  ],
+  "text": "Update Rating\n\nX\n\nSelect a new rating for this vendor\n\u2605\n\u2605\n\u2605\n\u2605\n\u2606\nVery Good\nCurrent: 4 stars\nCancel\nSave Rating"
+ },
+ "toggleCompare(1,'A');toggleCompare(2,'B');openCompareModal()": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "Done => closeModal();_compareList.clear();updateCompareBar()"
+  ],
+  "text": "Vendor Comparison\n\nSide-by-side analysis\n\nMETRIC\t\nN\nNexus Tech Solutions\nActive\n\t\nB\nBrightwave Labs\nActive\n\nRating\t4.8 \u2605 \u2713\t4.5 \u2605\nExperience\t8 yrs \u2713\t5 yrs\nCompany Size\t51-200\t11-50\nLocation\tSan Francis"
+ },
+ "openAddReqModal()": {
+  "modal": true,
+  "fields": [
+   "ar-title:text",
+   "ar-client:text",
+   "ar-vendor:select-one[10]",
+   "ar-budget:text",
+   "ar-loc:text",
+   "ar-priority:select-one[3]",
+   "ar-deadline:date",
+   "ar-stack:text",
+   "ar-desc:textarea",
+   "ar-hm:select-one[9]",
+   "ar-etype:select-one[3]",
+   "ar-public:checkbox",
+   "ar-headcount:number"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Post Requirement => saveReq()"
+  ],
+  "text": "New Requirement\n\nPost a job and assign a vendor\n\nJob Title *\nClient *\nAssign Vendor\nSelect vendor\u2026\nR&D <QA> \"Lab\" O'Neil Co\nNexus Tech Solutions\nOrbit Mobile\nDataPulse Analytics\nBrightwave Labs\nStealt"
+ },
+ "openEditReqModal(8)": {
+  "modal": true,
+  "fields": [
+   "er-title:text",
+   "er-client:text",
+   "er-vendor:select-one[12]",
+   "er-budget:text",
+   "er-loc:text",
+   "er-status:select-one[3]",
+   "er-priority:select-one[3]",
+   "er-deadline:date",
+   "er-subs:number",
+   "er-stack:text",
+   "er-desc:textarea",
+   "er-hm:select-one[9]",
+   "er-etype:select-one[3]",
+   "er-public:checkbox",
+   "er-headcount:number"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Delete => deleteEntity('requirements',8,'SRE Engineer')",
+   "Cancel => closeModal()",
+   "Save Changes => saveEditReq(8)"
+  ],
+  "text": "Edit Requirement\n\nSRE Engineer\n\nJob Title *\nClient\nVendor\nNone\nR&D <QA> \"Lab\" O'Neil Co\nNexus Tech Solutions\nOrbit Mobile\nDataPulse Analytics\nBrightwave Labs\nStealthOps\nCoreMatrix Systems\nCloudforge I"
+ },
+ "openReqDetail(8)": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "Pipeline \u203a => closeModal();_pipeReq='8';goTo('pipeline')",
+   "Close => closeModal()",
+   "Upload CVs => closeModal();openUploadCvModal({requirementId:8})",
+   "View Candidates => closeModal();goTo('candidates',()=>{const f=document.getElementById('c"
+  ],
+  "text": "Open\nHIGH\nSRE Engineer\n\nInternal \u00b7 Ahmedabad\n\nFull-time\nHiring manager: Rohit Mehta\n\ud83c\udf10 On careers page\nPipeline \u203a\nINR 30 LPA\nBudget\nJan 13, 2027\nDeadline\n0\nSubmissions\nDescription\n\nRun production\n\nTec"
+ },
+ "openAddCandModal()": {
+  "modal": true,
+  "fields": [
+   "ac-name:text",
+   "ac-role:text",
+   "ac-email:email",
+   "ac-phone:text",
+   "ac-exp:text",
+   "ac-salary:text",
+   "ac-vendor:select-one[10]",
+   "ac-req:select-one[8]",
+   "ac-skills:text",
+   "ac-loc:text",
+   "ac-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Add Candidate => saveCandidate()"
+  ],
+  "text": "Add Candidate\n\nSubmit a candidate for a requirement\n\nFull Name *\nRole\nEmail\nPhone\nExperience\nSalary Ask\nVendor\nSelect\u2026\nR&D <QA> \"Lab\" O'Neil Co\nNexus Tech Solutions\nOrbit Mobile\nDataPulse Analytics\nBr"
+ },
+ "openEditCandModal(5)": {
+  "modal": true,
+  "fields": [
+   "ec-name:text",
+   "ec-role:text",
+   "ec-email:text",
+   "ec-phone:text",
+   "ec-exp:text",
+   "ec-salary:text",
+   "ec-score:number",
+   "ec-status:select-one[4]",
+   "ec-vendor:select-one[12]",
+   "ec-req:select-one[9]",
+   "ec-skills:text",
+   "ec-loc:text",
+   "ec-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Delete => deleteEntity('candidates',5,'Rahul Dev')",
+   "Cancel => closeModal()",
+   "Save Changes => saveEditCand(5)"
+  ],
+  "text": "Edit Candidate\n\nRahul Dev\n\nFull Name *\nRole\nEmail\nPhone\nExperience\nSalary Ask\nAI Score\nStatus\nactive\nreview\nplaced\nrejected\nVendor\nNone\nR&D <QA> \"Lab\" O'Neil Co\nNexus Tech Solutions\nOrbit Mobile\nDataP"
+ },
+ "openCandidateDetail(13)": {
+  "modal": true,
+  "fields": [
+   "cand-note-in:text"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Create offer => openOfferModal({candidateId:13})",
+   "active => updateCandStatus(13,'active',this)",
+   "review => updateCandStatus(13,'review',this)",
+   "placed => updateCandStatus(13,'placed',this)",
+   "rejected => updateCandStatus(13,'rejected',this)",
+   "View original CV => openCvViewer(13,true)",
+   "Download (Sample_CV_Riya_Recom => downloadCv(13)",
+   "Re-score => rescoreCv(13)",
+   "Add => addCandNote(13)",
+   "Export data (JSON) => exportCandidateData(13)",
+   "Anonymise => anonymiseCandidate(13,'Riya')",
+   "History => openHistory('candidates',13,'Riya')",
+   "Email => openEmailCandidate(13)",
+   "Remove => deleteEntity('candidates',13,'Riya')",
+   "View CV => openCvViewer(13,true)",
+   "Close => closeModal()",
+   "Edit => closeModal();openEditCandModal(13)",
+   "Schedule Interview => closeModal();openScheduleModal(13)"
+  ],
+  "text": "R\nRiya\nFull-Stack Developer \u00b7 Ahmedabad, India\nActive\nSubmitted Nov 29, 2026\n92\nAI SCORE\nHiring stage\nSourced\nScreening\nShortlisted\nInterview\nOffer\nHired\nRejected\nCreate offer\nContact Info\nEmail\nriya."
+ },
+ "openUploadCvModal()": {
+  "modal": true,
+  "fields": [
+   "cv-req:select-one[9]",
+   "cv-vendor:select-one[10]",
+   "cv-file:file"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Done => closeModal()"
+  ],
+  "text": "Upload CVs\n\nThe platform reads each CV, creates the candidate and scores it automatically\n\nScore against\nAuto-match best open requirement\nNo requirement (CV quality only)\nSRE Engineer \u00b7 Internal\nFlutt"
+ },
+ "openCvViewer(13)": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   "Download => downloadCv(13)",
+   " => closeModal()"
+  ],
+  "text": "\ud83d\udcc4 Sample_CV_Riya_Recommended.docx\nPreview of the original document\nDownload"
+ },
+ "toggleCandSelect(5);openBulkCandModal()": {
+  "modal": true,
+  "fields": [
+   "bulk-status:select-one[4]"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Apply to 1 => applyBulkCand()"
+  ],
+  "text": "Bulk Update\n\n1 candidate selected\n\nSet Status To\nActive\nIn Review\nPlaced\nRejected\nCancel\nApply to 1"
+ },
+ "openEmailCandidate(5)": {
+  "modal": true,
+  "fields": [
+   "em-tpl:select-one[7]",
+   "em-subject:text",
+   "em-body:textarea",
+   "em-cc:text"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => openCandidateDetail(5)",
+   "Send email => sendCandidateEmail(5)"
+  ],
+  "text": "Email candidate\n\nSent from the platform and kept in the candidate history\n\nTemplate\nBlank message\nApplication acknowledgement\nApplication not progressed\nGeneral message\nInterview invitation\nOffer lett"
+ },
+ "openHistory('candidates', 5, 'X')": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "Close => closeModal()"
+  ],
+  "text": "Change history\n\nX\n\nNo recorded changes yet. History starts from version 1.6.0.\nClose"
+ },
+ "openScheduleModal(5)": {
+  "modal": true,
+  "fields": [
+   "si-cand:select-one[15]",
+   "si-type:select-one[4]",
+   "si-date:date",
+   "si-time:time",
+   "si-interviewer:text",
+   "si-dur:select-one[4]",
+   "si-user:select-one[9]",
+   "si-mode:select-one[3]",
+   "si-client:text",
+   "si-link:text",
+   "si-extra:text",
+   "si-invite-cand:checkbox",
+   "si-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Schedule => saveSchedule()"
+  ],
+  "text": "Schedule Interview\n\nBook a session for a candidate\n\nCandidate *\nSelect candidate\u2026\nRahul Dev (placed)\nAarav Singh\nRiya\nNoah Kim\nPriya Krishnan\nPriya Sharma\nLiam Chen\nIsabella Torres\nSophie M\u00fcller\nAisha"
+ },
+ "openInterviewDetail(4)": {
+  "modal": true,
+  "fields": [
+   "sc-rec:select-one[4]",
+   "sc-comments:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Add to calendar (.ics) => v16DownloadFile('/api/interviews/4/ics','interview-4.ics')",
+   "scheduled => updateIntStatus(4,'scheduled',this)",
+   "pending => updateIntStatus(4,'pending',this)",
+   "completed => updateIntStatus(4,'completed',this)",
+   "1 => pickRating(this,1)",
+   "2 => pickRating(this,2)",
+   "3 => pickRating(this,3)",
+   "4 => pickRating(this,4)",
+   "5 => pickRating(this,5)",
+   "1 => pickRating(this,1)",
+   "2 => pickRating(this,2)",
+   "3 => pickRating(this,3)",
+   "4 => pickRating(this,4)",
+   "5 => pickRating(this,5)",
+   "1 => pickRating(this,1)",
+   "2 => pickRating(this,2)",
+   "3 => pickRating(this,3)",
+   "4 => pickRating(this,4)",
+   "5 => pickRating(this,5)",
+   "1 => pickRating(this,1)",
+   "2 => pickRating(this,2)",
+   "3 => pickRating(this,3)",
+   "4 => pickRating(this,4)",
+   "5 => pickRating(this,5)"
+  ],
+  "text": "Completed\nFinal Round\nRahul Dev\n\nDevOps Lead \u00b7 StealthOps\n\nAdd to calendar (.ics)\nDate\nNov 20, 2026\nTime\n3:00 PM\nDuration\n60 min\nMode\nVideo Call\nInterviewer\nCTO David Park\nClient\nCloudFirst\nInterview "
+ },
+ "openReschedule(4)": {
+  "modal": true,
+  "fields": [
+   "rs-date:date",
+   "rs-time:time",
+   "rs-dur:select-one[5]",
+   "rs-user:select-one[9]",
+   "rs-link:text"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => openInterviewDetail(4)",
+   "Save => saveReschedule(4)"
+  ],
+  "text": "Reschedule interview\n\nRahul Dev \u00b7 Final\n\nDate\nTime\nDuration\n30 min\n45 min\n60 min\n90 min\n120 min\nPanel member\nNot linked\nAdmin Pruthvi\nKavita Desai\nNeha Shah\nPooja Iyer\nRahul Dev\nReset UI\nRohit Mehta\nS"
+ },
+ "openOfferModal({candidateId: 5})": {
+  "modal": true,
+  "fields": [
+   "of-cand:select-one[15]",
+   "of-type:select-one[2]",
+   "of-join:date",
+   "of-comp:number",
+   "of-unit:select-one[4]",
+   "of-cur:text",
+   "of-bill:number",
+   "of-notes:textarea",
+   "of-draft:checkbox"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Create Offer => saveOffer(null)"
+  ],
+  "text": "New Offer\n\nThe offer goes to an HR Manager or Admin for approval\n\nCandidate *\nSelect candidate\u2026\nRahul Dev \u00b7 DevOps Lead\nAarav Singh \u00b7 Senior React Developer\nRiya \u00b7 Senior React Developer\nNoah Kim \u00b7 Da"
+ },
+ "viewOfferLetter(4)": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   "Copy signing link => navigator.clipboard.writeText('http://localhost:3000/offer.html?t=ogJS",
+   "Open / print => ",
+   " => closeModal()"
+  ],
+  "text": "Offer letter OFFER-00004\nDeclined Link valid until Dec 13, 2026\nCopy signing link\nOpen / print"
+ },
+ "openLeaveForm()": {
+  "modal": true,
+  "fields": [
+   "lv-type:select-one[4]",
+   "lv-start:date",
+   "lv-end:date",
+   "lv-half:checkbox",
+   "lv-reason:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Submit => saveLeave(null)"
+  ],
+  "text": "Apply for Leave\n\nWeekends are not counted\n\nLeave Type\nCasual Leave\nSick Leave\nEarned Leave\nUnpaid Leave\nFrom *\nTo\nHalf day (single date only)\nReason\nCancel\nSubmit"
+ },
+ "openPlacementForm()": {
+  "modal": true,
+  "fields": [
+   "pl-emp:select-one[10]",
+   "pl-client:text",
+   "pl-role:text",
+   "pl-vendor:select-one[12]",
+   "pl-req:select-one[9]",
+   "pl-start:date",
+   "pl-end:date",
+   "pl-bill:number",
+   "pl-pay:number",
+   "pl-unit:select-one[3]",
+   "pl-cur:text",
+   "pl-status:select-one[3]",
+   "pl-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Create => savePlacement(null)"
+  ],
+  "text": "New Placement\n\nLink a consultant to a client contract\n\nConsultant *\nSelect\u2026\nAdmin User\nAnkit Rao\nArjun Kumar\nKavita Desai\nNeha Shah\nRahul Dev\nRohit Mehta\nSanjay Kapoor\nDev Patel (exited)\nClient *\nRole"
+ },
+ "openPlacementForm(2)": {
+  "modal": true,
+  "fields": [
+   "pl-emp:select-one[10]",
+   "pl-client:text",
+   "pl-role:text",
+   "pl-vendor:select-one[12]",
+   "pl-req:select-one[9]",
+   "pl-start:date",
+   "pl-end:date",
+   "pl-bill:number",
+   "pl-pay:number",
+   "pl-unit:select-one[3]",
+   "pl-cur:text",
+   "pl-status:select-one[3]",
+   "pl-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Delete => deletePlacement(2)",
+   "Cancel => closeModal()",
+   "Save => savePlacement(2)"
+  ],
+  "text": "Placement\n\nAnkit Rao at TechCorp Inc.\n\nConsultant *\nSelect\u2026\nAdmin User\nAnkit Rao\nArjun Kumar\nKavita Desai\nNeha Shah\nRahul Dev\nRohit Mehta\nSanjay Kapoor\nDev Patel (exited)\nClient *\nRole\nVendor\nDirect\nR"
+ },
+ "openEmployee(1)": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "Start offboarding => startOffboarding(1,'Admin User','Full-time')",
+   "History => openHistory('employees',1,'Admin User')",
+   "Delete => deleteEmployee(1,'Admin User')",
+   "Close => closeModal()",
+   "Edit => openEmployeeForm(1)"
+  ],
+  "text": "A\nAdmin User\n\nOperations Head \u00b7 Full-time \u00b7 VND-1001\n\nActive\nProfile\nOnboarding (0/0)\nLeave\nPlacements (0)\nDocuments\nEmail\nadmin@vendora.ai\nPhone\n\u2014\nDepartment\nOperations\nLocation\nAhmedabad, India\nJoin"
+ },
+ "openEmployeeForm()": {
+  "modal": true,
+  "fields": [
+   "em-name:text",
+   "em-employee_code:text",
+   "em-email:email",
+   "em-phone:text",
+   "em-designation:text",
+   "em-department:text",
+   "em-employment_type:select-one[4]",
+   "em-status:select-one[4]",
+   "em-join_date:date",
+   "em-exit_date:date",
+   "em-location:text",
+   "em-manager_name:text",
+   "em-compensation:text",
+   "em-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Add Employee => saveEmployee(null)"
+  ],
+  "text": "Add Employee\n\nAn onboarding checklist is created for new joiners\n\nFull Name *\nEmployee Code\nEmail\nPhone\nDesignation\nDepartment\nEmployment Type\nFull-time\nContract\nConsultant\nIntern\nStatus\nOnboarding\nAc"
+ },
+ "openEmployeeForm(1)": {
+  "modal": true,
+  "fields": [
+   "em-name:text",
+   "em-employee_code:text",
+   "em-email:email",
+   "em-phone:text",
+   "em-designation:text",
+   "em-department:text",
+   "em-employment_type:select-one[4]",
+   "em-status:select-one[4]",
+   "em-join_date:date",
+   "em-exit_date:date",
+   "em-location:text",
+   "em-manager_name:text",
+   "em-compensation:text",
+   "em-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Save => saveEmployee(1)"
+  ],
+  "text": "Edit Employee\n\nAdmin User\n\nFull Name *\nEmployee Code\nEmail\nPhone\nDesignation\nDepartment\nEmployment Type\nFull-time\nContract\nConsultant\nIntern\nStatus\nOnboarding\nActive\nOn notice\nExited\nJoin Date\nExit Da"
+ },
+ "openEmployee(1, 'docs')": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "Start offboarding => startOffboarding(1,'Admin User','Full-time')",
+   "History => openHistory('employees',1,'Admin User')",
+   "Delete => deleteEmployee(1,'Admin User')",
+   "Close => closeModal()"
+  ],
+  "text": "A\nAdmin User\n\nOperations Head \u00b7 Full-time \u00b7 VND-1001\n\nActive\nProfile\nOnboarding (0/0)\nLeave\nPlacements (0)\nDocuments\nEmail\nadmin@vendora.ai\nPhone\n\u2014\nDepartment\nOperations\nLocation\nAhmedabad, India\nJoin"
+ },
+ "openEmployee(1, 'leave')": {
+  "modal": true,
+  "fields": [
+   "la-type:select-one[3]",
+   "la-year:number",
+   "la-days:number",
+   "la-reason:text"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Record leave => openLeaveForm(1)",
+   "Add => addLeaveAdj(1)",
+   "Start offboarding => startOffboarding(1,'Admin User','Full-time')",
+   "History => openHistory('employees',1,'Admin User')",
+   "Delete => deleteEmployee(1,'Admin User')",
+   "Close => closeModal()"
+  ],
+  "text": "A\nAdmin User\n\nOperations Head \u00b7 Full-time \u00b7 VND-1001\n\nActive\nProfile\nOnboarding (0/0)\nLeave\nPlacements (0)\nDocuments\nCasual Leave\n8\n0 used \u00b7 of 8\nSick Leave\n8\n0 used \u00b7 of 8\nEarned Leave\n15\n0 used \u00b7 of"
+ },
+ "startOffboarding(1, 'X', 'Full-time')": {
+  "modal": true,
+  "fields": [
+   "ob-reason:select-one[5]",
+   "ob-rd:date",
+   "ob-lwd:date",
+   "ob-notes:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => openEmployee(1)",
+   "Start offboarding => doStartOffboarding(1)"
+  ],
+  "text": "Start offboarding\n\nX\n\nReason\nResignation\nContract end\nTermination\nRetirement\nOther\nResignation / notice date\nLast working day *\nNotes\nAn exit checklist is created. When every task is done, the employe"
+ },
+ "openUserForm()": {
+  "modal": true,
+  "fields": [
+   "us-name:text",
+   "us-email:email",
+   "us-role:select-one[7]",
+   "us-title:text",
+   "us-vendor:select-one[12]",
+   "us-emp:select-one[10]",
+   "us-pw:text"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Create User => saveUser(null)"
+  ],
+  "text": "Add User\n\nThe user signs in with this email and password\n\nFull Name *\nEmail *\nRole *\nAdmin\nRecruiter\nHR Manager\nHiring Manager\nVendor Partner\nManagement\nEmployee\nJob Title\nVendors, requirements, candi"
+ },
+ "openUserForm(7)": {
+  "modal": true,
+  "fields": [
+   "us-name:text",
+   "us-email:email",
+   "us-role:select-one[7]",
+   "us-title:text",
+   "us-vendor:select-one[12]",
+   "us-emp:select-one[10]"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Save => saveUser(7)"
+  ],
+  "text": "Edit User\n\nconsultant@vendora.ai\n\nFull Name *\nEmail *\nRole *\nAdmin\nRecruiter\nHR Manager\nHiring Manager\nVendor Partner\nManagement\nEmployee\nJob Title\nStaff or consultant self-service: own profile, onboa"
+ },
+ "openResetPassword(7, 'X')": {
+  "modal": true,
+  "fields": [
+   "rp-pw:text"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Reset => doResetPassword(7)"
+  ],
+  "text": "Reset Password\n\nX\n\nNew Password\nThe user is signed out of all devices.\nCancel\nReset"
+ },
+ "openTemplateForm()": {
+  "modal": true,
+  "fields": [
+   "tp-name:text",
+   "tp-subject:text",
+   "tp-body:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Save => saveTemplate(null)"
+  ],
+  "text": "New Template\nName\nSubject\nMessage\nPlaceholders: {{candidate_name}} {{candidate_first_name}} {{job_title}} {{client}} {{company_name}} {{sender_name}} {{interview_date}} {{interview_time}} {{interview_"
+ },
+ "openTemplateForm(1)": {
+  "modal": true,
+  "fields": [
+   "tp-name:text",
+   "tp-subject:text",
+   "tp-body:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Save => saveTemplate(1)"
+  ],
+  "text": "Edit Template\n\nBuilt-in template: you can edit it but not delete it\n\nName\nSubject\nMessage\nPlaceholders: {{candidate_name}} {{candidate_first_name}} {{job_title}} {{client}} {{company_name}} {{sender_n"
+ },
+ "openRequisitionForm()": {
+  "modal": true,
+  "fields": [
+   "rq-title:text",
+   "rq-dept:text",
+   "rq-client:text",
+   "rq-loc:text",
+   "rq-hc:number",
+   "rq-type:select-one[3]",
+   "rq-pri:select-one[3]",
+   "rq-budget:text",
+   "rq-date:date",
+   "rq-hm:select-one[9]",
+   "rq-stack:text",
+   "rq-just:textarea",
+   "rq-desc:textarea",
+   "rq-public:checkbox",
+   "rq-draft:checkbox"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Submit for approval => saveRequisition(null)"
+  ],
+  "text": "Raise Requisition\n\nHR Managers or Admins approve it before recruiting starts\n\nJob title *\nDepartment\nClient (for client roles)\nLocation\nHeadcount\nType\nFull-time\nContract\nContract-to-hire\nPriority\nHigh"
+ },
+ "openRequisition(1)": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "Cancel requisition => reqnAction(1,'cancel')",
+   "History => openHistory('requisitions',1,'Senior Node.js Developer')",
+   "Close => closeModal()",
+   "Edit => openRequisitionForm(1)",
+   "Approve => reqnAction(1,'approve')",
+   "Reject => reqnAction(1,'reject')"
+  ],
+  "text": "Senior Node.js Developer\n\nEngineering \u00b7 TechCorp Inc.\n\nPending approval\nHeadcount\n2\nEmployment type\nContract\nBudget\n$90-110/hr\nLocation\nRemote\nTarget date\nDec 29, 2026\nPriority\nHIGH\nHiring manager\nRoh"
+ },
+ "openReengage(5, 'X')": {
+  "modal": true,
+  "fields": [
+   "re-req:select-one[7]",
+   "re-note:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Re-engage => doReengage(5)"
+  ],
+  "text": "Re-engage candidate\n\nX\n\nRequirement\nSRE Engineer \u00b7 Internal\nFlutter Developer \u00b7 ShopEasy & Co\nData Engineer \u00b7 InsightCo\nMobile App Developer \u00b7 StartupXYZ\nDevOps Lead \u00b7 CloudFirst\nPython ML Engineer \u00b7 "
+ },
+ "openOffboarding(1)": {
+  "modal": true,
+  "fields": [
+   "obd-lwd:date",
+   "obd-rehire:select-one[3]",
+   "obd-exit:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Close => closeModal()"
+  ],
+  "text": "Offboarding: Dev Patel\n\nQA Engineer \u00b7 last working day Dec 29, 2026\n\nCompleted Started by Kavita Desai on Nov 29, 2026\n100%\nResignation or exit letter acknowledged\nHR \u00b7 due Nov 29, 2026 \u00b7 done by Kavi"
+ },
+ "openHolidayForm()": {
+  "modal": true,
+  "fields": [
+   "hd-date:date",
+   "hd-name:text",
+   "hd-opt:checkbox"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Save => saveHoliday(null)"
+  ],
+  "text": "Add Holiday\nDate\nName\nOptional holiday (employees take it as leave)\nCancel\nSave"
+ },
+ "openNewInvoice()": {
+  "modal": true,
+  "fields": [
+   "ni-client:select-one[4]",
+   "ni-from:date",
+   "ni-to:date",
+   "ni-billto:textarea",
+   "ni-email:text",
+   "ni-tax:text",
+   "ni-notes:text"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Preview => previewInvoice()",
+   "Cancel => closeModal()",
+   "Create draft invoice => createInvoice()"
+  ],
+  "text": "New Invoice\n\nApproved timesheets with a week starting in the period are included\n\nClient\nCloudFirst (40 h ready)\nDataDriven Co.\nTechCorp Inc.\nZen Retail\nPeriod from\nto\nPreview\n1 timesheet in this peri"
+ },
+ "openInvoice(1)": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "View / print => viewInvoiceHtml(1)",
+   "Email to client => invAction(1,'email')"
+  ],
+  "text": "Invoice INV-2026-0001\n\nZen Retail \u00b7 Oct 30, 2026 to Nov 29, 2026\n\nPaid Created by Kavita Desai on Nov 29, 2026 \u00b7 paid Nov 29, 2026 (UTR 998877)\nBill to\nZen Retail\nZen Retail Pvt Ltd\nPune\nBilling email"
+ },
+ "viewInvoiceHtml(1)": {
+  "modal": false,
+  "fields": [
+   "login-email:email",
+   "login-pw:password",
+   "global-search:text",
+   "gs-input:text"
+  ],
+  "btns": [
+   "Sign In => doLogin()",
+   "Adminadmin@vendora.ai => fillDemo('admin@vendora.ai','admin123')",
+   "Recruiterrecruiter@vendora.ai => fillDemo('recruiter@vendora.ai','demo123')",
+   "HR Managerhr@vendora.ai => fillDemo('hr@vendora.ai','demo123')",
+   "Hiring Managermanager@vendora. => fillDemo('manager@vendora.ai','demo123')",
+   "Vendor Partnervendor@nexustech => fillDemo('vendor@nexustech.io','demo123')",
+   "Managementleadership@vendora.a => fillDemo('leadership@vendora.ai','demo123')",
+   "Employee (consultant self-serv => fillDemo('consultant@vendora.ai','demo123')",
+   "My Workspace => ",
+   "Workspace => ",
+   "People => ",
+   "Reports => ",
+   "Admin & Compliance => ",
+   "Singapore Compliance => ",
+   "Keep menu open => ",
+   "Sign out => doLogout()",
+   " => toggleNavDrawer()",
+   "AAdmin PruthviAdmin => toggleProfile()",
+   "New Invoice => openNewInvoice()"
+  ],
+  "text": ""
+ },
+ "openClientForm(0)": {
+  "modal": true,
+  "fields": [
+   "cl-addr:textarea",
+   "cl-email:text",
+   "cl-tax:text",
+   "cl-terms:number"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Save => saveClient(0)"
+  ],
+  "text": "Client billing details\n\nCloudFirst\n\nBilling address\nBilling email\nTax ID (GSTIN / VAT)\nPayment terms (days)\nCancel\nSave"
+ },
+ "openPrivacyRequestForm()": {
+  "modal": true,
+  "fields": [
+   "pr-type:select-one[3]",
+   "pr-cand:select-one[16]",
+   "pr-name:text",
+   "pr-email:text",
+   "pr-details:textarea"
+  ],
+  "btns": [
+   " => closeModal()",
+   "Cancel => closeModal()",
+   "Log request => savePrivacyRequest()"
+  ],
+  "text": "Log a privacy request\n\nFor requests received by email or phone\n\nType\nCopy of their data\nErasure\nCorrection\nCandidate\nNot in the system\nRahul Dev \u00b7 rahul.d@email.com\nAarav Singh \u00b7 aarav@email.com\nRiya "
+ },
+ "viewEmail(66)": {
+  "modal": true,
+  "fields": [],
+  "btns": [
+   " => closeModal()",
+   "Close => closeModal()"
+  ],
+  "text": "Your data privacy request PR-00002\n\nTo walkin@test.io \u00b7 Nov 29, 2026\n\nNot sent (no SMTP)\nDear Walk-in,\n\nYour access request has been completed.\n\nData exported\n\nThinkwik & Partners\nClose"
+ },
+ "openGlobalSearch()": {
+  "modal": false,
+  "fields": [
+   "login-email:email",
+   "login-pw:password",
+   "global-search:text",
+   "gs-input:text"
+  ],
+  "btns": [
+   "Sign In => doLogin()",
+   "Adminadmin@vendora.ai => fillDemo('admin@vendora.ai','admin123')",
+   "Recruiterrecruiter@vendora.ai => fillDemo('recruiter@vendora.ai','demo123')",
+   "HR Managerhr@vendora.ai => fillDemo('hr@vendora.ai','demo123')",
+   "Hiring Managermanager@vendora. => fillDemo('manager@vendora.ai','demo123')",
+   "Vendor Partnervendor@nexustech => fillDemo('vendor@nexustech.io','demo123')",
+   "Managementleadership@vendora.a => fillDemo('leadership@vendora.ai','demo123')",
+   "Employee (consultant self-serv => fillDemo('consultant@vendora.ai','demo123')",
+   "My Workspace => ",
+   "Workspace => ",
+   "People => ",
+   "Reports => ",
+   "Admin & Compliance => ",
+   "Singapore Compliance => ",
+   "Keep menu open => ",
+   "Sign out => doLogout()",
+   " => toggleNavDrawer()",
+   "AAdmin PruthviAdmin => toggleProfile()",
+   "1 offer to approve => goTo('offers')",
+   "1 leave request => goTo('leave')",
+   "2 timesheets to approve => goTo('timesheets')",
+   "1 contract ending in 30 days => goTo('placements')",
+   "2 new joiners onboarding => goTo('onboarding')",
+   " => dashRefresh(this)",
+   "Add vendor => openAddVendorModal()"
+  ],
+  "text": ""
+ },
+ "toggleNotif()": {
+  "modal": false,
+  "fields": [
+   "login-email:email",
+   "login-pw:password",
+   "global-search:text",
+   "gs-input:text"
+  ],
+  "btns": [
+   "Sign In => doLogin()",
+   "Adminadmin@vendora.ai => fillDemo('admin@vendora.ai','admin123')",
+   "Recruiterrecruiter@vendora.ai => fillDemo('recruiter@vendora.ai','demo123')",
+   "HR Managerhr@vendora.ai => fillDemo('hr@vendora.ai','demo123')",
+   "Hiring Managermanager@vendora. => fillDemo('manager@vendora.ai','demo123')",
+   "Vendor Partnervendor@nexustech => fillDemo('vendor@nexustech.io','demo123')",
+   "Managementleadership@vendora.a => fillDemo('leadership@vendora.ai','demo123')",
+   "Employee (consultant self-serv => fillDemo('consultant@vendora.ai','demo123')",
+   "My Workspace => ",
+   "Workspace => ",
+   "People => ",
+   "Reports => ",
+   "Admin & Compliance => ",
+   "Singapore Compliance => ",
+   "Keep menu open => ",
+   "Sign out => doLogout()",
+   " => toggleNavDrawer()",
+   "AAdmin PruthviAdmin => toggleProfile()",
+   "1 offer to approve => goTo('offers')",
+   "1 leave request => goTo('leave')",
+   "2 timesheets to approve => goTo('timesheets')",
+   "1 contract ending in 30 days => goTo('placements')",
+   "2 new joiners onboarding => goTo('onboarding')",
+   " => dashRefresh(this)",
+   "Add vendor => openAddVendorModal()"
+  ],
+  "text": ""
+ },
+ "toggleProfile()": {
+  "modal": false,
+  "fields": [
+   "login-email:email",
+   "login-pw:password",
+   "global-search:text",
+   "gs-input:text"
+  ],
+  "btns": [
+   "Sign In => doLogin()",
+   "Adminadmin@vendora.ai => fillDemo('admin@vendora.ai','admin123')",
+   "Recruiterrecruiter@vendora.ai => fillDemo('recruiter@vendora.ai','demo123')",
+   "HR Managerhr@vendora.ai => fillDemo('hr@vendora.ai','demo123')",
+   "Hiring Managermanager@vendora. => fillDemo('manager@vendora.ai','demo123')",
+   "Vendor Partnervendor@nexustech => fillDemo('vendor@nexustech.io','demo123')",
+   "Managementleadership@vendora.a => fillDemo('leadership@vendora.ai','demo123')",
+   "Employee (consultant self-serv => fillDemo('consultant@vendora.ai','demo123')",
+   "My Workspace => ",
+   "Workspace => ",
+   "People => ",
+   "Reports => ",
+   "Admin & Compliance => ",
+   "Singapore Compliance => ",
+   "Keep menu open => ",
+   "Sign out => doLogout()",
+   " => toggleNavDrawer()",
+   "AAdmin PruthviAdmin => toggleProfile()",
+   "1 offer to approve => goTo('offers')",
+   "1 leave request => goTo('leave')",
+   "2 timesheets to approve => goTo('timesheets')",
+   "1 contract ending in 30 days => goTo('placements')",
+   "2 new joiners onboarding => goTo('onboarding')",
+   " => dashRefresh(this)",
+   "Add vendor => openAddVendorModal()"
+  ],
+  "text": ""
+ }
+}

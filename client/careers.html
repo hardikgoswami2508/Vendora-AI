@@ -7,50 +7,51 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#f4f6f9;--t:#1e2a4a;--t2:#4a5568;--t3:#58637a;--t4:#646f82;--b:rgba(30,40,80,.1);--acid:#2d5be3;--acid2:#1e47cc;--adim:rgba(45,91,227,.08);--ab:rgba(45,91,227,.2);--rose:#e11d48;--green:#059669}
+/* Vendora design round 3: lavender canvas, white cards, lime actions */
+:root{--bg:#edeef6;--t:#1b1c24;--t2:#454859;--t3:#5f6275;--t4:#666a7e;--b:rgba(28,30,60,.09);--acid:#5b4fd6;--acid2:#4a3fc2;--adim:#efedfd;--ab:#dcd7fa;--rose:#bb2a4a;--green:#237a46;--lime:#d6f26b;--lime2:#c8e74f;--lime-b:#bcdc42;--ink:#1b1c24;--shadow:0 1px 2px rgba(28,30,60,.04),0 8px 24px rgba(28,30,60,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased;min-height:100vh}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:var(--acid)}
-.hero{background:linear-gradient(135deg,#2d5be3,#1e3a8a);color:#fff;padding:48px 16px 70px;text-align:center}
-.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;letter-spacing:-.02em}
-.hero p{opacity:.85;margin-top:8px;font-size:15px}
-.brand{display:inline-flex;align-items:center;gap:8px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;margin-bottom:18px;opacity:.95}
-.wrap{max-width:960px;margin:-44px auto 40px;padding:0 16px}
-.bar{background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 4px 20px rgba(30,40,80,.08);margin-bottom:18px}
+.hero{background:radial-gradient(520px 260px at 88% 0%,rgba(214,242,107,.28),transparent 65%),radial-gradient(520px 300px at 8% 100%,rgba(165,147,242,.35),transparent 65%),linear-gradient(135deg,#1b1c24,#2b2a45);color:#fff;padding:48px 16px 76px;text-align:center}
+.hero h1{font-family:'Poppins',sans-serif;font-size:34px;font-weight:600;letter-spacing:-.02em}
+.hero p{color:#d9dbe8;margin-top:8px;font-size:15px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:600;font-size:15px;margin-bottom:18px}
+.wrap{max-width:960px;margin:-48px auto 40px;padding:0 16px}
+.bar{background:#fff;border:0;border-radius:18px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:var(--shadow);margin-bottom:18px}
 .bar input,.bar select{flex:1;min-width:160px}
-.input{background:#fff;border:1px solid rgba(30,40,80,.15);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--t);outline:none;width:100%}
-.input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(45,91,227,.12)}
-select.input{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234e4e8f' stroke-width='2.2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;cursor:pointer}
-.job{background:#fff;border:1px solid var(--b);border-radius:14px;padding:18px 20px;margin-bottom:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.job:hover{border-color:var(--ab);box-shadow:0 4px 16px rgba(30,40,80,.06)}
-.job h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800}
+.input{background:#fff;border:1px solid #dfe1ec;border-radius:11px;padding:11px 13px;font-size:14px;font-family:inherit;color:var(--t);outline:none;width:100%}
+.input:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(91,79,214,.13)}
+select.input{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f6275' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;cursor:pointer}
+.job{background:#fff;border:1px solid transparent;border-radius:18px;padding:20px 22px;margin-bottom:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;box-shadow:var(--shadow)}
+.job:hover{border-color:var(--ab);transform:translateY(-1px);box-shadow:0 10px 26px rgba(91,79,214,.1)}
+.job h2{font-family:'Poppins',sans-serif;font-size:17px;font-weight:600}
 .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--t3);margin-top:6px}
-.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--adim);color:var(--acid);margin:6px 4px 0 0}
-.btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:700;padding:10px 18px;border-radius:9px;cursor:pointer;border:none;background:var(--acid);color:#fff}
-.btn:hover{background:var(--acid2)}.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-ghost{background:#fff;color:var(--t2);border:1px solid rgba(30,40,80,.15)}.btn-ghost:hover{background:#f4f6f9}
-.panel{background:#fff;border:1px solid var(--b);border-radius:14px;padding:24px;box-shadow:0 4px 20px rgba(30,40,80,.06)}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:4px 9px;border-radius:8px;background:var(--adim);color:var(--acid);margin:6px 4px 0 0}
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:600;padding:11px 18px;border-radius:11px;cursor:pointer;border:1px solid var(--lime-b);background:var(--lime);color:var(--ink)}
+.btn:hover{background:var(--lime2)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{background:#fff;color:var(--t);border:1px solid rgba(28,30,60,.14)}.btn-ghost:hover{background:#f3f4fa}
+.panel{background:#fff;border:0;border-radius:20px;padding:26px;box-shadow:var(--shadow)}
 .desc{font-size:14px;line-height:1.7;color:var(--t2);white-space:pre-line;margin-top:14px}
-label{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--t3);text-transform:uppercase;display:block;margin-bottom:5px}
+label{font-size:12px;font-weight:500;color:var(--t2);display:block;margin-bottom:6px}
 .field{margin-bottom:14px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.g2{grid-template-columns:1fr}.hero h1{font-size:26px}}
-.drop{border:2px dashed rgba(30,40,80,.2);border-radius:12px;padding:20px;text-align:center;font-size:13px;color:var(--t3);cursor:pointer}
-.drop.has{border-color:var(--green);color:var(--green);background:rgba(5,150,105,.05)}
-.err{background:rgba(225,29,72,.07);border:1px solid rgba(225,29,72,.16);color:var(--rose);border-radius:8px;padding:10px 12px;font-size:13px;display:none;margin-bottom:12px}
+.drop{border:2px dashed #c9c2f6;border-radius:14px;padding:20px;text-align:center;font-size:13px;color:var(--t3);cursor:pointer;background:#f7f6fe}
+.drop.has{border-color:var(--green);color:var(--green);background:#e1f5e8}
+.err{background:#fde9ed;border:1px solid #f7c8d3;color:var(--rose);border-radius:11px;padding:10px 12px;font-size:13px;display:none;margin-bottom:12px}
 .ok{text-align:center;padding:30px 10px}
-.ok .ref{display:inline-block;margin-top:12px;font-family:monospace;font-size:16px;font-weight:700;background:var(--adim);color:var(--acid);padding:6px 12px;border-radius:8px}
+.ok .ref{display:inline-block;margin-top:12px;font-family:monospace;font-size:16px;font-weight:700;background:var(--adim);color:var(--acid);padding:6px 12px;border-radius:9px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.empty{text-align:center;color:var(--t3);padding:40px;background:#fff;border:1px solid var(--b);border-radius:14px}
+.empty{text-align:center;color:var(--t3);padding:40px;background:#fff;border:0;border-radius:18px;box-shadow:var(--shadow)}
 footer{text-align:center;font-size:12px;color:var(--t4);padding:20px}
 </style>
 </head>
 <body>
 <main id="careers-main">
 <div class="hero">
-  <div class="brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>Vendora AI Careers</div>
+  <div class="brand"><span style="width:34px;height:34px;border-radius:10px;background:#d6f26b;display:inline-flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b1c24" stroke-width="2.2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Vendora AI Careers</div>
   <h1>Find your next role</h1>
   <p>Browse open positions and apply in a minute with your CV.</p>
 </div>
@@ -76,13 +77,13 @@ function modal(html) {
 function closeModal() { document.getElementById('modal').innerHTML = ''; }
 function showNotice() {
   const p = PRIVACY || {};
-  modal(`<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;margin-bottom:12px">Privacy notice</h2>
+  modal(`<h2 style="font-family:'Poppins',sans-serif;font-size:19px;margin-bottom:12px">Privacy notice</h2>
     <p style="font-size:14px;line-height:1.7;color:var(--t2);white-space:pre-line">${esc(p.privacy_notice || 'We use your details only to assess your application.')}</p>
     ${p.contact_email ? `<p style="font-size:13px;margin-top:12px;color:var(--t3)">Contact: ${esc(p.contact_email)}</p>` : ''}
     <div style="margin-top:16px;display:flex;gap:8px"><button class="btn" onclick="closeModal()">Close</button><button class="btn btn-ghost" onclick="showRequest()">Request a copy or deletion</button></div>`);
 }
 function showRequest() {
-  modal(`<h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;margin-bottom:12px">Your data rights</h2>
+  modal(`<h2 style="font-family:'Poppins',sans-serif;font-size:19px;margin-bottom:12px">Your data rights</h2>
     <p style="font-size:13px;color:var(--t2);margin-bottom:14px">Ask for a copy of the data we hold about you, a correction, or its deletion. Use the email address you applied with.</p>
     <div class="err" id="pr-err"></div>
     <div class="field"><label>Request</label><select class="input" id="pr-type" aria-label="Request type"><option value="erasure">Delete my data</option><option value="access">Send me a copy of my data</option><option value="correction">Correct my data</option></select></div>
@@ -160,13 +161,13 @@ function showJob(id) {
   document.getElementById('app').innerHTML = `
     <div style="margin-bottom:12px"><button class="btn btn-ghost" onclick="location.hash=''">← All positions</button></div>
     <div class="panel" style="margin-bottom:16px">
-      <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800">${esc(j.title)}</h1>
+      <h1 style="font-family:'Poppins',sans-serif;font-size:24px;font-weight:600">${esc(j.title)}</h1>
       <div class="meta"><span>📍 ${esc(j.location || 'Remote')}</span><span>💼 ${esc(j.employment_type || 'Contract')}</span>${j.deadline ? `<span>Apply by ${fmt(j.deadline)}</span>` : ''}</div>
       <div>${(j.stack || []).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
       ${j.description ? `<div class="desc">${esc(j.description)}</div>` : ''}
     </div>
     <div class="panel" id="apply">
-      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;margin-bottom:16px">Apply for this role</h2>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:18px;font-weight:600;margin-bottom:16px">Apply for this role</h2>
       <div class="err" id="err"></div>
       <div class="g2">
         <div class="field"><label for="a-name">Full name *</label><input class="input" id="a-name" autocomplete="name"/></div>
@@ -217,7 +218,7 @@ async function apply(id) {
       cover_note: document.getElementById('a-note').value.trim(), website: document.getElementById('a-web').value, consent: true,
       filename: FILE.name, content: await readB64(FILE) }) });
     document.getElementById('apply').innerHTML = `<div class="ok"><div style="font-size:40px">✅</div>
-      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;margin-top:8px">Application received</h2>
+      <h2 style="font-family:'Poppins',sans-serif;font-size:20px;font-weight:600;margin-top:8px">Application received</h2>
       <p style="color:var(--t2);margin-top:6px">${esc(r.message)}</p>${r.reference ? `<div class="ref">${esc(r.reference)}</div><p style="font-size:12px;color:var(--t3);margin-top:8px">Please keep this reference for any follow-up.</p>` : ''}
       <div style="margin-top:18px"><button class="btn btn-ghost" onclick="location.hash=''">See other positions</button></div></div>`;
   } catch (e) {

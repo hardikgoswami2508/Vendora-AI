@@ -1,0 +1,7 @@
+# Replace vendora.example.com with your domain. Its DNS A record must point to this server's public IP.
+# Caddy obtains and renews the HTTPS certificate automatically.
+vendora.example.com {
+    encode gzip
+    header Strict-Transport-Security "max-age=31536000"
+    reverse_proxy 127.0.0.1:8000
+}
